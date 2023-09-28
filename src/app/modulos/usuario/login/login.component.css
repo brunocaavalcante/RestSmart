@@ -1,0 +1,14 @@
+.background {
+    background-image: url('../../../../assets/imagens/background-login.png');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    height: 100vh;
+    margin: 0;
+}
+
+.form-login {
+    top: 14%;
+    position: relative;
+    left: 185%;
+}

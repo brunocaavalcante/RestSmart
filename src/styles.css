@@ -1,0 +1,42 @@
+/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,400;0,500;1,300;1,400;1,500&family=Titillium+Web:wght@200;300;900&display=swap');
+
+
+body {
+    font-family: 'Lato', sans-serif;
+    font-family: 'Roboto', sans-serif;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-family: 'Titillium Web', sans-serif;
+}
+
+.preto {
+    background-color: #000000;
+}
+
+.d-azul {
+    background-color: #14213D;
+}
+
+.d-azul:hover {
+    background-color: #223970;
+}
+
+.d-laranja {
+    background-color: #FCA311;
+}
+
+.cinza {
+    background-color: #E5E5E5;
+}
+
+.branco {
+    background-color: #FFFFFF;
+}
+
+/*components*/
+.link {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: large;
+}

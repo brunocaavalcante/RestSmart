@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.5.0/dist/css/bootstrap.min.css">
+    <title>Cadastro de Usuário</title>
+</head>
+
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <h2>Cadastro de Usuário</h2>
+                <form>
+                    <!-- Campo Nome -->
+                    <div class="mb-3 form-floating">
+                        <input type="text" class="form-control" id="nome" name="nome" required>
+                        <label for="nome">Nome</label>
+                    </div>
+
+                    <!-- Campos de Telefone -->
+                    <div class="mb-3 form-floating">
+                        <input type="tel" class="form-control" id="telefone" name="telefone" required>
+                        <label for="telefone">Telefone</label>
+                    </div>
+                    <div class="mb-3 form-floating">
+                        <input type="tel" class="form-control" id="telefoneAuxiliar" name="telefoneAuxiliar">
+                        <label for="telefoneAuxiliar">Telefone Auxiliar</label>
+                    </div>
+
+                    <!-- Campo CEP (adicionado) -->
+                    <div class="mb-3 form-floating">
+                        <input type="text" class="form-control" id="cep" name="cep">
+                        <label for="cep">CEP</label>
+                    </div>
+
+                    <div class="mb-3 form-floating">
+                        <input type="text" class="form-control" id="logradouro" name="logradouro" disabled>
+                        <label for="logradouro">Logradouro</label>
+                    </div>
+                    <div class="mb-3 form-floating">
+                        <input type="text" class="form-control" id="bairro" name="bairro" disabled>
+                        <label for="bairro">Bairro</label>
+                    </div>
+                    <div class="mb-3 form-floating">
+                        <input type="text" class="form-control" id="cidade" name="cidade" disabled>
+                        <label for="cidade">Cidade</label>
+                    </div>
+                    <div class="mb-3 form-floating">
+                        <input type="text" class="form-control" id="estado" name="estado" disabled>
+                        <label for="estado">Estado</label>
+                    </div>
+
+                    <!-- Campo Email -->
+                    <div class="mb-3 form-floating">
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <label for="email">Email</label>
+                    </div>
+
+                    <!-- Campos de Senha -->
+                    <div class="mb-3 form-floating">
+                        <input type="password" class="form-control" id="senha" name="senha" required>
+                        <label for="senha">Senha</label>
+                    </div>
+                    <div class="mb-3 form-floating">
+                        <input type="password" class="form-control" id="confirmarSenha" name="confirmarSenha" required>
+                        <label for="confirmarSenha">Confirmar Senha</label>
+                    </div>
+
+                    <!-- Campos de Sexo e Data de Nascimento -->
+                    <div class="mb-3">
+                        <label class="form-label">Sexo</label><br>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="masculino" name="sexo" value="masculino"
+                                required>
+                            <label class="form-check-label" for="masculino">Masculino</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="feminino" name="sexo" value="feminino"
+                                required>
+                            <label class="form-check-label" for="feminino">Feminino</label>
+                        </div>
+                    </div>
+                    <div class="mb-3 form-floating">
+                        <input type="date" class="form-control" id="dataNascimento" name="dataNascimento" required>
+                        <label for="dataNascimento">Data de Nascimento</label>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-primary m-3">Cadastrar</button>
+                        <button type="submit" class="btn btn-primary m-3">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
