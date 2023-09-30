@@ -33,6 +33,13 @@ body {
     background-color: #FFFFFF;
 }
 
+/*alinhamentos*/
+.align-end {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
 /*components*/
 .link {
     color: black;
@@ -40,3 +47,11 @@ body {
     cursor: pointer;
     font-size: large;
 }
+
+:root {
+    --laranja: #FCA311;
+    --branco: #FFFFFF;
+    --d-azul: #14213D;
+}
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
