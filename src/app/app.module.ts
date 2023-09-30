@@ -6,6 +6,7 @@ import { AppComponent } from './app.component';
 import { NavegacaoModule } from './modulos/navegacao/navegacao.module';
 import { AngularMaterialModule } from './core/modulos/angular-material.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { provideEnvironmentNgxMask } from 'ngx-mask';
 
 @NgModule({
   declarations: [
@@ -18,7 +19,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     AngularMaterialModule,
     BrowserAnimationsModule
   ],
-  providers: [],
+  providers: [
+    provideEnvironmentNgxMask()
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

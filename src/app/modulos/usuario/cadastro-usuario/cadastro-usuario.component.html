@@ -11,17 +11,19 @@
 
                 <!-- Campos de Telefone -->
                 <div class="mb-3 form-floating">
-                    <input type="tel" class="form-control" id="telefone" name="telefone" required>
+                    <input type="text" mask="(00) 00000-0000||(00) 0000-0000" class="form-control" id="telefone"
+                        name="telefone" required>
                     <label for="telefone">Telefone</label>
                 </div>
                 <div class="mb-3 form-floating">
-                    <input type="tel" class="form-control" id="telefoneAuxiliar" name="telefoneAuxiliar">
+                    <input type="tel" class="form-control" mask="(00) 00000-0000||(00) 0000-0000" id="telefoneAuxiliar"
+                        name="telefoneAuxiliar">
                     <label for="telefoneAuxiliar">Telefone Auxiliar</label>
                 </div>
 
                 <!-- Campo CEP (adicionado) -->
                 <div class="mb-3 form-floating">
-                    <input type="text" class="form-control" id="cep" name="cep">
+                    <input type="text" class="form-control" mask="00000-000" id="cep" name="cep">
                     <label for="cep">CEP</label>
                 </div>
 

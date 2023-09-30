@@ -4,6 +4,7 @@ import { UsuarioAppComponent } from './usuario.app.component';
 import { UsuarioRoutingModule } from './usuario.route';
 import { CadastroUsuarioComponent } from './cadastro-usuario/cadastro-usuario.component';
 import { LoginComponent } from './login/login.component';
+import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 
 
 
@@ -15,7 +16,10 @@ import { LoginComponent } from './login/login.component';
   ],
   imports: [
     CommonModule,
-    UsuarioRoutingModule
-  ]
+    UsuarioRoutingModule,
+    NgxMaskDirective,
+    NgxMaskPipe
+  ],
+  providers: [provideNgxMask()]
 })
 export class UsuarioModule { }
