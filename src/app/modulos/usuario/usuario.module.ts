@@ -5,6 +5,7 @@ import { UsuarioRoutingModule } from './usuario.route';
 import { CadastroUsuarioComponent } from './cadastro-usuario/cadastro-usuario.component';
 import { LoginComponent } from './login/login.component';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 
 
@@ -17,6 +18,8 @@ import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
   imports: [
     CommonModule,
     UsuarioRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
     NgxMaskDirective,
     NgxMaskPipe
   ],
