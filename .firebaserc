@@ -1,0 +1,14 @@
+{
+  "targets": {
+    "restsmartt": {
+      "hosting": {
+        "RestSmart": [
+          "restsmartt"
+        ]
+      }
+    }
+  },
+  "projects": {
+    "default": "restsmartt"
+  }
+}

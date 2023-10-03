@@ -9,6 +9,10 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { provideEnvironmentNgxMask } from 'ngx-mask';
 import { EnderecoService } from './core/services/endereco.service';
 import { HttpClientModule } from '@angular/common/http';
+import { AngularFireModule } from '@angular/fire/compat';
+import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { environment } from 'src/environments/environment';
+import { UsuarioService } from './core/services/usuario.service';
 
 @NgModule({
   declarations: [
@@ -20,10 +24,12 @@ import { HttpClientModule } from '@angular/common/http';
     HttpClientModule,
     NavegacaoModule,
     AngularMaterialModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    AngularFireModule.initializeApp(environment.firebase),
+    AngularFireAuthModule,
   ],
   providers: [
-    EnderecoService,
+    EnderecoService, UsuarioService,
     provideEnvironmentNgxMask()
   ],
   bootstrap: [AppComponent]

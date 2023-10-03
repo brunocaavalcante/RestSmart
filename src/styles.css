@@ -14,11 +14,11 @@ body {
 }
 
 .d-azul {
-    background-color: #14213D;
+    background-color: #14213D !important;
 }
 
 .d-azul:hover {
-    background-color: #223970;
+    background-color: #223970 !important;
 }
 
 .d-laranja {
@@ -53,5 +53,13 @@ body {
     --branco: #FFFFFF;
     --d-azul: #14213D;
 }
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
