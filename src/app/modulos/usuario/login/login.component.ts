@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { UsuarioService } from 'src/app/core/services/usuario.service';
 import { emailValidator, senhaValidator } from 'src/app/core/validations/ultils.validation';
 
 @Component({
@@ -13,7 +14,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   loginForm!: FormGroup;
 
-  constructor(router: Router, private fb: FormBuilder) {
+  constructor(router: Router, private fb: FormBuilder, private service: UsuarioService) {
     super(router);
 
     this.validationMessages = {
@@ -40,7 +41,22 @@ export class LoginComponent extends BaseComponent implements OnInit {
     super.configurarValidacaoFormularioBase(this.formInputElements, this.loginForm)
   }
 
-  login() {
+  async login() {
+    if (this.loginForm.dirty && this.loginForm.valid) {
+      try {
+        const email = this.loginForm.get('email')?.value;
+        const senha = this.loginForm.get('senha')?.value;
+        const loggedIn = await this.service.login(email, senha);
 
+        if (loggedIn) {
+          this.router.navigate(['/']);
+        } else {
+          window.alert('Falha ao fazer login');
+        }
+      } catch (error) {
+        console.error('Erro ao fazer login:', error);
+        window.alert('Erro ao fazer login');
+      }
+    }
   }
 }
