@@ -1,19 +1,28 @@
 <div class="background p-2">
     <div class="row">
         <div class="col-4 ct-primary m-5">
-            <form class="d-laranja p-5 rounded-5 form-login">
+            <form novalidate (ngSubmit)="login()" [formGroup]="loginForm" class="d-laranja p-5 rounded-5 form-login">
                 <h1 class="h3 mb-3">Entre em sua conta:</h1>
 
                 <div class="form-floating">
-                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                    <label for="floatingInput">Email:</label>
+                    <input type="email" class="form-control" id="floatingInput" formControlName="email"
+                        [ngClass]="{ 'is-invalid': displayMessage['email'] }">
+                    <label for="floatingInput" class="control-label">Email:</label>
+                    <span class="text-danger" *ngIf="displayMessage['email']">
+                        <p [innerHTML]="displayMessage['email']"></p>
+                    </span>
                 </div>
                 <div class="form-floating mt-2">
-                    <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
-                    <label for="floatingPassword">Senha:</label>
+                    <input type="password" class="form-control" id="floatingPassword" formControlName="senha"
+                        [ngClass]="{'is-invalid':displayMessage['senha']}">
+                    <label for="floatingPassword" class="control-label">Senha:</label>
+                    <span class="text-danger" *ngIf="displayMessage['senha']">
+                        <p [innerHTML]="displayMessage['senha']"></p>
+                    </span>
                 </div>
 
-                <button class="w-100 btn btn-lg btn-primary mt-4 d-azul p-2 mb-2" type="submit">Login</button>
+                <button class="w-100 btn btn-lg btn-primary mt-4 d-azul p-2 mb-2" type="submit"
+                    [disabled]="!loginForm.valid">Login</button>
                 <a class="link" [routerLink]="['/usuario/cadastro']">Ainda não é membro? Cadastre-se</a>
             </form>
         </div>
