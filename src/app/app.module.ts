@@ -13,6 +13,7 @@ import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
 import { environment } from 'src/environments/environment';
 import { UsuarioService } from './core/services/usuario.service';
+import { LocalStore } from './core/stores/local.store';
 
 @NgModule({
   declarations: [
@@ -29,7 +30,7 @@ import { UsuarioService } from './core/services/usuario.service';
     AngularFireAuthModule,
   ],
   providers: [
-    EnderecoService, UsuarioService,
+    EnderecoService, UsuarioService, LocalStore,
     provideEnvironmentNgxMask()
   ],
   bootstrap: [AppComponent]

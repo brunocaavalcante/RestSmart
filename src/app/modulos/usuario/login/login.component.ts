@@ -3,6 +3,7 @@ import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/fo
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { UsuarioService } from 'src/app/core/services/usuario.service';
+import { LocalStore } from 'src/app/core/stores/local.store';
 import { emailValidator, senhaValidator } from 'src/app/core/validations/ultils.validation';
 
 @Component({
@@ -14,8 +15,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   loginForm!: FormGroup;
 
-  constructor(router: Router, private fb: FormBuilder, private service: UsuarioService) {
-    super(router);
+  constructor(router: Router, private fb: FormBuilder, private service: UsuarioService, store: LocalStore) {
+    super(router, store);
 
     this.validationMessages = {
       email: {
@@ -46,10 +47,14 @@ export class LoginComponent extends BaseComponent implements OnInit {
       try {
         const email = this.loginForm.get('email')?.value;
         const senha = this.loginForm.get('senha')?.value;
-        const loggedIn = await this.service.login(email, senha);
+        const id = await this.service.login(email, senha);
 
-        if (loggedIn) {
-          this.router.navigate(['/']);
+        if (id != "") {
+          this.service.obterUsuario(id).subscribe(data => {
+            this.store.setData('user', data);
+            this.router.navigate(['/']);
+          });
+
         } else {
           window.alert('Falha ao fazer login');
         }

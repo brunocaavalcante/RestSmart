@@ -1,0 +1,41 @@
+<div class="col text-center">
+    <mat-list>
+        <mat-list-item class="mt-4 mb-4">
+            <img *ngIf="usuario?.photo" [src]="usuario?.photo" alt="Foto do usuário" class="user-photo shadow">
+            <a class="material-symbols-outlined icon" *ngIf="!usuario?.photo" matTooltip="Meu Perfil"
+                [routerLink]="['']">
+                account_circle
+            </a>
+        </mat-list-item>
+
+        <mat-list-item class="mb-4">
+            <a class="material-symbols-outlined icon" matTooltip="Cardápio" [routerLink]="['']">
+                restaurant_menu
+            </a>
+        </mat-list-item>
+
+        <mat-list-item class="mb-4">
+            <a class="material-symbols-outlined icon" matTooltip="Vendas" [routerLink]="['']">
+                currency_exchange
+            </a>
+        </mat-list-item>
+
+        <mat-list-item class="mb-4">
+            <a class="material-symbols-outlined icon" matTooltip="Clientes" [routerLink]="['']">
+                group
+            </a>
+        </mat-list-item>
+
+        <mat-list-item class="mb-4">
+            <a class="material-symbols-outlined icon" matTooltip="Usuários" [routerLink]="['']">
+                manage_accounts
+            </a>
+        </mat-list-item>
+
+        <mat-list-item class="mb-4">
+            <a class="material-symbols-outlined icon" matTooltip="Relatórios" [routerLink]="['']">
+                heap_snapshot_multiple
+            </a>
+        </mat-list-item>
+    </mat-list>
+</div>

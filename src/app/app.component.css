@@ -2,3 +2,9 @@
     margin-top: 60px;
     /* Ajuste o valor conforme necessário */
 }
+
+.div-menu {
+    background-color: var(--s-azul);
+    height: 100%;
+    max-width: 100px;
+}

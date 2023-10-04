@@ -3,6 +3,7 @@ import { BaseService } from "./base.service";
 import { AngularFireAuth } from '@angular/fire/compat/auth';
 import { AngularFirestore, AngularFirestoreDocument, } from '@angular/fire/compat/firestore';
 import { UsuarioModel } from "../models/usuario.model";
+import { Observable, catchError, map } from "rxjs";
 
 @Injectable({ providedIn: 'root' })
 export class UsuarioService extends BaseService {
@@ -10,21 +11,31 @@ export class UsuarioService extends BaseService {
         super()
     }
 
-    async login(email: string, senha: string): Promise<boolean> {
+    async login(email: string, senha: string): Promise<string> {
         try {
             const result = await this.afAuth.signInWithEmailAndPassword(email, senha);
-            const user = result.user;
+            if (result.user) return result.user.uid;
 
-            if (user) {
-                localStorage.setItem('user', JSON.stringify(user));
-                return true;
-            } else {
-                return false;
-            }
+            return "";
+
         } catch (error) {
             console.error('Erro ao fazer login:', error);
             throw error;
         }
+    }
+
+    obterUsuario(id: string): Observable<UsuarioModel> {
+        return this.afs.doc(`users/${id}`).valueChanges()
+            .pipe(
+                map((usuario) => {
+                    if (usuario) {
+                        return usuario as UsuarioModel;
+                    } else {
+                        throw new Error('Usuário não encontrado');
+                    }
+                }),
+                catchError(super.serviceError)
+            );
     }
 
     criarUsuario(model: UsuarioModel) {

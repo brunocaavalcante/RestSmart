@@ -2,9 +2,9 @@ import { AfterViewInit, Component, ElementRef, OnInit, ViewChildren } from '@ang
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
-import { UsuarioModel } from 'src/app/core/models/usuario.model';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
 import { UsuarioService } from 'src/app/core/services/usuario.service';
+import { LocalStore } from 'src/app/core/stores/local.store';
 import { ValidaData, cepValidator, confirmarSenhaValidator, emailValidator, senhaValidator, telefoneValidator } from 'src/app/core/validations/ultils.validation';
 @Component({
   selector: 'app-cadastro-usuario',
@@ -15,11 +15,10 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
 
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   usuarioForm!: FormGroup;
-  usuario!: UsuarioModel;
 
-  constructor(router: Router, private fb: FormBuilder, private enderecoService: EnderecoService,
+  constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService,
     private usuarioService: UsuarioService) {
-    super(router);
+    super(router, store);
 
     this.validationMessages = {
       nome: {
@@ -105,7 +104,7 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
   }
 
   criarConta() {
-    if (this.usuarioForm.dirty && this.usuarioForm.valid) {
+    if (this.usuarioForm.dirty && this.usuarioForm.valid && this.usuario) {
       this.usuarioForm.get('endereco.logradouro')?.enable();
       this.usuarioForm.get('endereco.bairro')?.enable();
       this.usuarioForm.get('endereco.cep')?.enable();
@@ -113,7 +112,7 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
       this.usuarioForm.get('endereco.estado')?.enable();
       this.usuario = Object.assign({}, this.usuario, this.usuarioForm.value);
 
-      this.usuarioService.criarUsuario(this.usuario).then((value) => {
+      this.usuarioService.criarUsuario(this.usuario!).then((value) => {
         this.usuarioForm.get('endereco.logradouro')?.disable();
         this.usuarioForm.get('endereco.bairro')?.disable();
         this.usuarioForm.get('endereco.cep')?.disable();

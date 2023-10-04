@@ -3,14 +3,19 @@ import { FormGroup } from "@angular/forms";
 import { Router } from "@angular/router";
 import { Observable, fromEvent, merge } from "rxjs";
 import { DisplayMessage, ValidadorGenerico, ValidationMessages } from "../validations/generic-form-validator";
+import { UsuarioModel } from "../models/usuario.model";
+import { LocalStore } from "../stores/local.store";
 
 export abstract class BaseComponent {
 
     displayMessage: DisplayMessage = {};
     genericValidator!: ValidadorGenerico;
     validationMessages!: ValidationMessages;
+    protected usuario?: UsuarioModel;
 
-    constructor(protected router: Router) { }
+    constructor(protected router: Router, protected store: LocalStore) {
+        store.getData('user').subscribe(value => this.usuario = value);
+    }
 
     protected redirecionarPara(rota: string, parametros?: any) {
         if (parametros) {

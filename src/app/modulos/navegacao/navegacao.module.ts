@@ -3,12 +3,14 @@ import { CommonModule } from '@angular/common';
 import { MenuComponent } from './menu/menu.component';
 import { RouterModule } from '@angular/router';
 import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
+import { MenuSideResumeComponent } from './menu-side-resume/menu-side-resume.component';
 
 
 
 @NgModule({
   declarations: [
-    MenuComponent
+    MenuComponent,
+    MenuSideResumeComponent
   ],
   imports: [
     CommonModule,
@@ -16,7 +18,8 @@ import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.mod
     AngularMaterialModule
   ],
   exports: [
-    MenuComponent
+    MenuComponent,
+    MenuSideResumeComponent
   ]
 })
 export class NavegacaoModule { }

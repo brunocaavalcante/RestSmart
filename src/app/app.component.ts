@@ -1,4 +1,7 @@
 import { Component } from '@angular/core';
+import { UsuarioModel } from './core/models/usuario.model';
+import { Observable } from 'rxjs';
+import { LocalStore } from './core/stores/local.store';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +10,9 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'RestSmart';
+  public usuario$: Observable<UsuarioModel> = this.store.getData('user');
+
+  constructor(private store: LocalStore) {
+  }
+
 }

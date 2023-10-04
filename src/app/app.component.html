@@ -1,2 +1,9 @@
 <app-menu></app-menu>
-<router-outlet style="margin-top: 60px;"></router-outlet>
+<div class="row h-100 p-0">
+    <div class="col div-menu p-0" *ngIf="(usuario$ | async)">
+        <app-menu-side-resume></app-menu-side-resume>
+    </div>
+    <div class="col p-0">
+        <router-outlet></router-outlet>
+    </div>
+</div>
