@@ -1,13 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
-@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&family=Roboto+Condensed:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,400;0,500;1,300;1,400;1,500&family=Titillium+Web:wght@200;300;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300&display=swap');
 
-
-body {
-    font-family: 'Lato', sans-serif;
-    font-family: 'Roboto', sans-serif;
-    font-family: 'Roboto Condensed', sans-serif;
-    font-family: 'Titillium Web', sans-serif;
+h1 {
+    font-family: 'Martian Mono', monospace;
 }
+
+h2 {}
 
 .preto {
     background-color: #000000;
