@@ -6,5 +6,10 @@ import { Component } from '@angular/core';
   styleUrls: ['./lista-clientes.component.css']
 })
 export class ListaClientesComponent {
+  pageSize: number = 2;
+  pageSizeOptions: number[] = [2, 5, 10];
+  pageIndex: number = 0;
+  lista: any[] = [];
 
+  onPageChange(event: any) { }
 }

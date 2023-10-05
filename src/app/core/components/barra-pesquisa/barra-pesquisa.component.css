@@ -1,0 +1,22 @@
+.barra {
+    padding: 22px;
+    box-shadow: -1px 3px 15px #00000029;
+    border-radius: 36px !important;
+    height: 80%;
+    text-align: left;
+    font: normal normal normal 20px/24px Roboto;
+    letter-spacing: 0px;
+    color: black;
+}
+
+.barra ::placeholder {
+    text-align: left;
+    font: normal normal normal 20px/24px Roboto;
+    letter-spacing: 0px;
+    color: #252E38;
+}
+
+.btn-pesquisa-icon {
+    color: white;
+    background-color: var(--d-azul);
+}

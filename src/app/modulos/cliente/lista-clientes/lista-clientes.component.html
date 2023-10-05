@@ -1,3 +1,52 @@
 <div class="container mt-5">
     <h1>Gerenciar Clientes</h1>
+    <app-barra-pesquisa></app-barra-pesquisa>
+
+    <div class="row mt-5 mb-5 p-3 tabela">
+        <div class="my-table">
+            <div class="head row text-center">
+                <div class="col-1"></div>
+                <div class="col-3"><span>Nome</span></div>
+                <div class="col"><span>Endereço</span></div>
+                <div class="col-2"><span>Telefone</span></div>
+            </div>
+        </div>
+
+        <div class="body">
+            <div class="row-custom row text-center"
+                *ngFor="let item of lista | slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)">
+                <div class="col-1" style="width: 5% !important;">
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <i class="fa-solid fa-circle-plus"></i>
+                    </button>
+                    <mat-menu #menu="matMenu" xPosition="after">
+                        <button mat-menu-item>
+                            <i class="fa-regular fa-eye"></i>
+                            <span>Detalhes</span>
+                        </button>
+                        <button mat-menu-item>
+                            <i class="fa-sharp fa-solid fa-clock-rotate-left"></i>
+                            <span>Editar</span>
+                        </button>
+                        <button mat-menu-item>
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Excluir</span>
+                        </button>
+                    </mat-menu>
+                </div>
+                <div class="cell txt col-3"><span>{{item.nome}}</span></div>
+                <div class="cell txt col"><span>{{item.endereco.lougradouro}}</span></div>
+                <div class="cell txt col-2"><span>{{item.telefone}}</span></div>
+            </div>
+            <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+                (page)="onPageChange($event)">
+            </mat-paginator>
+        </div>
+    </div>
+
+    <footer class="fixed-bottom d-flex justify-content-end">
+        <button mat-fab color="primary" matTooltip="Novo Cliente" style="right: 4%; bottom: 4%; position: fixed;">
+            <mat-icon>add</mat-icon>
+        </button>
+    </footer>
 </div>
