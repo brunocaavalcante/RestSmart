@@ -1,6 +1,7 @@
 <div class="container mt-5">
     <h1>Gerenciar Clientes</h1>
-    <app-barra-pesquisa></app-barra-pesquisa>
+    <app-barra-pesquisa [placeholder]="'Pesquisar nome do cliente'" [itens]="itens"
+        (pesquisaRealizada)="pesquisar($event)"></app-barra-pesquisa>
 
     <div class="row mt-5 mb-5 p-3 tabela">
         <div class="my-table">
@@ -17,25 +18,25 @@
                 *ngFor="let item of lista | slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)">
                 <div class="col-1" style="width: 5% !important;">
                     <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
-                        <i class="fa-solid fa-circle-plus"></i>
+                        <span class="material-symbols-outlined"> more_vert </span>
                     </button>
                     <mat-menu #menu="matMenu" xPosition="after">
                         <button mat-menu-item>
-                            <i class="fa-regular fa-eye"></i>
+                            <span class="material-symbols-outlined icon"> visibility</span>
                             <span>Detalhes</span>
                         </button>
                         <button mat-menu-item>
-                            <i class="fa-sharp fa-solid fa-clock-rotate-left"></i>
+                            <span class="material-symbols-outlined icon">edit</span>
                             <span>Editar</span>
                         </button>
                         <button mat-menu-item>
-                            <i class="fa-solid fa-trash-can"></i>
+                            <span class="material-symbols-outlined icon">delete_forever</span>
                             <span>Excluir</span>
                         </button>
                     </mat-menu>
                 </div>
                 <div class="cell txt col-3"><span>{{item.nome}}</span></div>
-                <div class="cell txt col"><span>{{item.endereco.lougradouro}}</span></div>
+                <div class="cell txt col"><span>{{item.endereco.logradouro}}</span></div>
                 <div class="cell txt col-2"><span>{{item.telefone}}</span></div>
             </div>
             <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"

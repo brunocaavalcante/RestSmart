@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-barra-pesquisa',
@@ -7,4 +7,18 @@ import { Component } from '@angular/core';
 })
 export class BarraPesquisaComponent {
 
+  @Input()
+  itens: string[] = [];
+
+  @Input()
+  placeholder: string = "";
+
+  @Output()
+  pesquisaRealizada = new EventEmitter<any>();
+
+  selectedItem: string = '';
+
+  pesquisar() {
+    this.pesquisaRealizada.emit(this.selectedItem);
+  }
 }

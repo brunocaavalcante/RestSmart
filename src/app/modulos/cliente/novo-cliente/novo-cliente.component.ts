@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogData } from 'src/app/core/components/dialogs/dialog.model';
+import { UsuarioModel } from 'src/app/core/models/usuario.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -18,6 +19,7 @@ import { cepValidator, telefoneValidator } from 'src/app/core/validations/ultils
 export class NovoClienteComponent extends BaseComponent implements OnInit, AfterViewInit {
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   usuarioForm!: FormGroup;
+  cliente!: UsuarioModel;
 
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, private dialog: MatDialog,
     private clienteService: ClienteService) {
@@ -95,9 +97,9 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
       this.usuarioForm.get('endereco.cep')?.enable();
       this.usuarioForm.get('endereco.cidade')?.enable();
       this.usuarioForm.get('endereco.estado')?.enable();
-      this.usuario = Object.assign({}, this.usuario, this.usuarioForm.value);
+      this.cliente = Object.assign({}, this.cliente, this.usuarioForm.value);
 
-      this.clienteService.criarCliente(this.usuario!).then((value) => {
+      this.clienteService.criarCliente(this.cliente!).then((value) => {
         this.usuarioForm.get('endereco.logradouro')?.disable();
         this.usuarioForm.get('endereco.bairro')?.disable();
         this.usuarioForm.get('endereco.cep')?.disable();
@@ -148,5 +150,4 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
     };
     return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
   }
-
 }

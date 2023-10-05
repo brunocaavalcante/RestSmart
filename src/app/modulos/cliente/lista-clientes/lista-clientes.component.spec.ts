@@ -8,9 +8,9 @@ describe('ListaClientesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ListaClientesComponent ]
+      declarations: [ListaClientesComponent]
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(ListaClientesComponent);
     component = fixture.componentInstance;

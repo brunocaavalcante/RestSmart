@@ -24,6 +24,13 @@ export class ClienteService extends BaseService {
             );
     }
 
+    obterTodosClientes(): Observable<UsuarioModel[]> {
+        return this.afs.collection<UsuarioModel>('clientes').valueChanges()
+            .pipe(
+                catchError(super.serviceError)
+            );
+    }
+
     criarCliente(user: UsuarioModel) {
         return this.afs.collection(`clientes`).add(user);
     }

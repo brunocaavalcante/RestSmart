@@ -1,9 +1,10 @@
 <div class="row p-0 position-relative mt-2 mb-2">
     <div class="col">
-        <input type="text" maxlength="100" class="form-control barra" />
+        <input type="text" [(ngModel)]="selectedItem" [typeahead]="itens" placeholder="{{placeholder}}" maxlength="100"
+            class="form-control barra" />
     </div>
     <div class="col-1">
-        <button mat-fab class="btn-pesquisa-icon">
+        <button mat-fab class="btn-pesquisa-icon" (click)="pesquisar()">
             <mat-icon>search</mat-icon>
         </button>
     </div>

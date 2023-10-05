@@ -6,6 +6,7 @@
 .mat-form-field-outline {
     border-radius: 10px;
 }
+
 .head {
     padding: 16px;
     background-color: #323f4e;
@@ -16,4 +17,19 @@
     color: white;
     font-weight: 500;
     background-color: #323f4e;
+}
+
+.cell {
+    padding: 0 16px 0 16px;
+    vertical-align: middle !important;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon {
+    color: #323F4E;
+    margin-right: 16px;
+    font-size: 20px;
 }

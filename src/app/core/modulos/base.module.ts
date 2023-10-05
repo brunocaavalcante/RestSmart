@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { BarraPesquisaComponent } from '../components/barra-pesquisa/barra-pesquisa.component';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
+
 
 const COMPONENTS = [
   BarraPesquisaComponent
@@ -12,6 +15,9 @@ const COMPONENTS = [
   declarations: [COMPONENTS],
   imports: [
     CommonModule,
+    FormsModule,
+    ReactiveFormsModule,
+    TypeaheadModule.forRoot(),
     MatIconModule,
     MatButtonModule
   ],
