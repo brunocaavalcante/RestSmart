@@ -15,10 +15,12 @@ import { environment } from 'src/environments/environment';
 import { UsuarioService } from './core/services/usuario.service';
 import { LocalStore } from './core/stores/local.store';
 import { ClienteService } from './core/services/cliente.service';
+import { DialogAvisoComponent } from './core/components/dialogs/dialog-aviso/dialog-aviso.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    DialogAvisoComponent
   ],
   imports: [
     BrowserModule,

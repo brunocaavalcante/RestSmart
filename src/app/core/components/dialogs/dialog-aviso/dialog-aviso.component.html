@@ -1,0 +1,23 @@
+<div class="container p-3">
+    <h2 mat-dialog-title class="text-center">{{ data.title }}</h2>
+
+    <div mat-dialog-content *ngIf="data.description" class="mb-5 text-center" [innerHTML]="data.description"></div>
+
+    <div class="dialog-sucess" *ngIf="data.sucess">
+        <div mat-dialog-actions align="center">
+            <i class="fa-solid fa-circle-check bt-sucess" (click)="onConfirm()"></i>
+        </div>
+    </div>
+
+    <div class="dialog-error" *ngIf="data.error">
+        <div mat-dialog-actions align="end">
+            <button class="aviso-btnOk btn btn-danger" (click)="onConfirm()">{{ data.okButton }}</button>
+        </div>
+    </div>
+
+    <div class="dialog-aviso" *ngIf="data.aviso">
+        <div mat-dialog-actions align="end">
+            <button class="aviso-btnOk btn btn-success" (click)="onConfirm()">{{ data.okButton }}</button>
+        </div>
+    </div>
+</div>

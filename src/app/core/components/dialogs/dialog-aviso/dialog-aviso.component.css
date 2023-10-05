@@ -1,0 +1,10 @@
+.bt-sucess {
+    color: #36ae2d;
+    font-size: 4em;
+    cursor: pointer;
+}
+
+.aviso-btnOk {
+    padding-right: 7%;
+    padding-left: 7%;
+}

@@ -1,7 +1,10 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
+import { DialogData } from 'src/app/core/components/dialogs/dialog.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -16,7 +19,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   usuarioForm!: FormGroup;
 
-  constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService,
+  constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, private dialog: MatDialog,
     private clienteService: ClienteService) {
     super(router, store);
 
@@ -80,9 +83,13 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
 
   salvar() {
 
-    if (!this.usuario) console.log("Fazer login");
-
-    if (this.usuarioForm.dirty && this.usuarioForm.valid) {
+    if (!this.usuario) {
+      this.openDialogErro("Sessão expirada, por favor faça login novamente!")
+        .afterClosed().subscribe((value: any) => {
+          this.router.navigate(['/usuario/login']);
+        });
+    }
+    else if (this.usuarioForm.dirty && this.usuarioForm.valid) {
       this.usuarioForm.get('endereco.logradouro')?.enable();
       this.usuarioForm.get('endereco.bairro')?.enable();
       this.usuarioForm.get('endereco.cep')?.enable();
@@ -98,7 +105,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
         this.usuarioForm.get('endereco.estado')?.disable();
         this.router.navigate(['/cliente/']);
       })
-        .catch(erro => console.log("Erro:" + erro));
+        .catch(erro => this.openDialogErro("Ocorreu um erro ao processar os dados, tente novamente"));
     }
   }
 
@@ -131,4 +138,15 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
       }
     });
   }
+
+  openDialogErro(text: string): any {
+    const data: DialogData = {
+      title: 'Atenção!',
+      description: text,
+      okButton: '  OK  ',
+      error: true
+    };
+    return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
+  }
+
 }
