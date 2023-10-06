@@ -1,0 +1,10 @@
+<div class="container p-3">
+    <h2 mat-dialog-title class="text-center">{{ data.title }}</h2>
+
+    <div mat-dialog-content *ngIf="data.description" class="mb-5 text-center" [innerHTML]="data.description"></div>
+
+    <div mat-dialog-actions align="center">
+        <button *ngIf="data.cancelButton" class="btn btn-cancel" (click)="onCancel()">{{ data.cancelButton }}</button>
+        <button class="btn btn-ok ms-4" (click)="onConfirm()">{{ data.okButton }}</button>
+    </div>
+</div>

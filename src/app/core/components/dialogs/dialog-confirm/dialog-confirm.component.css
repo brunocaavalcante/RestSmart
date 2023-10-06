@@ -1,0 +1,8 @@
+.btn-ok {
+    background-color: var(--d-azul);
+    color: white;
+}
+
+.btn-cancel {
+    background: #ebeae8;
+}

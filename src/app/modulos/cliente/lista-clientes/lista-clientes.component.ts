@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
+import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
 import { DialogData } from 'src/app/core/components/dialogs/dialog.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -72,15 +73,7 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
   }
 
   excluir(item: any) {
-    if (item) {
-      this.service.excluirCliente(item).then(() => {
-
-      })
-        .catch((error) => {
-          console.error(error);
-          this.openDialogErro("Error ao exluir o cliente, tente novamente!");
-        });
-    }
+    if (item) this.openDialogConfirmarExclusao(item);
   }
 
   openDialogErro(text: string): any {
@@ -91,5 +84,41 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
       error: true
     };
     return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
+  }
+
+  openDialogConfirmarExclusao(item: any): void {
+
+    const data: DialogData = {
+      title: 'Deseja excluir o cliente? A exclusão sera permanente.',
+      okButton: 'EXCLUIR',
+      cancelButton: 'CANCELAR'
+    };
+
+    const dialogRef = this.dialog.open(DialogConfirmComponent, { width: '500px', data: data });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.spinner.show();
+
+        this.service.excluirCliente(item).then(() => {
+          this.openDialogSucess();
+        })
+          .catch((error) => {
+            console.error(error);
+            this.openDialogErro("Error ao exluir o cliente, tente novamente!");
+          });
+
+        this.spinner.hide();
+      }
+    });
+  }
+
+  openDialogSucess() {
+    const data: DialogData = {
+      title: 'Cliente excluido com sucesso!',
+      okButton: 'OK',
+      sucess: true
+    };
+    this.dialog.open(DialogAvisoComponent, { width: '500px', data: data });
   }
 }
