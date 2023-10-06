@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
+import { NgxSpinnerModule } from 'ngx-spinner';
 
 
 const COMPONENTS = [
@@ -19,8 +20,9 @@ const COMPONENTS = [
     ReactiveFormsModule,
     TypeaheadModule.forRoot(),
     MatIconModule,
-    MatButtonModule
+    MatButtonModule,
+    NgxSpinnerModule
   ],
-  exports: [COMPONENTS]
+  exports: [COMPONENTS, NgxSpinnerModule]
 })
 export class BaseModule { }
