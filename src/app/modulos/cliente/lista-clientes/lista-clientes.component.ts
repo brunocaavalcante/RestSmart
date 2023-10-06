@@ -1,8 +1,11 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
+import { DialogData } from 'src/app/core/components/dialogs/dialog.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 
@@ -21,7 +24,8 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
   listaAux: any[] = [];
   itens: any[] = [];
 
-  constructor(router: Router, store: LocalStore, private service: ClienteService, private spinner: NgxSpinnerService,) {
+  constructor(router: Router, store: LocalStore, private service: ClienteService,
+    private dialog: MatDialog, private spinner: NgxSpinnerService,) {
     super(router, store);
   }
 
@@ -65,5 +69,27 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
     } else {
       this.lista = this.listaAux;
     }
+  }
+
+  excluir(item: any) {
+    if (item) {
+      this.service.excluirCliente(item).then(() => {
+
+      })
+        .catch((error) => {
+          console.error(error);
+          this.openDialogErro("Error ao exluir o cliente, tente novamente!");
+        });
+    }
+  }
+
+  openDialogErro(text: string): any {
+    const data: DialogData = {
+      title: 'Atenção!',
+      description: text,
+      okButton: '  OK  ',
+      error: true
+    };
+    return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
   }
 }

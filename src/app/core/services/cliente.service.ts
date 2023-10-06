@@ -25,13 +25,23 @@ export class ClienteService extends BaseService {
     }
 
     obterTodosClientes(): Observable<UsuarioModel[]> {
-        return this.afs.collection<UsuarioModel>('clientes').valueChanges()
+        return this.afs.collection<UsuarioModel>('clientes').snapshotChanges()
             .pipe(
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as UsuarioModel;
+                        data.id = a.payload.doc.id;
+                        return data;
+                    })),
                 catchError(super.serviceError)
             );
     }
 
     criarCliente(user: UsuarioModel) {
         return this.afs.collection(`clientes`).add(user);
+    }
+
+    excluirCliente(user: UsuarioModel): Promise<void> {
+        return this.afs.collection('clientes').doc(user.id).delete();
     }
 }
