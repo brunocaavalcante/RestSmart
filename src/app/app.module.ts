@@ -17,12 +17,14 @@ import { LocalStore } from './core/stores/local.store';
 import { ClienteService } from './core/services/cliente.service';
 import { DialogAvisoComponent } from './core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogConfirmComponent } from './core/components/dialogs/dialog-confirm/dialog-confirm.component';
+import { DialogCustomComponent } from './core/components/dialogs/dialog-custom/dialog-custom.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     DialogAvisoComponent,
-    DialogConfirmComponent
+    DialogConfirmComponent,
+    DialogCustomComponent
   ],
   imports: [
     BrowserModule,

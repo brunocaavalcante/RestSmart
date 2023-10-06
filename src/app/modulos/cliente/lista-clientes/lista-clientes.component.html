@@ -25,7 +25,7 @@
                         <span class="material-symbols-outlined"> more_vert </span>
                     </button>
                     <mat-menu #menu="matMenu" xPosition="after">
-                        <button mat-menu-item>
+                        <button mat-menu-item (click)="detalhes(item)">
                             <span class="material-symbols-outlined icon"> visibility</span>
                             <span>Detalhes</span>
                         </button>

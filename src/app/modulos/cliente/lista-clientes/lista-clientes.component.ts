@@ -6,9 +6,11 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
+import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
 import { DialogData } from 'src/app/core/components/dialogs/dialog.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
+import { DetalheClienteComponent } from '../detalhe-cliente/detalhe-cliente.component';
 
 @Component({
   selector: 'app-lista-clientes',
@@ -76,6 +78,12 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
     if (item) this.openDialogConfirmarExclusao(item);
   }
 
+  detalhes(item: any) {
+    const componentType = DetalheClienteComponent;
+    const inputData = item;
+    this.openCustomDialog({ componentType, inputData });
+  }
+
   openDialogErro(text: string): any {
     const data: DialogData = {
       title: 'Atenção!',
@@ -120,5 +128,12 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
       sucess: true
     };
     this.dialog.open(DialogAvisoComponent, { width: '500px', data: data });
+  }
+
+  openCustomDialog(data: any): void {
+    this.dialog.open(DialogCustomComponent, {
+      width: '550px',
+      data: data
+    });
   }
 }
