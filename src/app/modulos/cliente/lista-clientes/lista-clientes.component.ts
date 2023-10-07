@@ -84,6 +84,15 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
     this.openCustomDialog({ componentType, inputData });
   }
 
+  editar(item: any) {
+    if (item) {
+      this.store.setData('cliente', item);
+      this.router.navigate(['/cliente/cadastro']);
+    } else {
+      this.openDialogErro("Error ao editar o cliente, tente novamente!");
+    }
+  }
+
   openDialogErro(text: string): any {
     const data: DialogData = {
       title: 'Atenção!',

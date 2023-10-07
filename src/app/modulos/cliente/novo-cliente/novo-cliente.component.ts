@@ -21,6 +21,9 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
   usuarioForm!: FormGroup;
   cliente!: UsuarioModel;
 
+  editar: boolean = false;
+  title: string = "Cadastro de Clientes";
+
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, private dialog: MatDialog,
     private clienteService: ClienteService) {
     super(router, store);
@@ -63,6 +66,10 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
 
   ngOnInit() {
 
+    this.store.getData('cliente').subscribe(value => {
+      if (value) { this.cliente = value; this.title = "Editar Cliente"; }
+    });
+
     this.usuarioForm = this.fb.group({
       nome: ['', [Validators.required]],
       telefone: ['', [Validators.required, telefoneValidator]],
@@ -80,7 +87,24 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
   }
 
   ngAfterViewInit(): void {
-    super.configurarValidacaoFormularioBase(this.formInputElements, this.usuarioForm)
+    super.configurarValidacaoFormularioBase(this.formInputElements, this.usuarioForm);
+
+    if (this.cliente) {
+      this.editar = true;
+      this.usuarioForm.patchValue({
+        nome: this.cliente.nome,
+        telefone: this.cliente.telefone,
+        telefoneAuxiliar: this.cliente.telefoneAuxiliar,
+        endereco: {
+          cep: this.cliente.endereco.cep,
+          logradouro: this.cliente.endereco.logradouro,
+          bairro: this.cliente.endereco.bairro,
+          cidade: this.cliente.endereco.cidade,
+          estado: this.cliente.endereco.estado,
+          numero: this.cliente.endereco.numero
+        }
+      });
+    }
   }
 
   salvar() {
@@ -99,15 +123,26 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
       this.usuarioForm.get('endereco.estado')?.enable();
       this.cliente = Object.assign({}, this.cliente, this.usuarioForm.value);
 
-      this.clienteService.criarCliente(this.cliente!).then((value) => {
-        this.usuarioForm.get('endereco.logradouro')?.disable();
-        this.usuarioForm.get('endereco.bairro')?.disable();
-        this.usuarioForm.get('endereco.cep')?.disable();
-        this.usuarioForm.get('endereco.cidade')?.disable();
-        this.usuarioForm.get('endereco.estado')?.disable();
-        this.router.navigate(['/cliente/']);
-      })
-        .catch(erro => this.openDialogErro("Ocorreu um erro ao processar os dados, tente novamente"));
+      if (this.editar == false) {
+        this.clienteService.criarCliente(this.cliente!).then((value) => {
+          this.router.navigate(['/cliente/']);
+        })
+          .catch(erro => this.openDialogErro("Ocorreu um erro ao processar os dados, tente novamente"));
+      }
+
+      if (this.editar) {
+        debugger;
+        this.clienteService.atualizarCliente(this.cliente!).then((value) => {
+          this.router.navigate(['/cliente/']);
+        })
+          .catch(erro => this.openDialogErro("Ocorreu um erro ao processar os dados, tente novamente"));
+      }
+
+      this.usuarioForm.get('endereco.logradouro')?.disable();
+      this.usuarioForm.get('endereco.bairro')?.disable();
+      this.usuarioForm.get('endereco.cep')?.disable();
+      this.usuarioForm.get('endereco.cidade')?.disable();
+      this.usuarioForm.get('endereco.estado')?.disable();
     }
   }
 

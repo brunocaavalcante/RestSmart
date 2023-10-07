@@ -5,4 +5,5 @@ export interface EnderecoModel {
     estado: string;
     logradouro: string;
     complemento: string;
+    numero: string;
 }

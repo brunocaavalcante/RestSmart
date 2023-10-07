@@ -4,12 +4,12 @@
     <div mat-dialog-content class="mb-5">
         <div class="row mb-2">
             <div class="col-3 text">Telefone:</div>
-            <div class="col">{{inputData.telefone}}</div>
+            <div class="col">{{inputData.telefone | mask: '(00) 00000-0000||(00) 0000-0000'}}</div>
         </div>
 
         <div class="row mb-2">
             <div class="col-3 text">CEP:</div>
-            <div class="col">{{inputData.endereco.cep}}</div>
+            <div class="col">{{inputData.endereco.cep | mask: "00000-000"}}</div>
         </div>
 
         <div class="row mb-2">

@@ -37,6 +37,10 @@ export class ClienteService extends BaseService {
             );
     }
 
+    atualizarCliente(user: UsuarioModel) {
+        return this.afs.collection('clientes').doc(user.id).update(user);
+    }
+
     criarCliente(user: UsuarioModel) {
         return this.afs.collection(`clientes`).add(user);
     }
