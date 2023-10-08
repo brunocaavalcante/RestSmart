@@ -6,7 +6,7 @@ import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
 import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
-import { ProdutoModel } from 'src/app/core/models/produto.model';
+import { CategoriaProdutoModel, ProdutoModel } from 'src/app/core/models/produto.model';
 import { ProdutoService } from 'src/app/core/services/produto.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { NovaCategoriaProdutoComponent } from '../nova-categoria-produto/nova-categoria-produto.component';
@@ -22,6 +22,8 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   editar: boolean = false;
   title: string = "Cadastro de Produto";
   produto!: ProdutoModel;
+  listaStatus = ['Ativo', 'Inativo'];
+  listaCategorias: CategoriaProdutoModel[] = [];
 
   constructor(router: Router, store: LocalStore, private dialog: MatDialog, private produtoService: ProdutoService, private fb: FormBuilder) {
     super(router, store);
@@ -68,6 +70,13 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     });
 
     this.form.patchValue({ disponibilidade: 'true' });
+    this.populaCategoria();
+  }
+
+  populaCategoria() {
+    this.produtoService.obterCategorias().subscribe(x => {
+      this.listaCategorias = x;
+    });
   }
 
   salvar() {
@@ -123,5 +132,4 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     };
     return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
   }
-
 }

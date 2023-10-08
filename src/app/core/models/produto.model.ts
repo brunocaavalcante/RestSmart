@@ -14,6 +14,6 @@ export interface ProdutoModel {
 
 export interface CategoriaProdutoModel {
     id: string;
-    descricao: string;
+    nome: string;
     ativa: boolean;
 }

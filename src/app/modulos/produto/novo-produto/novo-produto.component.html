@@ -68,7 +68,8 @@
                                         name="categoria" [ngClass]="{ 'is-invalid': displayMessage['categoria'] }"
                                         required>
                                         <option value="" disabled>Selecione uma categoria</option>
-                                        <!-- Adicione opções de categoria aqui -->
+                                        <option *ngFor="let item of listaCategorias" value="{{item.id}}">{{item.nome}}
+                                        </option>
                                     </select>
                                     <span class="text-danger" *ngIf="displayMessage['categoria']">
                                         <p [innerHTML]="displayMessage['categoria']"></p>
@@ -89,7 +90,7 @@
                             <select class="form-control" formControlName="status" id="status" name="status"
                                 [ngClass]="{ 'is-invalid': displayMessage['status'] }" required>
                                 <option value="" disabled>Selecione um status</option>
-                                <!-- Adicione opções de status aqui -->
+                                <option *ngFor="let item of listaStatus" value="item">{{item}}</option>
                             </select>
                             <span class="text-danger" *ngIf="displayMessage['status']">
                                 <p [innerHTML]="displayMessage['status']"></p>
