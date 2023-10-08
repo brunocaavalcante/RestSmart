@@ -1,0 +1,21 @@
+<div class="container p-3">
+    <h2 mat-dialog-title>{{title}}</h2>
+
+    <div mat-dialog-content>
+        <form [formGroup]="form" (ngSubmit)="salvar()">
+            <div class="mb-3 form-floating form-group">
+                <input type="text" class="form-control" formControlName="nome" id="nome" name="nome"
+                    [ngClass]="{ 'is-invalid': displayMessage['nome'] }" required>
+                <label class="control-label" for="nome">Nome da Categoria:</label>
+                <span class="text-danger" *ngIf="displayMessage['nome']">
+                    <p [innerHTML]="displayMessage['nome']"></p>
+                </span>
+            </div>
+            <div class="row justify-content-end">
+                <button type="button" class="btn col-3 btn-danger m-3" (click)="closeDialog()">Cancelar</button>
+                <button type="submit" class="btn col-3 d-azul m-3" style="color:white"
+                    [disabled]="!form.valid">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>

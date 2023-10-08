@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { BaseService } from "./base.service";
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Observable, catchError, map } from "rxjs";
-import { ProdutoModel } from "../models/produto.model";
+import { CategoriaProdutoModel, ProdutoModel } from "../models/produto.model";
 
 @Injectable({ providedIn: 'root' })
 export class ProdutoService extends BaseService {
@@ -47,5 +47,23 @@ export class ProdutoService extends BaseService {
 
     excluirProduto(item: ProdutoModel): Promise<void> {
         return this.afs.collection('produtos').doc(item.id).delete();
+    }
+
+    /*Categoria Produto*/
+    obterCategorias(): Observable<CategoriaProdutoModel[]> {
+        return this.afs.collection<CategoriaProdutoModel>('categoriaProdutos').snapshotChanges()
+            .pipe(
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as CategoriaProdutoModel;
+                        data.id = a.payload.doc.id;
+                        return data;
+                    })),
+                catchError(super.serviceError)
+            );
+    }
+
+    criarCategoriaProduto(item: CategoriaProdutoModel) {
+        return this.afs.collection(`categoriaProdutos`).add(item);
     }
 }

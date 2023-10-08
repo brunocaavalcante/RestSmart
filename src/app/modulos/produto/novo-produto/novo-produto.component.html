@@ -60,16 +60,27 @@
                 <div class="card">
                     <div class="card-body">
                         <!-- Categoria -->
-                        <div class="mb-3">
-                            <label for="categoria">Categoria:</label>
-                            <select class="form-control" formControlName="categoria" id="categoria" name="categoria"
-                                [ngClass]="{ 'is-invalid': displayMessage['categoria'] }" required>
-                                <option value="" disabled>Selecione uma categoria</option>
-                                <!-- Adicione opções de categoria aqui -->
-                            </select>
-                            <span class="text-danger" *ngIf="displayMessage['categoria']">
-                                <p [innerHTML]="displayMessage['categoria']"></p>
-                            </span>
+                        <div class="row">
+                            <div class="col">
+                                <div class="mb-3">
+                                    <label for="categoria">Categoria:</label>
+                                    <select class="form-control" formControlName="categoria" id="categoria"
+                                        name="categoria" [ngClass]="{ 'is-invalid': displayMessage['categoria'] }"
+                                        required>
+                                        <option value="" disabled>Selecione uma categoria</option>
+                                        <!-- Adicione opções de categoria aqui -->
+                                    </select>
+                                    <span class="text-danger" *ngIf="displayMessage['categoria']">
+                                        <p [innerHTML]="displayMessage['categoria']"></p>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-1">
+                                <button mat-fab color="primary" type="button" matTooltip="Nova Categoria"
+                                    (click)="openPopupAddCategoria()" class="small-fab mt-4">
+                                    <mat-icon>add</mat-icon>
+                                </button>
+                            </div>
                         </div>
 
                         <!-- Status -->
@@ -106,7 +117,7 @@
                 <h2>Imagem</h2>
                 <div class="card align-items-center">
                     <div class="card-body">
-                        <span class="material-symbols-outlined add-img">
+                        <span class="material-symbols-outlined add-img" matTooltip="Adicionar imagem ao produto">
                             add_photo_alternate
                         </span>
                     </div>

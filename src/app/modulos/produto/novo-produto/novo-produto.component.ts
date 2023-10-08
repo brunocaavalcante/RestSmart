@@ -4,10 +4,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
+import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
 import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { ProdutoModel } from 'src/app/core/models/produto.model';
 import { ProdutoService } from 'src/app/core/services/produto.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
+import { NovaCategoriaProdutoComponent } from '../nova-categoria-produto/nova-categoria-produto.component';
 
 @Component({
   selector: 'app-novo-produto',
@@ -97,6 +99,19 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     else if (!this.form.dirty && this.editar) {
       this.openDialog("Não houve mudança nos dados por favor verifique!", DialogType.Aviso);
     }
+  }
+
+  openPopupAddCategoria() {
+    const componentType = NovaCategoriaProdutoComponent;
+    const inputData = {};
+    this.openCustomDialog({ componentType, inputData });
+  }
+
+  openCustomDialog(data: any): void {
+    this.dialog.open(DialogCustomComponent, {
+      width: '550px',
+      data: data
+    });
   }
 
   openDialog(text: string, tipo: DialogType): any {

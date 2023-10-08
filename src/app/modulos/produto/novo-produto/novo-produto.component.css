@@ -3,3 +3,11 @@
     cursor: pointer;
     color: #c7c6d5;
 }
+
+.small-fab {
+    width: 29px;
+    height: 29px;
+    font-size: 14px;
+    background-color: var(--laranja);
+    color: black;
+}

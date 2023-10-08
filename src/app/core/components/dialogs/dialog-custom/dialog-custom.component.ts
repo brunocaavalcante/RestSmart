@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ComponentFactoryResolver, Inject, Injector, Input, ViewChild, ViewContainerRef } from '@angular/core';
-import { MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-custom-dialog',
@@ -12,7 +12,8 @@ export class DialogCustomComponent implements AfterViewInit {
   constructor(
     private componentFactoryResolver: ComponentFactoryResolver,
     private injector: Injector,
-    @Inject(MAT_DIALOG_DATA) public componentData: any // Altere o nome da variável para componentData
+    @Inject(MAT_DIALOG_DATA) public componentData: any,
+    private dialogRef: MatDialogRef<DialogCustomComponent>
   ) { }
 
   ngAfterViewInit() {

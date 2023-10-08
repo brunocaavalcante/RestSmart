@@ -5,16 +5,19 @@ import { ProdutoRoutingModule } from './produto.route';
 import { NovoProdutoComponent } from './novo-produto/novo-produto.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
+import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
+import { NovaCategoriaProdutoComponent } from './nova-categoria-produto/nova-categoria-produto.component';
 
 @NgModule({
-  declarations: [ProdutoAppComponent, NovoProdutoComponent],
+  declarations: [ProdutoAppComponent, NovoProdutoComponent, NovaCategoriaProdutoComponent],
   imports: [
     CommonModule,
     ProdutoRoutingModule,
     FormsModule,
     ReactiveFormsModule,
     NgxMaskDirective,
-    NgxMaskPipe
+    NgxMaskPipe,
+    AngularMaterialModule
   ]
 })
 export class ProdutoModule { }
