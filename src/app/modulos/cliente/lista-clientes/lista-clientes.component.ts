@@ -7,7 +7,7 @@ import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
 import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
-import { DialogData } from 'src/app/core/components/dialogs/dialog.model';
+import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { DetalheClienteComponent } from '../detalhe-cliente/detalhe-cliente.component';
@@ -89,18 +89,8 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
       this.store.setData('cliente', item);
       this.router.navigate(['/cliente/cadastro']);
     } else {
-      this.openDialogErro("Error ao editar o cliente, tente novamente!");
+      this.openDialog("Atenção!", "Error ao editar o cliente, tente novamente!", DialogType.Erro);
     }
-  }
-
-  openDialogErro(text: string): any {
-    const data: DialogData = {
-      title: 'Atenção!',
-      description: text,
-      okButton: '  OK  ',
-      error: true
-    };
-    return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
   }
 
   openDialogConfirmarExclusao(item: any): void {
@@ -108,7 +98,7 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
     const data: DialogData = {
       title: 'Deseja excluir o cliente? A exclusão sera permanente.',
       okButton: 'EXCLUIR',
-      cancelButton: 'CANCELAR'
+      cancelButton: 'CANCELAR',
     };
 
     const dialogRef = this.dialog.open(DialogConfirmComponent, { width: '500px', data: data });
@@ -118,11 +108,11 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
         this.spinner.show();
 
         this.service.excluirCliente(item).then(() => {
-          this.openDialogSucess();
+          this.openDialog("Operação efetuada com sucesso!", "", DialogType.Sucesso);
         })
           .catch((error) => {
             console.error(error);
-            this.openDialogErro("Error ao exluir o cliente, tente novamente!");
+            this.openDialog("Atenção", "Error ao exluir o cliente, tente novamente!", DialogType.Erro);
           });
 
         this.spinner.hide();
@@ -130,11 +120,12 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
     });
   }
 
-  openDialogSucess() {
+  openDialog(title: string, descricao: string, tipo: DialogType) {
     const data: DialogData = {
-      title: 'Cliente excluido com sucesso!',
+      title: title,
       okButton: 'OK',
-      sucess: true
+      description: descricao,
+      type: tipo
     };
     this.dialog.open(DialogAvisoComponent, { width: '500px', data: data });
   }

@@ -3,7 +3,7 @@
 
     <div mat-dialog-content *ngIf="data.description" class="mb-5 text-center" [innerHTML]="data.description"></div>
 
-    <div class="dialog-sucess" *ngIf="data.sucess">
+    <div class="dialog-sucess" *ngIf="data.type === DialogType.Sucesso">
         <div mat-dialog-actions align="center">
             <span class="material-symbols-outlined bt-sucess" (click)="onConfirm()">
                 check_circle
@@ -11,13 +11,13 @@
         </div>
     </div>
 
-    <div class="dialog-error" *ngIf="data.error">
+    <div class="dialog-error" *ngIf="data.type === DialogType.Erro">
         <div mat-dialog-actions align="end">
             <button class="aviso-btnOk btn btn-danger" (click)="onConfirm()">{{ data.okButton }}</button>
         </div>
     </div>
 
-    <div class="dialog-aviso" *ngIf="data.aviso">
+    <div class="dialog-aviso" *ngIf="data.type === DialogType.Aviso">
         <div mat-dialog-actions align="end">
             <button class="aviso-btnOk btn btn-success" (click)="onConfirm()">{{ data.okButton }}</button>
         </div>

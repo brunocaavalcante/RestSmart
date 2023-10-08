@@ -3,7 +3,11 @@ export interface DialogData {
     description?: string;
     okButton?: string;
     cancelButton?: string;
-    sucess?: boolean;
-    error?: boolean;
-    aviso?: boolean;
+    type?: DialogType;
+}
+
+export enum DialogType {
+    Aviso,
+    Erro,
+    Sucesso
 }

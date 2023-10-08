@@ -1,11 +1,14 @@
 import { NgModule } from "@angular/core";
 import { RouterModule, Routes } from "@angular/router";
 import { ProdutoAppComponent } from "./produto.app.component";
+import { NovoProdutoComponent } from "./novo-produto/novo-produto.component";
 
 const router: Routes = [
     {
         path: '', component: ProdutoAppComponent,
-        children: []
+        children: [
+            { path: 'cadastro', component: NovoProdutoComponent }
+        ]
     }
 ]
 

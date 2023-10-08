@@ -4,7 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
-import { DialogData } from 'src/app/core/components/dialogs/dialog.model';
+import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { UsuarioModel } from 'src/app/core/models/usuario.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
@@ -108,9 +108,8 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
   }
 
   salvar() {
-
     if (!this.usuario) {
-      this.openDialogErro("Sessão expirada, por favor faça login novamente!")
+      this.openDialog("Sessão expirada, por favor faça login novamente!", DialogType.Erro)
         .afterClosed().subscribe((value: any) => {
           this.router.navigate(['/usuario/login']);
         });
@@ -127,15 +126,14 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
         this.clienteService.criarCliente(this.cliente!).then((value) => {
           this.router.navigate(['/cliente/']);
         })
-          .catch(erro => this.openDialogErro("Ocorreu um erro ao processar os dados, tente novamente"));
+          .catch(erro => this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
       }
 
       if (this.editar) {
-        debugger;
         this.clienteService.atualizarCliente(this.cliente!).then((value) => {
           this.router.navigate(['/cliente/']);
         })
-          .catch(erro => this.openDialogErro("Ocorreu um erro ao processar os dados, tente novamente"));
+          .catch(erro => this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
       }
 
       this.usuarioForm.get('endereco.logradouro')?.disable();
@@ -143,6 +141,10 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
       this.usuarioForm.get('endereco.cep')?.disable();
       this.usuarioForm.get('endereco.cidade')?.disable();
       this.usuarioForm.get('endereco.estado')?.disable();
+      this.store.reset('cliente');
+    }
+    else if (!this.usuarioForm.dirty && this.editar) {
+      this.openDialog("Não houve mudança nos dados por favor verifique!", DialogType.Aviso);
     }
   }
 
@@ -176,12 +178,12 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
     });
   }
 
-  openDialogErro(text: string): any {
+  openDialog(text: string, tipo: DialogType): any {
     const data: DialogData = {
       title: 'Atenção!',
       description: text,
       okButton: '  OK  ',
-      error: true
+      type: tipo
     };
     return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
   }

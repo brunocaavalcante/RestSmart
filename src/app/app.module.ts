@@ -18,6 +18,7 @@ import { ClienteService } from './core/services/cliente.service';
 import { DialogAvisoComponent } from './core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogConfirmComponent } from './core/components/dialogs/dialog-confirm/dialog-confirm.component';
 import { DialogCustomComponent } from './core/components/dialogs/dialog-custom/dialog-custom.component';
+import { ProdutoService } from './core/services/produto.service';
 
 @NgModule({
   declarations: [
@@ -38,7 +39,7 @@ import { DialogCustomComponent } from './core/components/dialogs/dialog-custom/d
   ],
   providers: [
     EnderecoService, UsuarioService, LocalStore, ClienteService,
-    provideEnvironmentNgxMask()
+    ProdutoService, provideEnvironmentNgxMask()
   ],
   bootstrap: [AppComponent]
 })
