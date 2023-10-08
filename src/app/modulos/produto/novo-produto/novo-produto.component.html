@@ -31,8 +31,9 @@
                 <div class="card">
                     <div class="card-body">
                         <div class="mb-3 form-floating form-group">
-                            <input type="number" class="form-control" formControlName="valorCusto" id="valorCusto"
-                                name="valorCusto" [ngClass]="{ 'is-invalid': displayMessage['valorCusto'] }" required>
+                            <input type="text" class="form-control" formControlName="valorCusto" id="valorCusto"
+                                mask="separator.2" [thousandSeparator]="'.'" prefix="R$ " decimal=","
+                                [ngClass]="{ 'is-invalid': displayMessage['valorCusto'] }" required>
                             <label class="control-label" for="valorCusto">Valor de Custo:</label>
                             <span class="text-danger" *ngIf="displayMessage['valorCusto']">
                                 <p [innerHTML]="displayMessage['valorCusto']"></p>
@@ -40,8 +41,9 @@
                         </div>
 
                         <div class="mb-3 form-floating form-group">
-                            <input type="number" class="form-control" formControlName="valorVenda" id="valorVenda"
-                                name="valorVenda" [ngClass]="{ 'is-invalid': displayMessage['valorVenda'] }" required>
+                            <input type="text" class="form-control" formControlName="valorVenda" id="valorVenda"
+                                mask="separator.2" [thousandSeparator]="'.'" prefix="R$ " decimal="," name="valorVenda"
+                                [ngClass]="{ 'is-invalid': displayMessage['valorVenda'] }" required>
                             <label class="control-label" for="valorVenda">Valor de Venda:</label>
                             <span class="text-danger" *ngIf="displayMessage['valorVenda']">
                                 <p [innerHTML]="displayMessage['valorVenda']"></p>
@@ -85,7 +87,7 @@
 
                         <!-- Disponibilidade -->
                         <div class="mb-3">
-                            <label class="control-label mb-3">Disponibilidade:</label><br>
+                            <label class="control-label mb-3">Disponível:</label><br>
                             <div class="form-check form-check-inline">
                                 <input class="form-check-input" type="radio" formControlName="disponibilidade"
                                     id="disponivel" value="true">

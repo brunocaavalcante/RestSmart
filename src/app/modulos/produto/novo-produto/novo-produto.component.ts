@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
-import { FormControlName, FormGroup } from '@angular/forms';
+import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
@@ -21,16 +21,51 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   title: string = "Cadastro de Produto";
   produto!: ProdutoModel;
 
-  constructor(router: Router, store: LocalStore, private dialog: MatDialog, private produtoService: ProdutoService) {
+  constructor(router: Router, store: LocalStore, private dialog: MatDialog, private produtoService: ProdutoService, private fb: FormBuilder) {
     super(router, store);
+
+
+    this.validationMessages = {
+      nome: {
+        required: 'Campo obrigatório!',
+        minlength: 'O nome ser maior que 3 caracteres'
+      },
+      descricao: {
+        required: 'Campo obrigatório!',
+      },
+      valorCusto: {
+        required: 'Campo obrigatório!',
+      },
+      valorVenda: {
+        required: 'Campo obrigatório!',
+      },
+      categoria: {
+        required: 'Campo obrigatório!',
+      },
+      status: {
+        required: 'Campo obrigatório!',
+      }
+    };
+
+    super.configurarMensagensValidacaoBase(this.validationMessages);
   }
 
   ngAfterViewInit(): void {
-    throw new Error('Method not implemented.');
+    super.configurarValidacaoFormularioBase(this.formInputElements, this.form);
   }
 
   ngOnInit(): void {
-    throw new Error('Method not implemented.');
+    this.form = this.fb.group({
+      nome: ['', [Validators.required, Validators.minLength(3)]],
+      descricao: ['', [Validators.required]],
+      valorCusto: ['', [Validators.required]],
+      valorVenda: ['', [Validators.required]],
+      categoria: ['', [Validators.required]],
+      status: ['', [Validators.required]],
+      disponibilidade: ['', [Validators.required]],
+    });
+
+    this.form.patchValue({ disponibilidade: 'true' });
   }
 
   salvar() {
