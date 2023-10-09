@@ -10,6 +10,8 @@ import { CategoriaProdutoModel, ProdutoModel } from 'src/app/core/models/produto
 import { ProdutoService } from 'src/app/core/services/produto.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { NovaCategoriaProdutoComponent } from '../nova-categoria-produto/nova-categoria-produto.component';
+import { AngularFireStorage } from '@angular/fire/compat/storage';
+import { Observable, finalize } from 'rxjs';
 
 @Component({
   selector: 'app-novo-produto',
@@ -21,11 +23,15 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   form!: FormGroup;
   editar: boolean = false;
   title: string = "Cadastro de Produto";
-  produto!: ProdutoModel;
+  produto?: ProdutoModel;
   listaStatus = ['Ativo', 'Inativo'];
   listaCategorias: CategoriaProdutoModel[] = [];
+  uploadPercent?: Observable<number | undefined>;
+  downloadURL: string = "";
+  filePath: string = "";
 
-  constructor(router: Router, store: LocalStore, private dialog: MatDialog, private produtoService: ProdutoService, private fb: FormBuilder) {
+  constructor(router: Router, store: LocalStore, private dialog: MatDialog, private produtoService: ProdutoService,
+    private fb: FormBuilder, private storage: AngularFireStorage) {
     super(router, store);
 
 
@@ -68,15 +74,12 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
       status: ['', [Validators.required]],
       disponibilidade: ['', [Validators.required]],
     });
-
     this.form.patchValue({ disponibilidade: 'true' });
     this.populaCategoria();
   }
 
   populaCategoria() {
-    this.produtoService.obterCategorias().subscribe(x => {
-      this.listaCategorias = x;
-    });
+    this.produtoService.obterCategorias().subscribe(x => this.listaCategorias = x);
   }
 
   salvar() {
@@ -87,7 +90,11 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
         });
     }
     else if (this.form.dirty && this.form.valid) {
-      this.produto = Object.assign({}, this.produto, this.form.value);
+      const model = Object.assign({}, this.produto, this.form.value);
+      model.refImagem = this.filePath;
+      model.urlImagem = this.downloadURL;
+      model.categoriaProduto = this.listaCategorias.find(x => x.id == model.categoria);
+      this.produto = model;
 
       if (this.editar == false) {
         this.produtoService.criarProduto(this.produto!).then((value) => {
@@ -108,6 +115,33 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     else if (!this.form.dirty && this.editar) {
       this.openDialog("Não houve mudança nos dados por favor verifique!", DialogType.Aviso);
     }
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    const id = Date.now();
+
+    if (file.type.split('/')[0] !== 'image') {
+      this.openDialog('Selecione um arquivo de imagem válido (PNG ou JPEG).', DialogType.Erro);
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.openDialog('O arquivo é muito grande. O tamanho máximo permitido é de 5MB.', DialogType.Erro);
+      return;
+    }
+
+    if (!this.filePath) this.filePath = `produtos/${id}`;
+    const fileRef = this.storage.ref(this.filePath);
+    const task = this.storage.upload(this.filePath, file);
+
+    this.uploadPercent = task.percentageChanges();
+
+    task.snapshotChanges().pipe(
+      finalize(() => {
+        fileRef.getDownloadURL().subscribe(value => this.downloadURL = value);
+      })
+    ).subscribe();
   }
 
   openPopupAddCategoria() {

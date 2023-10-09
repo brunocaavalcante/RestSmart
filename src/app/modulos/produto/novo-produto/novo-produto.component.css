@@ -11,3 +11,7 @@
     background-color: var(--laranja);
     color: black;
 }
+
+h2 {
+    font-family: 'Signika Negative', sans-serif;
+}

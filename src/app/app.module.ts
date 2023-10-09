@@ -11,6 +11,7 @@ import { EnderecoService } from './core/services/endereco.service';
 import { HttpClientModule } from '@angular/common/http';
 import { AngularFireModule } from '@angular/fire/compat';
 import { AngularFireAuthModule } from '@angular/fire/compat/auth';
+import { AngularFireStorageModule } from '@angular/fire/compat/storage';
 import { environment } from 'src/environments/environment';
 import { UsuarioService } from './core/services/usuario.service';
 import { LocalStore } from './core/stores/local.store';
@@ -36,6 +37,7 @@ import { ProdutoService } from './core/services/produto.service';
     BrowserAnimationsModule,
     AngularFireModule.initializeApp(environment.firebase),
     AngularFireAuthModule,
+    AngularFireStorageModule
   ],
   providers: [
     EnderecoService, UsuarioService, LocalStore, ClienteService,

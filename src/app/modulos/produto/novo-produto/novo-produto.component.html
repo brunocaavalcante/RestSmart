@@ -90,7 +90,7 @@
                             <select class="form-control" formControlName="status" id="status" name="status"
                                 [ngClass]="{ 'is-invalid': displayMessage['status'] }" required>
                                 <option value="" disabled>Selecione um status</option>
-                                <option *ngFor="let item of listaStatus" value="item">{{item}}</option>
+                                <option *ngFor="let item of listaStatus" value="{{item}}">{{item}}</option>
                             </select>
                             <span class="text-danger" *ngIf="displayMessage['status']">
                                 <p [innerHTML]="displayMessage['status']"></p>
@@ -118,15 +118,26 @@
                 <h2>Imagem</h2>
                 <div class="card align-items-center">
                     <div class="card-body">
-                        <span class="material-symbols-outlined add-img" matTooltip="Adicionar imagem ao produto">
-                            add_photo_alternate
-                        </span>
+                        <label class="file-upload-button">
+                            <span *ngIf="!downloadURL" class="material-symbols-outlined add-img"
+                                matTooltip="Adicionar imagem ao produto">
+                                add_photo_alternate
+                            </span>
+                            <input type="file" (change)="onFileSelected($event)" style="display: none;">
+                        </label>
+                        <label class="file-upload-button">
+                            <div *ngIf="downloadURL as url" class="text-center">
+                                <img [src]="url" alt="Imagem do Produto" matTooltip="Alterar imagem do produto"
+                                    style="width: 50%; border-radius: 6%;cursor: pointer;">
+                            </div>
+                            <input type="file" (change)="onFileSelected($event)" style="display: none;">
+                        </label>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div class="row justify-content-end mb-4">
+        <div class="row justify-content-end mb-4 mt-2">
             <button type="button" class="btn col-2 btn-danger m-3" [routerLink]="'/produto/'">Cancelar</button>
             <button type="submit" class="btn col-2 d-azul m-3" style="color:white"
                 [disabled]="!form.valid">Salvar</button>
