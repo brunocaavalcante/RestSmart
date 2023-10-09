@@ -86,6 +86,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     if (!this.usuario) {
       this.openDialog("Sessão expirada, por favor faça login novamente!", DialogType.Erro)
         .afterClosed().subscribe((value: any) => {
+          this.removeImage();
           this.router.navigate(['/usuario/login']);
         });
     }
@@ -98,13 +99,18 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
 
       if (this.editar == false) {
         this.produtoService.criarProduto(this.produto!).then((value) => {
+          this.openDialog("Operação realizada com sucesso!", DialogType.Sucesso);
           this.router.navigate(['/produto/']);
         })
-          .catch(erro => this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+          .catch(erro => {
+            this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro);
+            this.removeImage();
+          });
       }
 
       if (this.editar) {
         this.produtoService.atualizarProduto(this.produto!).then((value) => {
+          this.openDialog("Operação realizada com sucesso!", DialogType.Sucesso);
           this.router.navigate(['/produto/']);
         })
           .catch(erro => this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
@@ -115,6 +121,11 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     else if (!this.form.dirty && this.editar) {
       this.openDialog("Não houve mudança nos dados por favor verifique!", DialogType.Aviso);
     }
+  }
+
+  cancelar() {
+    this.removeImage();
+    this.router.navigate(['/produto/']);
   }
 
   onFileSelected(event: any) {
@@ -142,6 +153,11 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
         fileRef.getDownloadURL().subscribe(value => this.downloadURL = value);
       })
     ).subscribe();
+  }
+
+  removeImage() {
+    if (this.filePath)
+      this.storage.ref(this.filePath).delete();
   }
 
   openPopupAddCategoria() {

@@ -138,7 +138,7 @@
         </div>
 
         <div class="row justify-content-end mb-4 mt-2">
-            <button type="button" class="btn col-2 btn-danger m-3" [routerLink]="'/produto/'">Cancelar</button>
+            <button type="button" class="btn col-2 btn-danger m-3" (click)="cancelar()">Cancelar</button>
             <button type="submit" class="btn col-2 d-azul m-3" style="color:white"
                 [disabled]="!form.valid">Salvar</button>
         </div>
