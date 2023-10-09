@@ -148,6 +148,11 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
     }
   }
 
+  cancelar() {
+    this.store.reset('cliente');
+    this.router.navigate(['/cliente/']);
+  }
+
   buscarEndereco(event: any) {
     this.enderecoService.getEnderecoByCep(event.target.value).subscribe(
       (data: any) => {

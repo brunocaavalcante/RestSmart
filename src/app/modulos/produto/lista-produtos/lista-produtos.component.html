@@ -1,0 +1,30 @@
+<div class="m-5 body">
+    <div class="row">
+        <div class="col-2 m-3 text-center" style="max-width: 95%;" *ngFor="let item of lista$ | async">
+            <div class="card m-3" style="width: 14rem; height: 95%;">
+                <img src="{{item.urlImagem}}" class="card-img-top" style="height: 12em;" alt="...">
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item">
+                            <p class="card-text titulo">{{item.nome}}</p>
+                        </li>
+                        <li class="list-group-item" style="height: 7em;">
+                            <p class="card-text desc">{{item.descricao}}</p>
+                            <p class="card-text preco">{{formataValor(item.valorVenda)}}</p>
+                        </li>
+                        <div class="row justify-content-end mt-4">
+                            <span class="col-1 me-4 material-symbols-outlined icon"
+                                matTooltip="Adicionar ao pedido">favorite</span>
+                            <span class="col-1 me-4 material-symbols-outlined icon-active"
+                                matTooltip="Detalhes">visibility</span>
+                            <span class="col-1 me-4 material-symbols-outlined icon-active"
+                                matTooltip="Editar">edit</span>
+                            <span class="col-1 me-4 material-symbols-outlined icon-active"
+                                matTooltip="Excluir">delete</span>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

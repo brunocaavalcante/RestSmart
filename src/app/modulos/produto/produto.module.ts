@@ -7,9 +7,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { NovaCategoriaProdutoComponent } from './nova-categoria-produto/nova-categoria-produto.component';
+import { ListaProdutosComponent } from './lista-produtos/lista-produtos.component';
 
 @NgModule({
-  declarations: [ProdutoAppComponent, NovoProdutoComponent, NovaCategoriaProdutoComponent],
+  declarations: [ProdutoAppComponent, NovoProdutoComponent, NovaCategoriaProdutoComponent, ListaProdutosComponent],
   imports: [
     CommonModule,
     ProdutoRoutingModule,

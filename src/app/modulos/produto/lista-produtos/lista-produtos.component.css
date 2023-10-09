@@ -1,0 +1,31 @@
+.titulo {
+    color: var(--laranja);
+    font-family: 'Signika Negative', sans-serif;
+    font-size: 22px;
+}
+
+.desc {
+    font-size: small;
+    font-family: 'Hind', sans-serif;
+}
+
+.preco {
+    font-size: larger;
+    font-family: 'Hind', sans-serif;
+    color: var(--d-azul);
+    font-weight: 600;
+}
+
+.icon {
+    color: #cdcdcd;
+    cursor: pointer;
+}
+
+.icon-active {
+    color: var(--laranja);
+    cursor: pointer;
+}
+
+.card-body {
+    padding-bottom: 0;
+}

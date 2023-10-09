@@ -83,7 +83,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   }
 
   salvar() {
-    if (!this.usuario) {
+    if (this.usuario) {
       this.openDialog("Sessão expirada, por favor faça login novamente!", DialogType.Erro)
         .afterClosed().subscribe((value: any) => {
           this.removeImage();
