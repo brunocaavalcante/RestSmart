@@ -1,8 +1,21 @@
 <div class="m-5 body">
+    <div class="row m-3">
+        <div class="col">
+            <mat-chip-listbox aria-label="Fish selection">
+                <mat-chip-option color="accent" (selectionChange)="onFilterChange(item)"
+                    *ngFor="let item of listaCategorias">{{item.nome}}</mat-chip-option>
+            </mat-chip-listbox>
+        </div>
+        <div class="col-2">
+            <button type="button" class="btn d-azul m-3" [routerLink]="['/produto/cadastro']" style="color:white">Novo
+                produto</button>
+        </div>
+    </div>
+
     <div class="row">
-        <div class="col-2 m-3 text-center" style="max-width: 95%;" *ngFor="let item of lista$ | async">
+        <div class="col-2 m-3 text-center" style="max-width: 95%;" *ngFor="let item of listaFiltrada$ | async">
             <div class="card m-3" style="width: 14rem; height: 95%;">
-                <img src="{{item.urlImagem}}" class="card-img-top" style="height: 12em;" alt="...">
+                <img src="{{item.urlImagem}}" class="card-img-top" style="height: 12em;">
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item">
@@ -13,8 +26,8 @@
                             <p class="card-text preco">{{formataValor(item.valorVenda)}}</p>
                         </li>
                         <div class="row justify-content-end mt-4">
-                            <span class="col-1 me-4 material-symbols-outlined icon"
-                                matTooltip="Adicionar ao pedido">favorite</span>
+                            <span class="col-1 me-4 material-symbols-outlined icon-active"
+                                matTooltip="Adicionar ao pedido">add_shopping_cart</span>
                             <span class="col-1 me-4 material-symbols-outlined icon-active"
                                 matTooltip="Detalhes">visibility</span>
                             <span class="col-1 me-4 material-symbols-outlined icon-active"

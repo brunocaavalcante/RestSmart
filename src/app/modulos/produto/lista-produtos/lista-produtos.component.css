@@ -29,3 +29,7 @@
 .card-body {
     padding-bottom: 0;
 }
+
+.body {
+    max-width: 75%;
+}
