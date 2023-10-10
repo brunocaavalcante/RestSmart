@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { NgModule, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
@@ -20,6 +20,7 @@ import { DialogAvisoComponent } from './core/components/dialogs/dialog-aviso/dia
 import { DialogConfirmComponent } from './core/components/dialogs/dialog-confirm/dialog-confirm.component';
 import { DialogCustomComponent } from './core/components/dialogs/dialog-custom/dialog-custom.component';
 import { ProdutoService } from './core/services/produto.service';
+import { NgxSpinnerModule } from "ngx-spinner";
 
 @NgModule({
   declarations: [
@@ -37,12 +38,15 @@ import { ProdutoService } from './core/services/produto.service';
     BrowserAnimationsModule,
     AngularFireModule.initializeApp(environment.firebase),
     AngularFireAuthModule,
-    AngularFireStorageModule
+    AngularFireStorageModule,
+    BrowserAnimationsModule,
+    NgxSpinnerModule,
   ],
   providers: [
     EnderecoService, UsuarioService, LocalStore, ClienteService,
     ProdutoService, provideEnvironmentNgxMask()
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class AppModule { }

@@ -12,6 +12,7 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 import { NovaCategoriaProdutoComponent } from '../nova-categoria-produto/nova-categoria-produto.component';
 import { AngularFireStorage } from '@angular/fire/compat/storage';
 import { Observable, finalize } from 'rxjs';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-novo-produto',
@@ -31,7 +32,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   filePath: string = "";
 
   constructor(router: Router, store: LocalStore, private dialog: MatDialog, private produtoService: ProdutoService,
-    private fb: FormBuilder, private storage: AngularFireStorage) {
+    private fb: FormBuilder, private storage: AngularFireStorage, private spinner: NgxSpinnerService) {
     super(router, store);
 
 
@@ -91,6 +92,8 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
         });
     }
     else if (this.form.dirty && this.form.valid) {
+      this.spinner.show();
+
       const model = Object.assign({}, this.produto, this.form.value);
       model.refImagem = this.filePath;
       model.urlImagem = this.downloadURL;
@@ -101,10 +104,12 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
         this.produtoService.criarProduto(this.produto!).then((value) => {
           this.openDialog("Operação realizada com sucesso!", DialogType.Sucesso);
           this.router.navigate(['/produto/']);
+          this.spinner.hide();
         })
           .catch(erro => {
             this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro);
             this.removeImage();
+            this.spinner.hide();
           });
       }
 
@@ -112,8 +117,12 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
         this.produtoService.atualizarProduto(this.produto!).then((value) => {
           this.openDialog("Operação realizada com sucesso!", DialogType.Sucesso);
           this.router.navigate(['/produto/']);
+          this.spinner.hide();
         })
-          .catch(erro => this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+          .catch(erro => {
+            this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro);
+            this.spinner.hide();
+          });
       }
 
       this.store.reset('produto');
@@ -142,6 +151,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
       return;
     }
 
+    this.spinner.show();
     if (!this.filePath) this.filePath = `produtos/${id}`;
     const fileRef = this.storage.ref(this.filePath);
     const task = this.storage.upload(this.filePath, file);
@@ -151,6 +161,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     task.snapshotChanges().pipe(
       finalize(() => {
         fileRef.getDownloadURL().subscribe(value => this.downloadURL = value);
+        this.spinner.hide();
       })
     ).subscribe();
   }

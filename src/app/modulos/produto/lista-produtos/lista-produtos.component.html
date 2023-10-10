@@ -15,7 +15,11 @@
     <div class="row">
         <div class="col-2 m-3 text-center" style="max-width: 95%;" *ngFor="let item of listaFiltrada$ | async">
             <div class="card m-3" style="width: 14rem; height: 95%;">
-                <img src="{{item.urlImagem}}" class="card-img-top" style="height: 12em;">
+                <img *ngIf="item.urlImagem" src="{{item.urlImagem}}" class="card-img-top" style="height: 15em;">
+
+                <span *ngIf="!item.urlImagem" class="material-symbols-outlined icon" style="font-size: 15em;">
+                    restaurant_menu </span>
+
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item">

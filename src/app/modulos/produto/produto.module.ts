@@ -8,6 +8,7 @@ import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { NovaCategoriaProdutoComponent } from './nova-categoria-produto/nova-categoria-produto.component';
 import { ListaProdutosComponent } from './lista-produtos/lista-produtos.component';
+import { BaseModule } from 'src/app/core/modulos/base.module';
 
 @NgModule({
   declarations: [ProdutoAppComponent, NovoProdutoComponent, NovaCategoriaProdutoComponent, ListaProdutosComponent],
@@ -18,7 +19,8 @@ import { ListaProdutosComponent } from './lista-produtos/lista-produtos.componen
     ReactiveFormsModule,
     NgxMaskDirective,
     NgxMaskPipe,
-    AngularMaterialModule
+    AngularMaterialModule,
+    BaseModule
   ]
 })
 export class ProdutoModule { }
