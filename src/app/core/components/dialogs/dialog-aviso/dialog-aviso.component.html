@@ -19,7 +19,8 @@
 
     <div class="dialog-aviso" *ngIf="data.type === DialogType.Aviso">
         <div mat-dialog-actions align="end">
-            <button class="aviso-btnOk btn btn-success" (click)="onConfirm()">{{ data.okButton }}</button>
+            <button class="aviso btn" (click)="onConfirm()">{{
+                data.okButton }}</button>
         </div>
     </div>
 </div>

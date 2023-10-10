@@ -31,5 +31,7 @@
 }
 
 .body {
-    max-width: 75%;
+    max-width: 76%;
+    height: 100%;
+    overflow-y: auto;
 }

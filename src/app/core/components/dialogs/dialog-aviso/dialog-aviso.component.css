@@ -8,3 +8,10 @@
     padding-right: 7%;
     padding-left: 7%;
 }
+
+.aviso {
+    background-color: var(--d-azul);
+    color: white;
+    padding-right: 7%;
+    padding-left: 7%;
+}

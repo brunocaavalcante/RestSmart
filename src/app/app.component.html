@@ -1,9 +1,11 @@
-<app-menu></app-menu>
-<div class="row h-100 p-0">
-    <div class="col div-menu p-0" *ngIf="(usuario$ | async)">
+<div style="height: 8%;">
+    <app-menu></app-menu>
+</div>
+<div class="row m-0 p-0" style="height: 92%;">
+    <div class="col div-menu p-0 m-0 h-100" *ngIf="(usuario$ | async )">
         <app-menu-side-resume></app-menu-side-resume>
     </div>
-    <div class="col p-0">
+    <div class="col p-0 m-0 h-100">
         <router-outlet></router-outlet>
     </div>
 </div>
