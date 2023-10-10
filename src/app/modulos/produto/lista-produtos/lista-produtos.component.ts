@@ -56,8 +56,10 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
     });
   }
 
-  formataValor(valor: number) {
-    var value = 'R$ ' + valor.toLocaleString();
-    return value.includes(',') ? + value : value + ",00"
+  editar(item: any) {
+    if (item) {
+      this.store.setData('produto', item);
+      this.router.navigate(['/produto/cadastro']);
+    }
   }
 }

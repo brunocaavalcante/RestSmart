@@ -9,7 +9,7 @@ export interface ProdutoModel {
     disponibilidade: boolean;
     valorCusto: number;
     valorVenda: number;
-    status: number;
+    status: string;
 }
 
 export interface CategoriaProdutoModel {

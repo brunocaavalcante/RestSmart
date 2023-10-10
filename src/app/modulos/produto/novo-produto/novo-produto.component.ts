@@ -23,6 +23,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   form!: FormGroup;
   editar: boolean = false;
+  alterouImg: boolean = false;
   title: string = "Cadastro de Produto";
   produto?: ProdutoModel;
   listaStatus = ['Ativo', 'Inativo'];
@@ -77,6 +78,26 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     });
     this.form.patchValue({ disponibilidade: 'true' });
     this.populaCategoria();
+
+    this.store.getData('produto').subscribe(value => {
+      if (value) {
+        this.produto = value;
+        this.downloadURL = this.produto?.urlImagem ?? "";
+        this.filePath = this.produto?.refImagem ?? "";
+        this.title = "Editar Produto";
+        this.carregaProduto(value);
+        this.editar = true;
+      }
+    });
+  }
+
+  carregaProduto(item: ProdutoModel) {
+    this.form.patchValue({ nome: item.nome });
+    this.form.patchValue({ descricao: item.descricao });
+    this.form.patchValue({ valorCusto: this.formataValor(item.valorCusto) });
+    this.form.patchValue({ valorVenda: this.formataValor(item.valorVenda) });
+    this.form.patchValue({ categoria: item.categoriaProduto.id });
+    this.form.patchValue({ status: item.status });
   }
 
   populaCategoria() {
@@ -91,7 +112,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
           this.router.navigate(['/usuario/login']);
         });
     }
-    else if (this.form.dirty && this.form.valid) {
+    else if (this.form.dirty || this.alterouImg && this.form.valid) {
       this.spinner.show();
 
       const model = Object.assign({}, this.produto, this.form.value);
@@ -133,8 +154,9 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   }
 
   cancelar() {
-    this.removeImage();
+    if (this.editar == false) this.removeImage();
     this.router.navigate(['/produto/']);
+    this.store.reset('produto');
   }
 
   onFileSelected(event: any) {
@@ -161,6 +183,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     task.snapshotChanges().pipe(
       finalize(() => {
         fileRef.getDownloadURL().subscribe(value => this.downloadURL = value);
+        this.alterouImg = true;
         this.spinner.hide();
       })
     ).subscribe();

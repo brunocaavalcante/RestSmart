@@ -51,4 +51,18 @@ export abstract class BaseComponent {
     protected validarFormulario(formGroup: FormGroup) {
         this.displayMessage = this.genericValidator.processarMensagens(formGroup);
     }
+
+    protected formataValor(valor: number) {
+        var value = valor.toLocaleString().split(',');
+
+        if (value.length == 1) {
+            return `R$ ${value[0]},00`;
+        }
+
+        if (value[1].length === 1) {
+            return `R$ ${value[0]},${value[1]}0`;
+        }
+
+        return 'R$' + value;
+    }
 }
