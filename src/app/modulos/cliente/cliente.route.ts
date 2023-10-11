@@ -4,14 +4,24 @@ import { ClienteAppComponent } from "./cliente.app.component";
 import { ListaClientesComponent } from "./lista-clientes/lista-clientes.component";
 import { NovoClienteComponent } from "./novo-cliente/novo-cliente.component";
 import { DetalheClienteComponent } from "./detalhe-cliente/detalhe-cliente.component";
+import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
 
 const router: Routes = [
     {
         path: '', component: ClienteAppComponent,
         children: [
-            { path: '', component: ListaClientesComponent },
-            { path: 'cadastro', component: NovoClienteComponent },
-            { path: 'consulta', component: DetalheClienteComponent },
+            {
+                path: '', component: ListaClientesComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
+            {
+                path: 'cadastro', component: NovoClienteComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
+            {
+                path: 'consulta', component: DetalheClienteComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
         ]
     }
 ]

@@ -21,6 +21,7 @@ import { DialogConfirmComponent } from './core/components/dialogs/dialog-confirm
 import { DialogCustomComponent } from './core/components/dialogs/dialog-custom/dialog-custom.component';
 import { ProdutoService } from './core/services/produto.service';
 import { NgxSpinnerModule } from "ngx-spinner";
+import { UsuarioGuard } from './core/services/guards/usuario.guard';
 
 @NgModule({
   declarations: [
@@ -43,6 +44,7 @@ import { NgxSpinnerModule } from "ngx-spinner";
     NgxSpinnerModule,
   ],
   providers: [
+    UsuarioGuard,
     EnderecoService, UsuarioService, LocalStore, ClienteService,
     ProdutoService, provideEnvironmentNgxMask()
   ],

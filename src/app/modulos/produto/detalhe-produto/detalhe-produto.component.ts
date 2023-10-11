@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { LocalStore } from 'src/app/core/stores/local.store';
