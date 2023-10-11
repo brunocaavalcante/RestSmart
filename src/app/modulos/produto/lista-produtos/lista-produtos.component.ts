@@ -7,10 +7,12 @@ import { BehaviorSubject, Observable } from 'rxjs';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
+import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
 import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { CategoriaProdutoModel, ProdutoModel } from 'src/app/core/models/produto.model';
 import { ProdutoService } from 'src/app/core/services/produto.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
+import { DetalheProdutoComponent } from '../detalhe-produto/detalhe-produto.component';
 
 @Component({
   selector: 'app-lista-produtos',
@@ -61,6 +63,12 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
         this.listaFiltrada$.next(listaFiltrada);
       }
     });
+  }
+
+  detalhes(item: any) {
+    const componentType = DetalheProdutoComponent;
+    const inputData = item;
+    this.openCustomDialog({ componentType, inputData });
   }
 
   editar(item: any) {
@@ -120,5 +128,12 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
       type: tipo
     };
     return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
+  }
+
+  openCustomDialog(data: any): void {
+    this.dialog.open(DialogCustomComponent, {
+      width: '550px',
+      data: data
+    });
   }
 }

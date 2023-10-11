@@ -1,7 +1,6 @@
 export interface ProdutoModel {
     nome: string;
     descricao: string;
-    dataCadastro: Date;
     id: string;
     categoriaProduto: CategoriaProdutoModel;
     urlImagem: string;

@@ -105,7 +105,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   }
 
   salvar() {
-    if (this.usuario) {
+    if (!this.usuario) {
       this.openDialog("Sessão expirada, por favor faça login novamente!", DialogType.Erro)
         .afterClosed().subscribe((value: any) => {
           this.removeImage();
@@ -114,12 +114,20 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     }
     else if (this.form.dirty || this.alterouImg && this.form.valid) {
       this.spinner.show();
-
       const model = Object.assign({}, this.produto, this.form.value);
-      model.refImagem = this.filePath;
-      model.urlImagem = this.downloadURL;
-      model.categoriaProduto = this.listaCategorias.find(x => x.id == model.categoria);
-      this.produto = model;
+
+      this.produto = {
+        nome: model.nome,
+        descricao: model.descricao,
+        disponibilidade: model.disponibilidade,
+        categoriaProduto: this.listaCategorias.find(x => x.id == model.categoria)!,
+        refImagem: this.filePath,
+        urlImagem: this.downloadURL,
+        status: model.status,
+        id: model.id,
+        valorCusto: this.stringToDecimal(model.valorCusto) ?? 0,
+        valorVenda: this.stringToDecimal(model.valorVenda) ?? 0
+      };
 
       if (this.editar == false) {
         this.produtoService.criarProduto(this.produto!).then((value) => {

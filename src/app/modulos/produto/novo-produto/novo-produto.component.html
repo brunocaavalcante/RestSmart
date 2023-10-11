@@ -46,7 +46,7 @@
 
                         <div class="mb-3 form-floating form-group">
                             <input type="text" class="form-control" formControlName="valorVenda" id="valorVenda"
-                                mask="separator.2" [thousandSeparator]="'.'" prefix="R$ " decimal="," name="valorVenda"
+                                mask="separator.2" [thousandSeparator]="'.'" prefix="R$ " decimal=","
                                 [ngClass]="{ 'is-invalid': displayMessage['valorVenda'] }" required>
                             <label class="control-label" for="valorVenda">Valor de Venda:</label>
                             <span class="text-danger" *ngIf="displayMessage['valorVenda']">

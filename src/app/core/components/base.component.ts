@@ -65,4 +65,18 @@ export abstract class BaseComponent {
 
         return 'R$' + value;
     }
+
+    protected stringToDecimal(moeda: string): number | null {
+        // Remove o "R$" e quaisquer espaços em branco da string
+        const valorLimpo = moeda.toString().replace(/[^\d,.-]/g, '');
+        const valorComPonto = valorLimpo.replace(',', '.');
+        const numero = parseFloat(valorComPonto);
+
+        // Verifica se o resultado é um número válido (não-NaN)
+        if (!isNaN(numero)) {
+            return numero;
+        }
+
+        return null;
+    }
 }

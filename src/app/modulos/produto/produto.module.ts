@@ -9,9 +9,10 @@ import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.mod
 import { NovaCategoriaProdutoComponent } from './nova-categoria-produto/nova-categoria-produto.component';
 import { ListaProdutosComponent } from './lista-produtos/lista-produtos.component';
 import { BaseModule } from 'src/app/core/modulos/base.module';
+import { DetalheProdutoComponent } from './detalhe-produto/detalhe-produto.component';
 
 @NgModule({
-  declarations: [ProdutoAppComponent, NovoProdutoComponent, NovaCategoriaProdutoComponent, ListaProdutosComponent],
+  declarations: [ProdutoAppComponent, NovoProdutoComponent, NovaCategoriaProdutoComponent, ListaProdutosComponent, DetalheProdutoComponent],
   imports: [
     CommonModule,
     ProdutoRoutingModule,
