@@ -41,7 +41,8 @@
                 </div>
                 <div class="cell txt col-3"><span>{{item.nome}}</span></div>
                 <div class="cell txt col"><span>{{item.endereco.logradouro}}</span></div>
-                <div class="cell txt col-2"><span>{{item.telefone}}</span></div>
+                <div class="cell txt col-2"><span>{{item.telefone | mask: '(00) 00000-0000||(00) 0000-0000'}}</span>
+                </div>
             </div>
             <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
                 (page)="onPageChange($event)">

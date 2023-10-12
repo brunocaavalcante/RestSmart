@@ -3,12 +3,22 @@ import { CommonModule } from '@angular/common';
 import { AdministracaoAppComponent } from './administracao.app.component';
 import { AdministracaoRoutingModule } from './administracao.route';
 import { MenuAdmComponent } from './menu-adm/menu-adm.component';
+import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
+import { ListaFuncionariosComponent } from './funcionario/lista-funcionarios/lista-funcionarios.component';
+import { NovoFuncionarioComponent } from './funcionario/novo-funcionario/novo-funcionario.component';
+import { DetalheFuncionarioComponent } from './funcionario/detalhe-funcionario/detalhe-funcionario.component';
+import { BaseModule } from 'src/app/core/modulos/base.module';
+import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 
 @NgModule({
-  declarations: [AdministracaoAppComponent, MenuAdmComponent],
+  declarations: [AdministracaoAppComponent, MenuAdmComponent, ListaFuncionariosComponent, NovoFuncionarioComponent, DetalheFuncionarioComponent],
   imports: [
     CommonModule,
-    AdministracaoRoutingModule
+    AdministracaoRoutingModule,
+    AngularMaterialModule,
+    BaseModule,
+    NgxMaskDirective,
+    NgxMaskPipe,
   ]
 })
 export class AdministracaoModule { }

@@ -32,9 +32,9 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
   downloadURL: string = "";
   filePath: string = "";
 
-  constructor(router: Router, store: LocalStore, private dialog: MatDialog, private produtoService: ProdutoService,
+  constructor(router: Router, store: LocalStore, dialog: MatDialog, private produtoService: ProdutoService,
     private fb: FormBuilder, private storage: AngularFireStorage, private spinner: NgxSpinnerService) {
-    super(router, store);
+    super(router, store, dialog);
 
 
     this.validationMessages = {
@@ -106,7 +106,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
 
   salvar() {
     if (!this.usuario) {
-      this.openDialog("Sessão expirada, por favor faça login novamente!", DialogType.Erro)
+      this.openDialog("Atenção!", "Sessão expirada, por favor faça login novamente!", DialogType.Erro)
         .afterClosed().subscribe((value: any) => {
           this.removeImage();
           this.router.navigate(['/usuario/login']);
@@ -131,12 +131,12 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
 
       if (this.editar == false) {
         this.produtoService.criarProduto(this.produto!).then((value) => {
-          this.openDialog("Operação realizada com sucesso!", DialogType.Sucesso);
+          this.openDialog('Atenção!', "Operação realizada com sucesso!", DialogType.Sucesso);
           this.router.navigate(['/produto/']);
           this.spinner.hide();
         })
           .catch(erro => {
-            this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro);
+            this.openDialog('Atenção!', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro);
             this.removeImage();
             this.spinner.hide();
           });
@@ -144,12 +144,12 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
 
       if (this.editar) {
         this.produtoService.atualizarProduto(this.produto!).then((value) => {
-          this.openDialog("Operação realizada com sucesso!", DialogType.Sucesso);
+          this.openDialog('Atenção!', "Operação realizada com sucesso!", DialogType.Sucesso);
           this.router.navigate(['/produto/']);
           this.spinner.hide();
         })
           .catch(erro => {
-            this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro);
+            this.openDialog('Atenção!', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro);
             this.spinner.hide();
           });
       }
@@ -157,7 +157,7 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
       this.store.reset('produto');
     }
     else if (!this.form.dirty && this.editar) {
-      this.openDialog("Não houve mudança nos dados por favor verifique!", DialogType.Aviso);
+      this.openDialog("Atenção!", "Não houve mudança nos dados por favor verifique!", DialogType.Aviso);
     }
   }
 
@@ -172,12 +172,12 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     const id = Date.now();
 
     if (file.type.split('/')[0] !== 'image') {
-      this.openDialog('Selecione um arquivo de imagem válido (PNG ou JPEG).', DialogType.Erro);
+      this.openDialog('Atenção!', 'Selecione um arquivo de imagem válido (PNG ou JPEG).', DialogType.Erro);
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      this.openDialog('O arquivo é muito grande. O tamanho máximo permitido é de 5MB.', DialogType.Erro);
+      this.openDialog('Atenção', 'O arquivo é muito grande. O tamanho máximo permitido é de 5MB.', DialogType.Erro);
       return;
     }
 
@@ -206,22 +206,5 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     const componentType = NovaCategoriaProdutoComponent;
     const inputData = {};
     this.openCustomDialog({ componentType, inputData });
-  }
-
-  openCustomDialog(data: any): void {
-    this.dialog.open(DialogCustomComponent, {
-      width: '550px',
-      data: data
-    });
-  }
-
-  openDialog(text: string, tipo: DialogType): any {
-    const data: DialogData = {
-      title: 'Atenção!',
-      description: text,
-      okButton: '  OK  ',
-      type: tipo
-    };
-    return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
   }
 }

@@ -3,6 +3,8 @@ import { RouterModule, Routes } from "@angular/router";
 import { AdministracaoAppComponent } from "./administracao.app.component";
 import { MenuAdmComponent } from "./menu-adm/menu-adm.component";
 import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
+import { ListaFuncionariosComponent } from "./funcionario/lista-funcionarios/lista-funcionarios.component";
+import { NovoFuncionarioComponent } from "./funcionario/novo-funcionario/novo-funcionario.component";
 
 const router: Routes = [
     {
@@ -10,7 +12,15 @@ const router: Routes = [
         children: [
             {
                 path: '', component: MenuAdmComponent,
-                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+                /*canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]*/
+            },
+            {
+                path: 'funcionario', component: ListaFuncionariosComponent,
+                /*canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]*/
+            },
+            {
+                path: 'funcionario/cadastro', component: NovoFuncionarioComponent,
+                /*canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]*/
             },
         ]
     }

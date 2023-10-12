@@ -28,8 +28,8 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
   itens: any[] = [];
 
   constructor(router: Router, store: LocalStore, private service: ClienteService,
-    private dialog: MatDialog, private spinner: NgxSpinnerService,) {
-    super(router, store);
+    dialog: MatDialog, private spinner: NgxSpinnerService,) {
+    super(router, store, dialog);
   }
 
   ngOnInit() {
@@ -93,7 +93,7 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
     }
   }
 
-  openDialogConfirmarExclusao(item: any): void {
+  protected openDialogConfirmarExclusao(item: any): void {
 
     const data: DialogData = {
       title: 'Deseja excluir o cliente? A exclusão sera permanente.',
@@ -117,23 +117,6 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
 
         this.spinner.hide();
       }
-    });
-  }
-
-  openDialog(title: string, descricao: string, tipo: DialogType) {
-    const data: DialogData = {
-      title: title,
-      okButton: 'OK',
-      description: descricao,
-      type: tipo
-    };
-    this.dialog.open(DialogAvisoComponent, { width: '500px', data: data });
-  }
-
-  openCustomDialog(data: any): void {
-    this.dialog.open(DialogCustomComponent, {
-      width: '550px',
-      data: data
     });
   }
 }

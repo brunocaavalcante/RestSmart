@@ -5,6 +5,10 @@ import { Observable, fromEvent, merge } from "rxjs";
 import { DisplayMessage, ValidadorGenerico, ValidationMessages } from "../validations/generic-form-validator";
 import { UsuarioModel } from "../models/usuario.model";
 import { LocalStore } from "../stores/local.store";
+import { MatDialog } from "@angular/material/dialog";
+import { DialogData, DialogType } from "./dialogs/dialog.model";
+import { DialogAvisoComponent } from "./dialogs/dialog-aviso/dialog-aviso.component";
+import { DialogCustomComponent } from "./dialogs/dialog-custom/dialog-custom.component";
 
 export abstract class BaseComponent {
 
@@ -13,7 +17,7 @@ export abstract class BaseComponent {
     validationMessages!: ValidationMessages;
     protected usuario?: UsuarioModel;
 
-    constructor(protected router: Router, protected store: LocalStore) {
+    constructor(protected router: Router, protected store: LocalStore, protected dialog: MatDialog) {
         store.getData('user').subscribe(value => this.usuario = value);
     }
 
@@ -78,5 +82,22 @@ export abstract class BaseComponent {
         }
 
         return null;
+    }
+
+    protected openDialog(title: string, descricao: string, tipo: DialogType) {
+        const data: DialogData = {
+            title: title,
+            okButton: 'OK',
+            description: descricao,
+            type: tipo
+        };
+        return this.dialog.open(DialogAvisoComponent, { width: '500px', data: data });
+    }
+
+    protected openCustomDialog(data: any): void {
+        this.dialog.open(DialogCustomComponent, {
+            width: '550px',
+            data: data
+        });
     }
 }

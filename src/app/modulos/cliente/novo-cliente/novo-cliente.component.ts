@@ -24,9 +24,9 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
   editar: boolean = false;
   title: string = "Cadastro de Clientes";
 
-  constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, private dialog: MatDialog,
+  constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, dialog: MatDialog,
     private clienteService: ClienteService) {
-    super(router, store);
+    super(router, store, dialog);
 
     this.validationMessages = {
       nome: {
@@ -109,7 +109,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
 
   salvar() {
     if (!this.usuario) {
-      this.openDialog("Sessão expirada, por favor faça login novamente!", DialogType.Erro)
+      this.openDialog('Atenção', "Sessão expirada, por favor faça login novamente!", DialogType.Erro)
         .afterClosed().subscribe((value: any) => {
           this.router.navigate(['/usuario/login']);
         });
@@ -126,14 +126,14 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
         this.clienteService.criarCliente(this.cliente!).then((value) => {
           this.router.navigate(['/cliente/']);
         })
-          .catch(erro => this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+          .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
       }
 
       if (this.editar) {
         this.clienteService.atualizarCliente(this.cliente!).then((value) => {
           this.router.navigate(['/cliente/']);
         })
-          .catch(erro => this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+          .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
       }
 
       this.usuarioForm.get('endereco.logradouro')?.disable();
@@ -144,7 +144,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
       this.store.reset('cliente');
     }
     else if (!this.usuarioForm.dirty && this.editar) {
-      this.openDialog("Não houve mudança nos dados por favor verifique!", DialogType.Aviso);
+      this.openDialog('Atenção', "Não houve mudança nos dados por favor verifique!", DialogType.Aviso);
     }
   }
 
@@ -181,15 +181,5 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
         estado: ""
       }
     });
-  }
-
-  openDialog(text: string, tipo: DialogType): any {
-    const data: DialogData = {
-      title: 'Atenção!',
-      description: text,
-      okButton: '  OK  ',
-      type: tipo
-    };
-    return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
   }
 }

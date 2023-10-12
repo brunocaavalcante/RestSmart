@@ -22,8 +22,8 @@ export class NovaCategoriaProdutoComponent extends BaseComponent implements OnIn
   title: string = "Cadastro de Categoria";
   categoria!: CategoriaProdutoModel;
 
-  constructor(router: Router, store: LocalStore, private produtoService: ProdutoService, private fb: FormBuilder, private dialogRef: MatDialogRef<DialogCustomComponent>, private dialog: MatDialog) {
-    super(router, store);
+  constructor(router: Router, store: LocalStore, private produtoService: ProdutoService, private fb: FormBuilder, private dialogRef: MatDialogRef<DialogCustomComponent>, dialog: MatDialog) {
+    super(router, store, dialog);
 
     this.validationMessages = {
       nome: {
@@ -53,25 +53,15 @@ export class NovaCategoriaProdutoComponent extends BaseComponent implements OnIn
         this.categoria.ativa = true;
 
         this.produtoService.criarCategoriaProduto(this.categoria!).then((value) => {
-          this.openDialog("Operação realizada com sucesso!", DialogType.Sucesso)
+          this.openDialog("Atenção!", "Operação realizada com sucesso!", DialogType.Sucesso)
           this.closeDialog();
         })
-          .catch(erro => this.openDialog("Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+          .catch(erro => this.openDialog("Atenção!", "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
       }
     }
   }
 
   closeDialog() {
     this.dialogRef.close();
-  }
-
-  openDialog(text: string, tipo: DialogType): any {
-    const data: DialogData = {
-      title: 'Atenção!',
-      description: text,
-      okButton: '  OK  ',
-      type: tipo
-    };
-    return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
   }
 }

@@ -1,7 +1,9 @@
 import { Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { UsuarioService } from 'src/app/core/services/usuario.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { emailValidator, senhaValidator } from 'src/app/core/validations/ultils.validation';
@@ -15,8 +17,8 @@ export class LoginComponent extends BaseComponent implements OnInit {
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   loginForm!: FormGroup;
 
-  constructor(router: Router, private fb: FormBuilder, private service: UsuarioService, store: LocalStore) {
-    super(router, store);
+  constructor(router: Router, private fb: FormBuilder, private service: UsuarioService, store: LocalStore, dialog: MatDialog) {
+    super(router, store, dialog);
 
     this.validationMessages = {
       email: {
@@ -56,11 +58,11 @@ export class LoginComponent extends BaseComponent implements OnInit {
           });
 
         } else {
-          window.alert('Falha ao fazer login');
+          this.openDialog('Atenção', 'Falha ao fazer login, tente noavamente!', DialogType.Aviso);
         }
       } catch (error) {
         console.error('Erro ao fazer login:', error);
-        window.alert('Erro ao fazer login');
+        this.openDialog('Atenção', 'Erro ao fazer login, tente noavamente!', DialogType.Erro);
       }
     }
   }

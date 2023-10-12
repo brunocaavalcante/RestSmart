@@ -27,8 +27,8 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
   listaCategorias: CategoriaProdutoModel[] = [];
 
   constructor(router: Router, store: LocalStore, private storage: AngularFireStorage, private service: ProdutoService,
-    private dialog: MatDialog, private spinner: NgxSpinnerService) {
-    super(router, store);
+    dialog: MatDialog, private spinner: NgxSpinnerService) {
+    super(router, store, dialog);
     this.lista$ = this.store.getData('produtos');
   }
 
@@ -117,23 +117,6 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
 
         this.spinner.hide();
       }
-    });
-  }
-
-  openDialog(title: string, text: string, tipo: DialogType): any {
-    const data: DialogData = {
-      title: title,
-      description: text,
-      okButton: '  OK  ',
-      type: tipo
-    };
-    return this.dialog.open(DialogAvisoComponent, { width: '450px', data: data });
-  }
-
-  openCustomDialog(data: any): void {
-    this.dialog.open(DialogCustomComponent, {
-      width: '550px',
-      data: data
     });
   }
 }

@@ -9,14 +9,29 @@
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item text-center">
-                            <p class="card-text">Gestão de usuarios</p>
+                            <p class="card-text">Gestão de usuários</p>
                         </li>
                     </ul>
                 </div>
             </div>
         </div>
+
         <div class="col-3">
-            <div class="card shadow mt-4 me-3 card-custom">
+            <div class="card shadow mt-4 me-3 card-custom" matTooltip="Pendente desenvolvimento">
+                <span class="material-symbols-outlined icon">passkey</span>
+
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item text-center">
+                            <p class="card-text">Permissões de Usuário</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-3">
+            <div class="card shadow mt-4 me-3 card-custom" [routerLink]="['/administracao/funcionario']">
                 <span class="material-symbols-outlined icon">badge</span>
 
                 <div class="card-body">
@@ -28,6 +43,18 @@
                 </div>
             </div>
         </div>
-        <div class="col-2"></div>
+        <div class="col-3">
+            <div class="card shadow mt-4 me-3 card-custom" matTooltip="Pendente desenvolvimento">
+                <span class="material-symbols-outlined icon">quick_reference_all</span>
+
+                <div class="card-body">
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item text-center">
+                            <p class="card-text">Relatórios</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
 </div>

@@ -18,7 +18,7 @@ export class AppComponent implements OnInit {
   ngOnInit(): void {
     this.usuario$.subscribe(user => {
       if (!user) {
-        this.router.navigate(['/usuario/login']);
+        //this.router.navigate(['/usuario/login']);
       }
     })
   }

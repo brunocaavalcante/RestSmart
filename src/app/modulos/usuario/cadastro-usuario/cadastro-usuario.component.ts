@@ -1,7 +1,9 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
+import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
 import { UsuarioService } from 'src/app/core/services/usuario.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -17,8 +19,8 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
   usuarioForm!: FormGroup;
 
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService,
-    private usuarioService: UsuarioService) {
-    super(router, store);
+    private usuarioService: UsuarioService, dialog: MatDialog) {
+    super(router, store, dialog);
 
     this.validationMessages = {
       nome: {
@@ -118,9 +120,13 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
         this.usuarioForm.get('endereco.cep')?.disable();
         this.usuarioForm.get('endereco.cidade')?.disable();
         this.usuarioForm.get('endereco.estado')?.disable();
+        this.openDialog("Atenção", "Operação realizada com sucesso!", DialogType.Sucesso);
         this.router.navigate(['/']);
       })
-        .catch(erro => console.log("Erro:" + erro));
+        .catch(erro => {
+          console.log("Erro:" + erro)
+          this.openDialog("Atenção", "Ocorreu um erro ao processar a operação, tente novamente!", DialogType.Erro);
+        });
     }
   }
 
