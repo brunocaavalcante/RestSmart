@@ -8,6 +8,11 @@ const routes: Routes = [
       .then(m => m.UsuarioModule)
   },
   {
+    path: 'administracao',
+    loadChildren: () => import('./modulos/administracao/administracao.module')
+      .then(m => m.AdministracaoModule)
+  },
+  {
     path: 'cliente',
     loadChildren: () => import('./modulos/cliente/cliente.module')
       .then(m => m.ClienteModule)
