@@ -12,17 +12,21 @@ const COMPONENTS = [
   BarraPesquisaComponent
 ]
 
+const MODULES = [
+  CommonModule,
+  FormsModule,
+  ReactiveFormsModule,
+  TypeaheadModule.forRoot(),
+  MatIconModule,
+  MatButtonModule,
+  NgxSpinnerModule
+]
+
 @NgModule({
   declarations: [COMPONENTS],
   imports: [
-    CommonModule,
-    FormsModule,
-    ReactiveFormsModule,
-    TypeaheadModule.forRoot(),
-    MatIconModule,
-    MatButtonModule,
-    NgxSpinnerModule
+    MODULES
   ],
-  exports: [COMPONENTS, NgxSpinnerModule]
+  exports: [COMPONENTS, MODULES]
 })
 export class BaseModule { }
