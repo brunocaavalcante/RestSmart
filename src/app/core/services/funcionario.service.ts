@@ -2,7 +2,7 @@ import { Injectable } from "@angular/core";
 import { BaseService } from "./base.service";
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Observable, catchError, map } from "rxjs";
-import { FuncionarioModel } from "../models/funcionario.model";
+import { CargoModel, FuncionarioModel } from "../models/funcionario.model";
 
 @Injectable({ providedIn: 'root' })
 export class FuncionarioService extends BaseService {
@@ -47,5 +47,30 @@ export class FuncionarioService extends BaseService {
 
     excluirFuncionario(item: FuncionarioModel): Promise<void> {
         return this.afs.collection('funcionarios').doc(item.id).delete();
+    }
+    /**Cargo do funcionario */
+    obterTodosCargos(): Observable<CargoModel[]> {
+        return this.afs.collection<CargoModel>('cargos').snapshotChanges()
+            .pipe(
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as CargoModel;
+                        data.id = a.payload.doc.id;
+                        return data;
+                    })),
+                catchError(super.serviceError)
+            );
+    }
+
+    atualizarCargo(item: CargoModel) {
+        return this.afs.collection('cargos').doc(item.id).update(item);
+    }
+
+    criarCargo(item: CargoModel) {
+        return this.afs.collection(`cargos`).add(item);
+    }
+
+    excluirCargo(item: CargoModel): Promise<void> {
+        return this.afs.collection('cargos').doc(item.id).delete();
     }
 }

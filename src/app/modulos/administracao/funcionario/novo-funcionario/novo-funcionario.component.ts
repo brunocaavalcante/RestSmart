@@ -9,6 +9,7 @@ import { EnderecoService } from 'src/app/core/services/endereco.service';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { ValidaData, cepValidator, telefoneValidator } from 'src/app/core/validations/ultils.validation';
+import { GerenciaCargoComponent } from '../gerencia-cargo/gerencia-cargo.component';
 
 @Component({
   selector: 'app-novo-funcionario',
@@ -20,7 +21,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
   form!: FormGroup;
   funcionario!: FuncionarioModel;
   editar: boolean = false;
-  title: string = "Cadastro de Funcionarios";
+  title: string = "Cadastro de Funcionários";
   listaCargos: any[] = [];
 
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, dialog: MatDialog,
@@ -98,6 +99,8 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
         estado: [{ value: '', disabled: true }, [Validators.required]]
       })
     });
+
+    this.service.obterTodosCargos().subscribe(x => this.listaCargos = x);
   }
 
   ngAfterViewInit(): void {
@@ -167,7 +170,11 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
     this.router.navigate(['/administracao/funcionario/']);
   }
 
-  openPopupAddCargo() { }
+  openPopupAddCargo() {
+    const componentType = GerenciaCargoComponent;
+    const inputData = {};
+    this.openCustomDialog({ componentType, inputData }, "1000px");
+  }
 
   buscarEndereco(event: any) {
     this.enderecoService.getEnderecoByCep(event.target.value).subscribe(

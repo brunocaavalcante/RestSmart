@@ -9,9 +9,10 @@ import { NovoFuncionarioComponent } from './funcionario/novo-funcionario/novo-fu
 import { DetalheFuncionarioComponent } from './funcionario/detalhe-funcionario/detalhe-funcionario.component';
 import { BaseModule } from 'src/app/core/modulos/base.module';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
+import { GerenciaCargoComponent } from './funcionario/gerencia-cargo/gerencia-cargo.component';
 
 @NgModule({
-  declarations: [AdministracaoAppComponent, MenuAdmComponent, ListaFuncionariosComponent, NovoFuncionarioComponent, DetalheFuncionarioComponent],
+  declarations: [AdministracaoAppComponent, MenuAdmComponent, ListaFuncionariosComponent, NovoFuncionarioComponent, DetalheFuncionarioComponent, GerenciaCargoComponent],
   imports: [
     CommonModule,
     AdministracaoRoutingModule,

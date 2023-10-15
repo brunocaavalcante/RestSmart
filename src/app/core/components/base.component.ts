@@ -94,9 +94,9 @@ export abstract class BaseComponent {
         return this.dialog.open(DialogAvisoComponent, { width: '500px', data: data });
     }
 
-    protected openCustomDialog(data: any): void {
+    protected openCustomDialog(data: any, width?: string): void {
         this.dialog.open(DialogCustomComponent, {
-            width: '550px',
+            width: width ?? "550px",
             data: data
         });
     }

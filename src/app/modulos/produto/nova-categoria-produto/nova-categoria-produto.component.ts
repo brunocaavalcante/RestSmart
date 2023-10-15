@@ -3,9 +3,8 @@ import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/fo
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
-import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
-import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { CategoriaProdutoModel } from 'src/app/core/models/produto.model';
 import { ProdutoService } from 'src/app/core/services/produto.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
