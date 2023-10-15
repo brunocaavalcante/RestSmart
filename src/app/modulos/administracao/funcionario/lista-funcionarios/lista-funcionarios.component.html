@@ -9,17 +9,30 @@
 
     <div class="row mt-5 mb-5 p-3 tabela">
         <div class="my-table">
-            <div class="head row text-center">
+            <div class="head row">
                 <div class="col-1"></div>
                 <div class="col-3"><span>Nome</span></div>
                 <div class="col"><span>Endereço</span></div>
                 <div class="col-2"><span>Telefone</span></div>
+                <div class="col-1"></div>
             </div>
         </div>
 
         <div class="body">
-            <div class="row-custom row text-center"
+            <div class="row-custom row mb-2 mt-2"
                 *ngFor="let item of lista | slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)">
+                <div class="col-1">
+                    <img *ngIf="item?.photo" [src]="item?.photo" alt="Foto do funcionário" class="user-photo shadow">
+                    <span class="material-symbols-outlined icon" style="font-size: 3em;" *ngIf="!item.photo">
+                        account_circle
+                    </span>
+                </div>
+                <div class="cell txt col-3">
+                    <span>{{item.nome}}</span>
+                </div>
+                <div class="cell txt col"><span>{{item.endereco.logradouro}}</span></div>
+                <div class="cell txt col-2"><span>{{item.telefone | mask: '(00) 00000-0000||(00) 0000-0000'}}</span>
+                </div>
                 <div class="col-1" style="width: 5% !important;">
                     <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
                         <span class="material-symbols-outlined"> more_vert </span>
@@ -38,10 +51,6 @@
                             <span>Excluir</span>
                         </button>
                     </mat-menu>
-                </div>
-                <div class="cell txt col-3"><span>{{item.nome}}</span></div>
-                <div class="cell txt col"><span>{{item.endereco.logradouro}}</span></div>
-                <div class="cell txt col-2"><span>{{item.telefone | mask: '(00) 00000-0000||(00) 0000-0000'}}</span>
                 </div>
             </div>
             <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"

@@ -3,6 +3,10 @@
     color: #FCFCFC;
 }
 
+.col-1 {
+    width: 5% !important;
+}
+
 .mat-form-field-outline {
     border-radius: 10px;
 }
@@ -25,11 +29,23 @@
     text-align: center;
     display: flex;
     align-items: center;
-    justify-content: center;
+    justify-content: start;
 }
 
 .icon {
     color: #323F4E;
     margin-right: 16px;
     font-size: 20px;
+}
+
+.user-photo {
+    width: 100%;
+    border-radius: 100%;
+    vertical-align: middle !important;
+}
+
+.row-custom {
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    padding: 5px;
 }
