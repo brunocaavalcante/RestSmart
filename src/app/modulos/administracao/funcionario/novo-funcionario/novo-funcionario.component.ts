@@ -146,7 +146,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
 
       this.funcionario = Object.assign({}, this.funcionario, this.form.value);
       this.funcionario.cargo = this.listaCargos.find(x => x.id == this.funcionario.cargo);
-      this.funcionario.refPhoto = this.filePath;
+      this.funcionario.refImagem = this.filePath;
       this.funcionario.photo = this.downloadURL;
 
       if (this.editar == false) {

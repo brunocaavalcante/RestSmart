@@ -13,3 +13,8 @@
     color: lightgrey;
     cursor: pointer;
 }
+
+.body {
+    height: 100%;
+    overflow-y: auto;
+}

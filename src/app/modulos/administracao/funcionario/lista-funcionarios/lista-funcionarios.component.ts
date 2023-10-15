@@ -9,6 +9,7 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 import { DetalheFuncionarioComponent } from '../detalhe-funcionario/detalhe-funcionario.component';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
+import { AngularFireStorage } from '@angular/fire/compat/storage';
 
 @Component({
   selector: 'app-lista-funcionarios',
@@ -24,7 +25,8 @@ export class ListaFuncionariosComponent extends BaseComponent implements OnInit,
   listaAux: any[] = [];
   itens: any[] = [];
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: FuncionarioService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: FuncionarioService,
+    private storage: AngularFireStorage) {
     super(route, store, dialog);
   }
 
@@ -89,6 +91,11 @@ export class ListaFuncionariosComponent extends BaseComponent implements OnInit,
     }
   }
 
+  removeImage(item: any) {
+    if (item.refImagem)
+      this.storage.ref(item.refImagem).delete();
+  }
+
   protected openDialogConfirmarExclusao(item: any): void {
 
     const data: DialogData = {
@@ -103,13 +110,14 @@ export class ListaFuncionariosComponent extends BaseComponent implements OnInit,
       if (result) {
         this.spinner.show();
 
-        /*this.service.excluirfuncionario(item).then(() => {
+        this.service.excluirFuncionario(item).then(() => {
+          this.removeImage(item);
           this.openDialog("Operação efetuada com sucesso!", "", DialogType.Sucesso);
         })
           .catch((error) => {
             console.error(error);
             this.openDialog("Atenção", "Error ao exluir o funcionario, tente novamente!", DialogType.Erro);
-          });*/
+          });
 
         this.spinner.hide();
       }
