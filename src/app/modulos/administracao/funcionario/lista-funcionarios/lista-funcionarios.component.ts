@@ -8,6 +8,7 @@ import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.m
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { DetalheFuncionarioComponent } from '../detalhe-funcionario/detalhe-funcionario.component';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 
 @Component({
   selector: 'app-lista-funcionarios',
@@ -23,7 +24,7 @@ export class ListaFuncionariosComponent extends BaseComponent implements OnInit,
   listaAux: any[] = [];
   itens: any[] = [];
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: FuncionarioService) {
     super(route, store, dialog);
   }
 
@@ -41,11 +42,11 @@ export class ListaFuncionariosComponent extends BaseComponent implements OnInit,
   }
 
   obterFuncionarios() {
-    /*this.service.obterTodosFuncionarios().subscribe(value => {
+    this.service.obterTodosFuncionarios().subscribe(value => {
       this.lista = value; this.listaAux = value;
       this.itens = value.map(x => x.nome);
       this.store.setData('funcionarios', value);
-    });*/
+    });
   }
 
   ngAfterViewInit(): void {

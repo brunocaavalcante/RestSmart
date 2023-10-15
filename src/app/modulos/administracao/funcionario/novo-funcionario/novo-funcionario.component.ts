@@ -10,6 +10,9 @@ import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { ValidaData, cepValidator, telefoneValidator } from 'src/app/core/validations/ultils.validation';
 import { GerenciaCargoComponent } from '../gerencia-cargo/gerencia-cargo.component';
+import { Observable, finalize } from 'rxjs';
+import { AngularFireStorage } from '@angular/fire/compat/storage';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-novo-funcionario',
@@ -23,9 +26,12 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
   editar: boolean = false;
   title: string = "Cadastro de Funcionários";
   listaCargos: any[] = [];
+  uploadPercent?: Observable<number | undefined>;
+  downloadURL: string = ""; alterouImg: boolean = false;
+  filePath: string = "";
 
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, dialog: MatDialog,
-    private service: FuncionarioService
+    private service: FuncionarioService, private storage: AngularFireStorage, private spinner: NgxSpinnerService
   ) {
     super(router, store, dialog);
 
@@ -125,7 +131,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
   }
 
   salvar() {
-    if (!this.usuario) {
+    if (this.usuario) {
       this.openDialog('Atenção', "Sessão expirada, por favor faça login novamente!", DialogType.Erro)
         .afterClosed().subscribe((value: any) => {
           this.router.navigate(['/usuario/login']);
@@ -137,7 +143,11 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
       this.form.get('endereco.cep')?.enable();
       this.form.get('endereco.cidade')?.enable();
       this.form.get('endereco.estado')?.enable();
+
       this.funcionario = Object.assign({}, this.funcionario, this.form.value);
+      this.funcionario.cargo = this.listaCargos.find(x => x.id == this.funcionario.cargo);
+      this.funcionario.refPhoto = this.filePath;
+      this.funcionario.photo = this.downloadURL;
 
       if (this.editar == false) {
         this.service.criarFuncionario(this.funcionario!).then((value) => {
@@ -166,6 +176,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
   }
 
   cancelar() {
+    if (this.editar == false) this.removeImage();
     this.store.reset('funcionario');
     this.router.navigate(['/administracao/funcionario/']);
   }
@@ -204,5 +215,40 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
         estado: ""
       }
     });
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    const id = Date.now();
+
+    if (file.type.split('/')[0] !== 'image') {
+      this.openDialog('Atenção!', 'Selecione um arquivo de imagem válido (PNG ou JPEG).', DialogType.Erro);
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.openDialog('Atenção', 'O arquivo é muito grande. O tamanho máximo permitido é de 5MB.', DialogType.Erro);
+      return;
+    }
+
+    this.spinner.show();
+    if (!this.filePath) this.filePath = `funcionarios/${id}`;
+    const fileRef = this.storage.ref(this.filePath);
+    const task = this.storage.upload(this.filePath, file);
+
+    this.uploadPercent = task.percentageChanges();
+
+    task.snapshotChanges().pipe(
+      finalize(() => {
+        fileRef.getDownloadURL().subscribe(value => this.downloadURL = value);
+        this.alterouImg = true;
+        this.spinner.hide();
+      })
+    ).subscribe();
+  }
+
+  removeImage() {
+    if (this.filePath)
+      this.storage.ref(this.filePath).delete();
   }
 }

@@ -7,3 +7,9 @@
 .categoria {
     padding: 14px;
 }
+
+.add-img {
+    font-size: 12em;
+    color: lightgrey;
+    cursor: pointer;
+}

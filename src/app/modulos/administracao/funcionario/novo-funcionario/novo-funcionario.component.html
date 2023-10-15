@@ -4,43 +4,93 @@
             <h1>{{title}}</h1>
             <form novalidate (ngSubmit)="salvar()" [formGroup]="form">
                 <hr class="mt-5 " />
-                <h2>Informaçõe pessoal:</h2>
-                <!-- Campo Nome -->
-                <div class="mb-3 form-floating form-group">
-                    <input type="text" class="form-control" formControlName="nome" id="nome" name="nome"
-                        [ngClass]="{ 'is-invalid': displayMessage['nome'] }" required>
-                    <label class="control-label" class="control-label" for="nome">Nome</label>
-                    <span class="text-danger" *ngIf="displayMessage['nome']">
-                        <p [innerHTML]="displayMessage['nome']"></p>
-                    </span>
+                <h2>Informação pessoal:</h2>
+                <div class="row mb-2">
+                    <div class="col-2">
+                        <div class="card align-items-center" style="height: 94%;">
+                            <div class="card-body">
+                                <label class="file-upload-button">
+                                    <span *ngIf="!downloadURL" class="material-symbols-outlined add-img"
+                                        matTooltip="Adicionar foto funcionário">
+                                        add_photo_alternate
+                                    </span>
+                                    <input type="file" (change)="onFileSelected($event)" style="display: none;">
+                                </label>
+                                <label class="file-upload-button">
+                                    <div *ngIf="downloadURL as url" class="text-center">
+                                        <img [src]="url" alt="Imagem do Produto" matTooltip="Alterar imagem do produto"
+                                            style="width: 100%; border-radius: 6%;cursor: pointer;">
+                                    </div>
+                                    <input type="file" (change)="onFileSelected($event)" style="display: none;">
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="mb-3 form-floating form-group">
+                            <input type="text" class="form-control" formControlName="nome" id="nome" name="nome"
+                                [ngClass]="{ 'is-invalid': displayMessage['nome'] }" required>
+                            <label class="control-label" class="control-label" for="nome">Nome</label>
+                            <span class="text-danger" *ngIf="displayMessage['nome']">
+                                <p [innerHTML]="displayMessage['nome']"></p>
+                            </span>
+                        </div>
+
+                        <div class="row">
+                            <div class="mb-3 col form-floating form-group">
+                                <input type="text" mask="(00) 00000-0000||(00) 0000-0000" class="form-control"
+                                    id="telefone" name="telefone" formControlName="telefone"
+                                    [ngClass]="{ 'is-invalid': displayMessage['telefone'] }" required>
+                                <label class="control-label" style="margin-left: 10px;" for="telefone">Telefone</label>
+                                <span class="text-danger" *ngIf="displayMessage['telefone']">
+                                    <p [innerHTML]="displayMessage['telefone']"></p>
+                                </span>
+                            </div>
+                            <div class="mb-3 col form-floating form-group">
+                                <input type="tel" class="form-control" mask="(00) 00000-0000||(00) 0000-0000"
+                                    [ngClass]="{ 'is-invalid': displayMessage['telefoneAuxiliar'] }"
+                                    id="telefoneAuxiliar" formControlName="telefoneAuxiliar" name="telefoneAuxiliar">
+
+                                <label class="control-label" style="margin-left: 10px;" for="telefoneAuxiliar">Telefone
+                                    Auxiliar (Opcional)</label>
+
+                                <span class="text-danger" *ngIf="displayMessage['telefoneAuxiliar']">
+                                    <p [innerHTML]="displayMessage['telefoneAuxiliar']"></p>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="mb-3  col form-floating form-group">
+                                <input type="date" class="form-control" id="dataNascimento" name="dataNascimento"
+                                    formControlName="dataNascimento"
+                                    [ngClass]="{ 'is-invalid': displayMessage['dataNascimento'] }">
+                                <label class="control-label ms-2" for="dataNascimento">Data de Nascimento</label>
+
+                                <span class="text-danger" *ngIf="displayMessage['dataNascimento']">
+                                    <p [innerHTML]="displayMessage['dataNascimento']"></p>
+                                </span>
+                            </div>
+                            <div class="mb-3 col form-group">
+                                <label class="control-label">Sexo</label><br>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" id="masculino" name="sexo" value="1"
+                                        formControlName="sexo">
+                                    <label class="control-label form-check-label" for="masculino">Masculino</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" id="feminino" name="sexo" value="2"
+                                        formControlName="sexo">
+                                    <label class="control-label form-check-label" for="feminino">Feminino</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Campos de Telefone -->
-                <div class="row">
-                    <div class="mb-3 col form-floating form-group">
-                        <input type="text" mask="(00) 00000-0000||(00) 0000-0000" class="form-control" id="telefone"
-                            name="telefone" formControlName="telefone"
-                            [ngClass]="{ 'is-invalid': displayMessage['telefone'] }" required>
-                        <label class="control-label" style="margin-left: 10px;" for="telefone">Telefone</label>
-                        <span class="text-danger" *ngIf="displayMessage['telefone']">
-                            <p [innerHTML]="displayMessage['telefone']"></p>
-                        </span>
-                    </div>
-                    <div class="mb-3 col form-floating form-group">
-                        <input type="tel" class="form-control" mask="(00) 00000-0000||(00) 0000-0000"
-                            [ngClass]="{ 'is-invalid': displayMessage['telefoneAuxiliar'] }" id="telefoneAuxiliar"
-                            formControlName="telefoneAuxiliar" name="telefoneAuxiliar">
-
-                        <label class="control-label" style="margin-left: 10px;" for="telefoneAuxiliar">Telefone
-                            Auxiliar (Opcional)</label>
-
-                        <span class="text-danger" *ngIf="displayMessage['telefoneAuxiliar']">
-                            <p [innerHTML]="displayMessage['telefoneAuxiliar']"></p>
-                        </span>
-                    </div>
-                </div>
-
-                <!-- Campo CEP (adicionado) -->
+                <hr class="mt-5 " />
+                <h2>Informação Endereço:</h2>
                 <div formGroupName="endereco">
                     <div class="row">
                         <div class="mb-3 col form-floating form-group">
@@ -91,32 +141,6 @@
                             <input type="text" class="form-control" id="complemento" name="complemento"
                                 formControlName="complemento">
                             <label class="control-label ms-2" for="complemento">Complemento</label>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="row mt-3">
-                    <div class="mb-3  col form-floating form-group">
-                        <input type="date" class="form-control" id="dataNascimento" name="dataNascimento"
-                            formControlName="dataNascimento"
-                            [ngClass]="{ 'is-invalid': displayMessage['dataNascimento'] }">
-                        <label class="control-label ms-2" for="dataNascimento">Data de Nascimento</label>
-
-                        <span class="text-danger" *ngIf="displayMessage['dataNascimento']">
-                            <p [innerHTML]="displayMessage['dataNascimento']"></p>
-                        </span>
-                    </div>
-                    <div class="mb-3 col form-group">
-                        <label class="control-label">Sexo</label><br>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="masculino" name="sexo" value="1"
-                                formControlName="sexo">
-                            <label class="control-label form-check-label" for="masculino">Masculino</label>
-                        </div>
-                        <div class="form-check form-check-inline">
-                            <input class="form-check-input" type="radio" id="feminino" name="sexo" value="2"
-                                formControlName="sexo">
-                            <label class="control-label form-check-label" for="feminino">Feminino</label>
                         </div>
                     </div>
                 </div>
