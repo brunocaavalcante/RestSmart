@@ -1,3 +1,6 @@
+<ngx-spinner type="ball-scale-multiple" size="large" [fullScreen]="true">
+    <p style="color: white"> Carregando... </p>
+</ngx-spinner>
 <div class="pt-4 body">
     <div class="row m-0">
         <div class="col">
@@ -30,6 +33,7 @@
                         </li>
                         <div class="row justify-content-end mt-4">
                             <span class="col-1 me-4 material-symbols-outlined icon-active"
+                                (click)="adicionarAoPedido(item)"
                                 matTooltip="Adicionar ao pedido">add_shopping_cart</span>
                             <span class="col-1 me-4 material-symbols-outlined icon-active" (click)="detalhes(item)"
                                 matTooltip="Detalhes">visibility</span>

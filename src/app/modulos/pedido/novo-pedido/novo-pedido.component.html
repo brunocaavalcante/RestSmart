@@ -1,0 +1,14 @@
+<mat-drawer-container class="example-container h-100" autosize>
+    <div class="example-sidenav-content h-100">
+        <button mat-fab color="primary" class="icon-pedido" matTooltip="Ver Pedido" (click)="drawer.toggle()">
+            <mat-icon matBadge="{{pedido.produtos?.length}}" matBadgeColor="warn">shopping_bag</mat-icon>
+        </button>
+
+        <app-lista-produtos (adicionarProdutoPedido)="adicionarItemPedido($event)"></app-lista-produtos>
+    </div>
+
+    <mat-drawer #drawer class="example-sidenav" mode="side" position="end">
+        <p>Auto-resizing sidenav</p>
+    </mat-drawer>
+
+</mat-drawer-container>

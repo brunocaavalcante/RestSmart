@@ -1,13 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { AngularFireStorage } from '@angular/fire/compat/storage';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { BaseComponent } from 'src/app/core/components/base.component';
-import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
 import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
-import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
 import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { CategoriaProdutoModel, ProdutoModel } from 'src/app/core/models/produto.model';
 import { ProdutoService } from 'src/app/core/services/produto.service';
@@ -26,6 +24,9 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
   listaFiltrada$: BehaviorSubject<ProdutoModel[]> = new BehaviorSubject<ProdutoModel[]>([]);
   listaCategorias: CategoriaProdutoModel[] = [];
 
+  @Output()
+  adicionarProdutoPedido = new EventEmitter<any>();
+
   constructor(router: Router, store: LocalStore, private storage: AngularFireStorage, private service: ProdutoService,
     dialog: MatDialog, private spinner: NgxSpinnerService) {
     super(router, store, dialog);
@@ -33,6 +34,7 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.spinner.show();
     this.lista$.subscribe(value => {
       if (!value) {
         this.service.obterTodosProdutos().subscribe(produtos => {
@@ -44,6 +46,7 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
       }
 
       if (this.listaCategorias.length == 0) this.carregaCategoriasProduto();
+      this.spinner.hide();
     });
   }
 
@@ -86,6 +89,10 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
     else if (item) {
       this.openDialogConfirmarExclusao(item);
     }
+  }
+
+  adicionarAoPedido(item: any) {
+    if (item) this.adicionarProdutoPedido.emit(item);
   }
 
   removeImage(item: any) {

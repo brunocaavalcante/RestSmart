@@ -22,6 +22,7 @@ import { DetalheProdutoComponent } from './detalhe-produto/detalhe-produto.compo
     NgxMaskPipe,
     AngularMaterialModule,
     BaseModule
-  ]
+  ],
+  exports: [ListaProdutosComponent]
 })
 export class ProdutoModule { }
