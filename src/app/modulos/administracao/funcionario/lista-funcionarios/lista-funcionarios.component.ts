@@ -116,7 +116,7 @@ export class ListaFuncionariosComponent extends BaseComponent implements OnInit,
         })
           .catch((error) => {
             console.error(error);
-            this.openDialog("Atenção", "Error ao exluir o funcionario, tente novamente!", DialogType.Erro);
+            this.openDialog("Atenção", "Error ao exluir o funcionário, tente novamente!", DialogType.Erro);
           });
 
         this.spinner.hide();
