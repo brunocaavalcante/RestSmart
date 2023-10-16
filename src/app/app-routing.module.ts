@@ -21,6 +21,11 @@ const routes: Routes = [
     path: 'produto',
     loadChildren: () => import('./modulos/produto/produto.module')
       .then(m => m.ProdutoModule)
+  },
+  {
+    path: 'pedido',
+    loadChildren: () => import('./modulos/pedido/pedido.module')
+      .then(m => m.PedidoModule)
   }
 ];
 

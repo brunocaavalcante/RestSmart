@@ -10,7 +10,7 @@
                 <b class="mb-2">Telefone:</b> {{inputData.telefone | mask: '(00) 00000-0000||(00) 0000-0000'}}<br>
                 <b class="mb-2">Telefone Auxiliar:</b>
                 {{inputData.telefoneAuxiliar | mask: '(00) 00000-0000||(00)0000-0000'}}<br>
-                <b class="mb-2">Data de Nascimento:</b> {{inputData.dataNascimento}}<br>
+                <b class="mb-2">Data de Nascimento:</b> {{inputData.dataNascimento | date: 'dd/MM/yyyy' }}<br>
                 <b class="mb-2">Sexo:</b> {{(inputData.sexo == "1" ? "Masculino" : "Feminino")}}<br>
             </div>
         </div>
