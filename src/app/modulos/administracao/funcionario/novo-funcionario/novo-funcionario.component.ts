@@ -107,6 +107,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
     });
 
     this.service.obterTodosCargos().subscribe(x => this.listaCargos = x);
+    this.form.patchValue({ sexo: '1' });
   }
 
   ngAfterViewInit(): void {
@@ -118,15 +119,23 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
         nome: this.funcionario.nome,
         telefone: this.funcionario.telefone,
         telefoneAuxiliar: this.funcionario.telefoneAuxiliar,
+        sexo: this.funcionario.sexo,
+        dataNascimento: this.funcionario.dataNascimento,
+        salario: this.funcionario.salario,
+        cargo: this.funcionario.cargo.id,
         endereco: {
           cep: this.funcionario.endereco.cep,
           logradouro: this.funcionario.endereco.logradouro,
           bairro: this.funcionario.endereco.bairro,
           cidade: this.funcionario.endereco.cidade,
           estado: this.funcionario.endereco.estado,
-          numero: this.funcionario.endereco.numero
+          numero: this.funcionario.endereco.numero,
+          complemento: this.funcionario.endereco.complemento
         }
       });
+
+      this.downloadURL = this.funcionario.photo;
+      this.filePath = this.funcionario.refImagem;
     }
   }
 
@@ -137,7 +146,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
           this.router.navigate(['/usuario/login']);
         });
     }
-    else if (this.form.dirty && this.form.valid) {
+    else if (this.form.dirty || this.alterouImg && this.form.valid) {
       this.form.get('endereco.logradouro')?.enable();
       this.form.get('endereco.bairro')?.enable();
       this.form.get('endereco.cep')?.enable();
@@ -151,6 +160,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
 
       if (this.editar == false) {
         this.service.criarFuncionario(this.funcionario!).then((value) => {
+          this.openDialog('Atenção', "Operação realizada com sucesso!", DialogType.Sucesso);
           this.router.navigate(['/administracao/funcionario/']);
         })
           .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
@@ -158,6 +168,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
 
       if (this.editar) {
         this.service.atualizarFuncionario(this.funcionario!).then((value) => {
+          this.openDialog('Atenção', "Operação realizada com sucesso!", DialogType.Sucesso);
           this.router.navigate(['/administracao/funcionario/']);
         })
           .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));

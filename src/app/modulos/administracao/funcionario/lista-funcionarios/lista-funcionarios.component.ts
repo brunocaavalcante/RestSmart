@@ -85,7 +85,7 @@ export class ListaFuncionariosComponent extends BaseComponent implements OnInit,
   editar(item: any) {
     if (item) {
       this.store.setData('funcionario', item);
-      this.router.navigate(['/funcionario/cadastro']);
+      this.router.navigate(['/administracao/funcionario/cadastro']);
     } else {
       this.openDialog("Atenção!", "Error ao editar o funcionario, tente novamente!", DialogType.Erro);
     }
