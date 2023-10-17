@@ -7,8 +7,49 @@
         <app-lista-produtos (adicionarProdutoPedido)="adicionarItemPedido($event)"></app-lista-produtos>
     </div>
 
-    <mat-drawer #drawer class="example-sidenav" mode="side" position="end">
-        <p>Auto-resizing sidenav</p>
+    <mat-drawer #drawer class="example-sidenav" style="max-width: 30%;" mode="side" position="end">
+
+        <mat-stepper [linear]="true" #stepper>
+
+            <mat-step [completed]="pedido.produtos.length > 0">
+                <ng-template matStepLabel>Itens</ng-template>
+                <div class="m-4">
+                    <div class="row row-custom p-2 mt-3" *ngFor="let item of pedido.produtos; let i = index">
+                        <div class="col-2 align-center">
+                            <img *ngIf="item.urlImagem" src="{{item.urlImagem}}" class="img" />
+                        </div>
+                        <div class="col">
+                            <b class="title">{{item.nome}}</b><br>
+
+                            <div class="mt-3">
+                                <button class="btn btn-light" (click)="decrementarQuantidade(item)"><b>-</b></button>
+                                <span class="ms-2 me-2">{{ item.qtd }}</span>
+                                <button class="btn btn-light " (click)="incrementarQuantidade(item)"><b>+</b></button>
+                            </div>
+                        </div>
+
+                        <div class="col p-0 align-end">
+                            <span class="material-symbols-outlined icon-close" (click)="removerItemPedido(i)"
+                                matTooltip="Remover item"> close</span>
+                            <p class="price">{{formataValor(item.valorVenda)}}</p>
+                        </div>
+                    </div>
+
+                    <h1 *ngIf="pedido.produtos.length == 0">Adicione um item ao pedido!</h1>
+                </div>
+            </mat-step>
+
+            <mat-step label="Cliente">
+                <div class="m-4">
+                    <h1> Adicione um cliente</h1>
+                </div>
+            </mat-step>
+
+            <mat-step label="Resumo">
+
+            </mat-step>
+        </mat-stepper>
+
     </mat-drawer>
 
 </mat-drawer-container>

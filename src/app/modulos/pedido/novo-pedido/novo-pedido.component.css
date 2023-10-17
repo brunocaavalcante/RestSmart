@@ -4,3 +4,34 @@
     right: 3%;
     z-index: 1;
 }
+
+.img {
+    border-radius: 6%;
+    width: 100%;
+}
+
+.row-custom {
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.title {
+    font-family: 'Martian Mono', monospace;
+}
+
+.price {
+    font-family: 'Signika Negative', sans-serif;
+    font-weight: 600;
+    color: var(--laranja);
+    font-size: 25px;
+    margin-top: 8px;
+}
+
+.icon-close {
+    font-size: 19px !important;
+    height: 13px;
+    width: 10px;
+    margin: 0px 10px 19px 10px;
+    cursor: pointer;
+}

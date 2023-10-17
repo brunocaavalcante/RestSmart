@@ -14,6 +14,7 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MatStepperModule } from '@angular/material/stepper';
 
 const MODULES = [
     MatCheckboxModule,
@@ -30,7 +31,8 @@ const MODULES = [
     MatPaginatorModule,
     MatMenuModule,
     MatDialogModule,
-    MatBadgeModule
+    MatBadgeModule,
+    MatStepperModule
 ];
 
 @NgModule({
