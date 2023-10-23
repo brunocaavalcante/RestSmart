@@ -6,6 +6,7 @@ import { NovoPedidoComponent } from './novo-pedido/novo-pedido.component';
 import { BaseModule } from 'src/app/core/modulos/base.module';
 import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { ProdutoModule } from '../produto/produto.module';
+import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 
 @NgModule({
   declarations: [PedidoAppComponent, NovoPedidoComponent],
@@ -14,7 +15,9 @@ import { ProdutoModule } from '../produto/produto.module';
     PedidoRoutingModule,
     BaseModule,
     AngularMaterialModule,
-    ProdutoModule
+    ProdutoModule,
+    NgxMaskDirective,
+    NgxMaskPipe,
   ]
 })
 export class PedidoModule { }

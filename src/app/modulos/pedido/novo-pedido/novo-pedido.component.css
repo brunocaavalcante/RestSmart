@@ -35,3 +35,9 @@
     margin: 0px 10px 19px 10px;
     cursor: pointer;
 }
+
+.icon-map {
+    font-size: 5em;
+    color: var(--d-azul);
+    cursor: pointer;
+}

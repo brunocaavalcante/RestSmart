@@ -13,6 +13,9 @@ export class BarraPesquisaComponent {
   @Input()
   placeholder: string = "";
 
+  @Input()
+  icon: string = "search";
+
   @Output()
   pesquisaRealizada = new EventEmitter<any>();
 
@@ -20,5 +23,6 @@ export class BarraPesquisaComponent {
 
   pesquisar() {
     this.pesquisaRealizada.emit(this.selectedItem);
+    this.selectedItem = '';
   }
 }

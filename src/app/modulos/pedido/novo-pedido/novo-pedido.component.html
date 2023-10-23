@@ -39,17 +39,122 @@
                 </div>
             </mat-step>
 
-            <mat-step label="Cliente">
-                <div class="m-4">
-                    <h1> Adicione um cliente</h1>
+            <mat-step [completed]="pedido.cliente" label="Cliente">
+                <div class="me-4 mb-5">
+                    <h1> Adicione um cliente</h1><br>
+                    <app-barra-pesquisa [placeholder]="'Pesquisar nome do cliente'" [itens]="listaClientesBar"
+                        (pesquisaRealizada)="adicionarCliente($event)" [icon]="'add'"></app-barra-pesquisa>
+
+                    <div *ngIf="pedido.cliente">
+                        <div class="row row-custom mb-2 p-3">
+                            <div class="col">
+                                <b>Nome:</b> {{pedido.cliente.nome}}<br>
+                                <b>Telefone:</b> {{pedido.cliente.telefone | mask: '(00) 00000-0000'}}<br>
+                                <b>CEP:</b> {{pedido.cliente.endereco.cep | mask: "00000-000"}}<br>
+                                <b>Bairro:</b> {{pedido.cliente.endereco.bairro}}<br>
+                                <b>Rua:</b> {{pedido.cliente.endereco.logradouro}}<br>
+                                <b>Nº:</b> {{pedido.cliente.endereco.numero}}<br>
+                                <b>Complemento:</b> {{pedido.cliente.endereco.complemento}}<br>
+                            </div>
+                            <div class="col-2">
+                                <span class="material-symbols-outlined icon-map align-center"
+                                    (click)="abrirGoogleMaps(pedido.cliente.endereco.logradouro,pedido.cliente.endereco.numero);"
+                                    matTooltip="Abrir no google maps">travel_explore</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </mat-step>
 
             <mat-step label="Resumo">
+                <h1>Cliente:</h1>
+                <div class="row mb-2 p-3">
+                    <div class="col">
+                        <b>Nome:</b> {{pedido.cliente?.nome}}<br>
+                        <b>CEP:</b> {{pedido.cliente?.endereco.cep | mask: "00000-000"}} <br>
+                        <b>Rua:</b> {{pedido.cliente?.endereco.logradouro}}<br>
+                        <b>Complemento:</b> {{pedido.cliente?.endereco.complemento}}<br>
+                    </div>
+                    <div class="col">
+                        <b>Telefone:</b> {{pedido.cliente?.telefone | mask:'(00) 00000-0000'}}<br>
+                        <b>Bairro:</b>{{pedido.cliente?.endereco.bairro}} <br>
+                        <b>Nº:</b>{{pedido.cliente?.endereco.numero}}<br>
+                    </div>
+                </div>
+                <hr>
+                <h1 class="mt-3">Pagamento:</h1>
+                <form [formGroup]="form" (ngSubmit)="salvar()">
+                    <div class="row mt-3">
+                        <h3>Observação (Opcional):</h3>
+                        <div class="mb-3 form-floating form-group">
+                            <textarea class="form-control" formControlName="observacao" id="observacao"
+                                name="observacao"></textarea>
+                            <label class="control-label ms-2" for="observacao">Descrição:</label>
+                        </div>
 
+                        <div class="col">
+                            <div class="mb-3">
+                                <h3 for="tipoPagamento">Tipo de Pagamento:</h3>
+                                <select class="form-control p-3" formControlName="tipoPagamento" id="tipoPagamento"
+                                    name="tipoPagamento" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }"
+                                    required>
+                                    <option value="" disabled>Selecione o pagamento</option>
+                                    <option *ngFor="let item of listaTipoPagamento" value="{{item?.id}}">
+                                        {{item?.nome}}
+                                    </option>
+                                </select>
+                                <span class="text-danger" *ngIf="displayMessage['tipoPagamento']">
+                                    <p [innerHTML]="displayMessage['tipoPagamento']"></p>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="col">
+                            <h3>Desconto (Opcional):</h3>
+                            <div class="mb-3 form-floating form-group">
+                                <input type="text" class="form-control" formControlName="desconto" id="desconto"
+                                    mask="separator.2" [thousandSeparator]="'.'" prefix="R$ " decimal=","
+                                    (change)="incluirDesconto($event)"
+                                    [ngClass]="{ 'is-invalid': displayMessage['desconto'] }">
+                                <label class="control-label" for="desconto">Valor de Desconto:</label>
+                                <span class="text-danger" *ngIf="displayMessage['desconto']">
+                                    <p [innerHTML]="displayMessage['desconto']"></p>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+                    <h1 class="mt-3">Produtos:</h1>
+                    <div class="row p-2" *ngFor="let item of pedido.produtos">
+                        <div class="col">
+                            <b class="title">{{item?.qtd}} {{item?.nome}} {{formataValor(item?.valorVenda )}}</b>
+                        </div>
+                        <div class="col-3">
+                            <span class="price"
+                                style="font-size: medium;">{{formataValor(item?.valorVenda*item?.qtd)}}</span>
+                        </div>
+                    </div>
+                    <div class="row p-2">
+                        <div class="col">
+                            <b class="title">Desconto: {{formataValor(pedido?.desconto??0)}}</b>
+                        </div>
+                        <div class="col-3">
+                            <span class="price" style="font-size: medium;">{{formataValor(pedido?.desconto??0)}}</span>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="align-center price mt-4"> Total: {{formataValor(calulaTotalPedido())}}</div>
+                    <hr>
+                    <div class="row justify-content-end mb-4 mt-2">
+                        <button type="button" class="btn col-3 btn-danger m-3">Cancelar</button>
+                        <button type="submit" class="btn col-3 d-azul m-3" style="color:white"
+                            [disabled]="!form.valid">Finalizar</button>
+                    </div>
+                </form>
             </mat-step>
-        </mat-stepper>
 
+        </mat-stepper>
     </mat-drawer>
 
 </mat-drawer-container>

@@ -1,10 +1,13 @@
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
+import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { StatusPedidoModel } from 'src/app/core/models/pedido.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
+import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 
 @Component({
@@ -13,28 +16,54 @@ import { LocalStore } from 'src/app/core/stores/local.store';
   styleUrls: ['./novo-pedido.component.css']
 })
 export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterViewInit {
+  @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   showFiller = false;
+  form!: FormGroup;
   pedido: any = { produtos: [] = [] };
-  listaClientes = [];
+  listaClientes: any[] = [];
+  listaClientesBar = [];
   listaFuncionarios = [];
+  listaTipoPagamento: any[] = [];
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private clientService: ClienteService, private funcionarioService: FuncionarioService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private clientService: ClienteService, private funcionarioService: FuncionarioService,
+    private service: PedidoService, private fb: FormBuilder) {
     super(route, store, dialog);
+
+    this.validationMessages = {
+      observacao: {
+        minlength: 'O nome ser maior que 3 caracteres'
+      },
+      tipoPagamento: {
+        required: 'Campo obrigatório!',
+      },
+      desconto: {}
+    };
+
+    super.configurarMensagensValidacaoBase(this.validationMessages);
   }
 
   ngAfterViewInit(): void {
+    super.configurarValidacaoFormularioBase(this.formInputElements, this.form);
 
   }
 
   ngOnInit(): void {
     this.carregarClientes();
     this.carregarFuncionarios();
+    this.carregarTipoPagamento();
+
+    this.form = this.fb.group({
+      observacao: ['', [Validators.minLength(3)]],
+      tipoPagamento: ['', [Validators.required]],
+      desconto: ['']
+    });
   }
 
   carregarClientes() {
     this.store.getData('clientes').subscribe(value => {
       if (value) {
         this.listaClientes = value;
+        this.listaClientesBar = value.map((x: { nome: any; }) => x.nome);
       } else {
         this.clientService.obterTodosClientes().subscribe(x => { this.store.setData('clientes', x); });
       }
@@ -49,6 +78,38 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
         this.funcionarioService.obterTodosFuncionarios().subscribe(x => { this.store.setData('funcionarios', x); });
       }
     });
+  }
+
+  carregarTipoPagamento() {
+    this.service.obterTiposPagamento().subscribe(x => this.listaTipoPagamento = x);
+  }
+
+  calulaTotalPedido() {
+    this.pedido.valorTotal = 0;
+    this.pedido.produtos.forEach((item: any) => {
+      this.pedido.valorTotal += item.valorVenda * item.qtd;
+    });
+
+    this.pedido.valorTotal = this.pedido.valorTotal - (this.pedido.desconto ?? 0);
+    return this.pedido.valorTotal;
+  }
+
+  adicionarCliente(nome: any) {
+    if (nome) {
+      this.pedido.cliente = this.listaClientes.find(x => x.nome == nome);
+      //limpar texto
+    }
+  }
+
+  abrirGoogleMaps(nomeRua: string, numero: string) {
+    const nomeRuaFormatado = nomeRua.replace(/\s+/g, '+');
+    const endereco = `${nomeRuaFormatado} ${numero}`;
+
+    // Crie a URL do Google Maps com o endereço
+    const url = `https://www.google.com/maps/search/?api=1&query=${endereco}`;
+
+    // Abra uma nova aba ou janela com o Google Maps
+    window.open(url, '_blank');
   }
 
   adicionarItemPedido(item: any) {
@@ -68,12 +129,27 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     this.pedido.produtos.splice(index, 1);
   }
 
+  incluirDesconto(event: any) {
+    this.pedido.desconto = super.stringToDecimal(event.target.value);
+  }
+
   incrementarQuantidade(item: any) {
     item.qtd++;
   }
 
   decrementarQuantidade(item: any) {
     if (item.qtd > 1) item.qtd--;
+  }
 
+  salvar() {
+    if (this.form.valid) {
+      this.pedido = Object.assign({}, this.pedido, this.form.value);
+      this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == this.pedido.tipoPagamento);
+      this.pedido.dataCadastro = Date();
+      this.pedido.usuario = this.usuario;
+      this.pedido.status = StatusPedidoModel.pendente;
+      console.log(this.pedido);
+      //this.service.criarPedido(this.pedido);
+    }
   }
 }

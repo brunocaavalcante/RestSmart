@@ -17,9 +17,14 @@ export interface PedidoModel {
     tipoPagamento: TipoPagamentoModel
 }
 
-export interface StatusPedidoModel {
-    id: string;
-    descricao: string;
+export enum StatusPedidoModel {
+    pendente = "Pendente",
+    preparando = "Preparando",
+    pronto = "Pronto",
+    enviado = "Enviado",
+    pago = "Pago",
+    fiado = "Fiado",
+    cancelado = "Cancelado"
 }
 
 export interface TipoPagamentoModel {
