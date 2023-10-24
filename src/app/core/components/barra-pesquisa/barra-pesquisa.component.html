@@ -3,7 +3,7 @@
         <input type="text" [(ngModel)]="selectedItem" [typeahead]="itens" placeholder="{{placeholder}}" maxlength="100"
             class="form-control barra" />
     </div>
-    <div class="col-1">
+    <div *ngIf="showBtn" class="col-1">
         <button mat-fab class="btn-pesquisa-icon" (click)="pesquisar()">
             <mat-icon>{{icon}}</mat-icon>
         </button>

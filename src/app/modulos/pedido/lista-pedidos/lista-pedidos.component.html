@@ -1,0 +1,83 @@
+<div class="container pt-5">
+    <div class="row">
+        <h1 class="col">Pedidos</h1>
+        <button type="button" class="btn col-2 d-azul m-3" style="color:white" [routerLink]="'/pedido/cadastro'">Novo
+            Pedido</button>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <app-barra-pesquisa [placeholder]="'Pesquisar nome do entregador'"></app-barra-pesquisa>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="mb-3  col form-floating form-group">
+            <input type="date" class="form-control" id="dataInicio" name="dataInicio">
+            <label class="control-label ms-2" for="dataInicio">Data Início</label>
+        </div>
+        <div class="mb-3  col form-floating form-group">
+            <input type="date" class="form-control" id="dataFim" name="dataFim">
+            <label class="control-label ms-2" for="dataFim">Data Fim</label>
+        </div>
+        <div class="mb-3 col">
+            <select class="form-control p-3" id="tipoPagamento" name="tipoPagamento">
+                <option value="">Tipo de pagamento</option>
+            </select>
+        </div>
+        <div class="mb-3 col">
+            <select class="form-control p-3" id="status" name="status">
+                <option value="">Status</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="row mt-5 mb-5 p-3 tabela">
+            <div class="my-table">
+                <div class="head row text-center">
+                    <div class="col-1"></div>
+                    <div class="col-1"><span>Data</span></div>
+                    <div class="col-3"><span>Cliente</span></div>
+                    <div class="col"><span>Endereço</span></div>
+                    <div class="col-2"><span>Valor</span></div>
+                    <div class="col-2"><span>Status</span></div>
+                </div>
+            </div>
+
+            <div class="body">
+                <div class="row-custom row text-center"
+                    *ngFor="let item of lista | slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)">
+                    <div class="col-1" style="width: 5% !important;">
+                        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                            <span class="material-symbols-outlined"> more_vert </span>
+                        </button>
+                        <mat-menu #menu="matMenu" xPosition="after">
+                            <button mat-menu-item (click)="detalhes(item)">
+                                <span class="material-symbols-outlined icon"> visibility</span>
+                                <span>Detalhes</span>
+                            </button>
+                            <button mat-menu-item (click)="editar(item)">
+                                <span class="material-symbols-outlined icon">edit</span>
+                                <span>Editar</span>
+                            </button>
+                            <button mat-menu-item (click)="excluir(item)">
+                                <span class="material-symbols-outlined icon">delete_forever</span>
+                                <span>Excluir</span>
+                            </button>
+                        </mat-menu>
+                    </div>
+                    <div class="cell txt col-2"><span>{{item.dataCadastro | timestampToDate}}</span></div>
+                    <div class="cell txt col-3"><span>{{item.cliente?.nome}}</span></div>
+                    <div class="cell txt col"><span>{{item.cliente?.endereco?.logradouro}}</span></div>
+                    <div class="cell txt col-2"><span>{{item?.valorTotal}}</span></div>
+                    <div class="cell txt col-2"><span>{{item?.status}}</span></div>
+
+                    <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+                        (page)="onPageChange($event)">
+                    </mat-paginator>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

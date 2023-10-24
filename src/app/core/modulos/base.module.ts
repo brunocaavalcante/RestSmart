@@ -6,10 +6,15 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
 import { NgxSpinnerModule } from 'ngx-spinner';
+import { TimestampToDatePipe } from '../pipes/timestamp-to-date.pipe';
 
 
 const COMPONENTS = [
   BarraPesquisaComponent
+]
+
+const PIPES = [
+  TimestampToDatePipe
 ]
 
 const MODULES = [
@@ -23,10 +28,8 @@ const MODULES = [
 ]
 
 @NgModule({
-  declarations: [COMPONENTS],
-  imports: [
-    MODULES
-  ],
-  exports: [COMPONENTS, MODULES]
+  declarations: [COMPONENTS, PIPES],
+  imports: [MODULES],
+  exports: [COMPONENTS, MODULES, PIPES]
 })
 export class BaseModule { }

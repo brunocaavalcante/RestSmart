@@ -10,7 +10,8 @@
             </mat-chip-listbox>
         </div>
         <div class="col-2">
-            <button type="button" class="btn d-azul m-0" [routerLink]="['/produto/cadastro']" style="color:white">Novo
+            <button type="button" *ngIf="showBtnNovoProduto" class="btn d-azul m-0" [routerLink]="['/produto/cadastro']"
+                style="color:white">Novo
                 produto</button>
         </div>
     </div>

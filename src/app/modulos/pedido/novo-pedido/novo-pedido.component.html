@@ -4,7 +4,8 @@
             <mat-icon matBadge="{{pedido.produtos?.length}}" matBadgeColor="warn">shopping_bag</mat-icon>
         </button>
 
-        <app-lista-produtos (adicionarProdutoPedido)="adicionarItemPedido($event)"></app-lista-produtos>
+        <app-lista-produtos (adicionarProdutoPedido)="adicionarItemPedido($event)"
+            [showBtnNovoProduto]="false"></app-lista-produtos>
     </div>
 
     <mat-drawer #drawer class="example-sidenav" style="max-width: 30%;" mode="side" position="end">
@@ -95,7 +96,8 @@
                 <div class="m-4">
                     <div class="row row-custom p-2 mt-3" *ngIf="pedido.entregador">
                         <div class="col-2 align-center">
-                            <img *ngIf="pedido.entregador?.photo" src="{{pedido.entregador?.photo}}" class="img" />
+                            <img *ngIf="pedido.entregador?.photo" src="{{pedido.entregador?.photo}}"
+                                class="img rounded-circle" />
                         </div>
                         <div class="col align-center">
                             <b class="title ">{{pedido.entregador?.nome}}</b>
@@ -178,7 +180,7 @@
                     <div class="align-center price mt-4"> Total: {{formataValor(calulaTotalPedido())}}</div>
                     <hr>
                     <div class="row justify-content-end mb-4 mt-2">
-                        <button type="button" class="btn col-3 btn-danger m-3">Cancelar</button>
+                        <button type="button" class="btn col-3 btn-danger m-3" (click)="cancelar()">Cancelar</button>
                         <button type="submit" class="btn col-3 d-azul m-3" style="color:white"
                             [disabled]="!form.valid">Finalizar</button>
                     </div>

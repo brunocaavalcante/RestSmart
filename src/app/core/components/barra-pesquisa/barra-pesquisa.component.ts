@@ -16,6 +16,9 @@ export class BarraPesquisaComponent {
   @Input()
   icon: string = "search";
 
+  @Input()
+  showBtn: boolean = true;
+
   @Output()
   pesquisaRealizada = new EventEmitter<any>();
 

@@ -1,0 +1,48 @@
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
+import { Router } from '@angular/router';
+import { BaseComponent } from 'src/app/core/components/base.component';
+import { PedidoService } from 'src/app/core/services/pedido.service';
+import { LocalStore } from 'src/app/core/stores/local.store';
+
+@Component({
+  selector: 'app-lista-pedidos',
+  templateUrl: './lista-pedidos.component.html',
+  styleUrls: ['./lista-pedidos.component.css']
+})
+export class ListaPedidosComponent extends BaseComponent implements OnInit, AfterViewInit {
+  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  pageSize: number = 5;
+  pageSizeOptions: number[] = [2, 5, 10];
+  pageIndex: number = 0;
+  lista: any[] = [];
+  listaAux: any[] = [];
+  itens: any[] = [];
+
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: PedidoService) {
+    super(route, store, dialog);
+  }
+
+  ngOnInit(): void {
+    this.service.obterTodosPedidos().subscribe(x => this.lista = x);
+  }
+
+  ngAfterViewInit(): void {
+    this.paginator._intl.firstPageLabel = 'Primeira página';
+    this.paginator._intl.lastPageLabel = 'Última página';
+    this.paginator._intl.nextPageLabel = 'Próxima página';
+    this.paginator._intl.previousPageLabel = 'Página anterior';
+    this.paginator._intl.itemsPerPageLabel = 'Itens por página';
+  }
+
+  onPageChange(event: any): void {
+    this.pageSize = event.pageSize;
+    this.pageIndex = event.pageIndex;
+  }
+
+  detalhes(item: any) { }
+  editar(item: any) { }
+  excluir(item: any) { }
+
+}

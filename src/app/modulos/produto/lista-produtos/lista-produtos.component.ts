@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { AngularFireStorage } from '@angular/fire/compat/storage';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -23,6 +23,9 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
   lista$: Observable<ProdutoModel[]>;
   listaFiltrada$: BehaviorSubject<ProdutoModel[]> = new BehaviorSubject<ProdutoModel[]>([]);
   listaCategorias: CategoriaProdutoModel[] = [];
+
+  @Input()
+  showBtnNovoProduto: boolean = true;
 
   @Output()
   adicionarProdutoPedido = new EventEmitter<any>();

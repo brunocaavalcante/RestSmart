@@ -7,9 +7,10 @@ import { BaseModule } from 'src/app/core/modulos/base.module';
 import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { ProdutoModule } from '../produto/produto.module';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
+import { ListaPedidosComponent } from './lista-pedidos/lista-pedidos.component';
 
 @NgModule({
-  declarations: [PedidoAppComponent, NovoPedidoComponent],
+  declarations: [PedidoAppComponent, NovoPedidoComponent, ListaPedidosComponent],
   imports: [
     CommonModule,
     PedidoRoutingModule,

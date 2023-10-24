@@ -3,7 +3,8 @@ import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/fo
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
-import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
+import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { StatusPedidoModel } from 'src/app/core/models/pedido.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
@@ -156,11 +157,35 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     if (this.form.valid) {
       this.pedido = Object.assign({}, this.pedido, this.form.value);
       this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == this.pedido.tipoPagamento);
-      this.pedido.dataCadastro = Date();
+      this.pedido.dataCadastro = new Date();
+      this.pedido.desconto = super.stringToDecimal(this.pedido.desconto) ?? 0;
       this.pedido.usuario = this.usuario;
       this.pedido.status = StatusPedidoModel.pendente;
-      console.log(this.pedido);
-      //this.service.criarPedido(this.pedido);
+
+      this.service.criarPedido(this.pedido)
+        .then(x => {
+          this.openDialog('Atenção', "Operação realizada com sucesso!", DialogType.Sucesso);
+          this.redirecionarPara('/pedido/');
+        })
+        .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
     }
+  }
+
+  cancelar() {
+    this.openDialogCancelar();
+  }
+
+  protected openDialogCancelar(): void {
+
+    const data: DialogData = {
+      title: 'Deseja realmente cancelar o pedido?',
+      okButton: 'SIM',
+      cancelButton: 'NÃO',
+    };
+    const dialogRef = this.dialog.open(DialogConfirmComponent, { width: '500px', data: data });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) { this.redirecionarPara('/pedido/'); }
+    });
   }
 }
