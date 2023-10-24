@@ -140,7 +140,7 @@ export class NovoFuncionarioComponent extends BaseComponent implements OnInit, A
   }
 
   salvar() {
-    if (this.usuario) {
+    if (!this.usuario) {
       this.openDialog('Atenção', "Sessão expirada, por favor faça login novamente!", DialogType.Erro)
         .afterClosed().subscribe((value: any) => {
           this.router.navigate(['/usuario/login']);

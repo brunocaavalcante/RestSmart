@@ -22,7 +22,8 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   pedido: any = { produtos: [] = [] };
   listaClientes: any[] = [];
   listaClientesBar = [];
-  listaFuncionarios = [];
+  listaEntregadores: any[] = [];
+  listaEntregadoresBar: any[] = [];
   listaTipoPagamento: any[] = [];
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog, private clientService: ClienteService, private funcionarioService: FuncionarioService,
@@ -71,9 +72,10 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   }
 
   carregarFuncionarios() {
-    this.store.getData('funcionarios').subscribe(value => {
+    this.store.getData('funcionarios').subscribe((value: any) => {
       if (value) {
-        this.listaFuncionarios = value;
+        this.listaEntregadores = value.filter((x: any) => x.cargo.nome == 'Entregador');
+        this.listaEntregadoresBar = this.listaEntregadores.map((x: { nome: any; }) => x.nome);
       } else {
         this.funcionarioService.obterTodosFuncionarios().subscribe(x => { this.store.setData('funcionarios', x); });
       }
@@ -94,10 +96,15 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     return this.pedido.valorTotal;
   }
 
+  adicionarEntregador(nome: any) {
+    if (nome) {
+      this.pedido.entregador = this.listaEntregadores.find(x => x.nome == nome);
+    }
+  }
+
   adicionarCliente(nome: any) {
     if (nome) {
       this.pedido.cliente = this.listaClientes.find(x => x.nome == nome);
-      //limpar texto
     }
   }
 
@@ -127,6 +134,10 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
 
   removerItemPedido(index: any) {
     this.pedido.produtos.splice(index, 1);
+  }
+
+  removerEntregador() {
+    this.pedido.entregador = undefined;
   }
 
   incluirDesconto(event: any) {
