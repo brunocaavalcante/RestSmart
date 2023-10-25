@@ -7,6 +7,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { TimestampToDatePipe } from '../pipes/timestamp-to-date.pipe';
+import { OrderByPipe } from '../pipes/orderby.pipe';
 
 
 const COMPONENTS = [
@@ -14,7 +15,8 @@ const COMPONENTS = [
 ]
 
 const PIPES = [
-  TimestampToDatePipe
+  TimestampToDatePipe,
+  OrderByPipe
 ]
 
 const MODULES = [

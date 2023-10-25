@@ -13,8 +13,8 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 })
 export class ListaPedidosComponent extends BaseComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
-  pageSize: number = 5;
-  pageSizeOptions: number[] = [2, 5, 10];
+  pageSize: number = 10;
+  pageSizeOptions: number[] = [5, 10, 15];
   pageIndex: number = 0;
   lista: any[] = [];
   listaAux: any[] = [];
@@ -44,5 +44,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   detalhes(item: any) { }
   editar(item: any) { }
   excluir(item: any) { }
+  alterarStatus() { }
 
 }

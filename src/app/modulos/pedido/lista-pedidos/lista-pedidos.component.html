@@ -7,7 +7,7 @@
 
     <div class="row">
         <div class="col">
-            <app-barra-pesquisa [placeholder]="'Pesquisar nome do entregador'"></app-barra-pesquisa>
+            <app-barra-pesquisa [placeholder]="'Pesquisar nome do cliente'"></app-barra-pesquisa>
         </div>
     </div>
 
@@ -32,52 +32,58 @@
         </div>
     </div>
 
-    <div class="row">
-        <div class="row mt-5 mb-5 p-3 tabela">
-            <div class="my-table">
-                <div class="head row text-center">
-                    <div class="col-1"></div>
-                    <div class="col-1"><span>Data</span></div>
-                    <div class="col-3"><span>Cliente</span></div>
-                    <div class="col"><span>Endereço</span></div>
-                    <div class="col-2"><span>Valor</span></div>
-                    <div class="col-2"><span>Status</span></div>
-                </div>
+    <div class="row mt-3 mb-5 tabela">
+        <div class="my-table">
+            <div class="head row">
+                <div class="col-1" style="width: 5%;"></div>
+                <div class="col align-center" style="width: 5%;"><span>Data</span></div>
+                <div class="col align-center" style="width: 15%;"><span>Cliente</span></div>
+                <div class="col align-center" style="width: 30%;"><span>Endereço</span></div>
+                <div class="col align-center" style="width: 5%;"><span>Valor</span></div>
+                <div class="col align-center" style="width: 20%;"><span>Tipo pagamento</span></div>
+                <div class="col align-center" style="width: 20%;"><span>Status</span></div>
             </div>
+        </div>
 
-            <div class="body">
-                <div class="row-custom row text-center"
-                    *ngFor="let item of lista | slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)">
-                    <div class="col-1" style="width: 5% !important;">
-                        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
-                            <span class="material-symbols-outlined"> more_vert </span>
+        <div class="body">
+            <div class="row"
+                *ngFor="let item of lista | slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)  | orderBy: ['status', 'dataCadastro'] : true">
+                <div class="align-center col-1" style="width: 5%;">
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <span class="material-symbols-outlined"> more_vert </span>
+                    </button>
+                    <mat-menu #menu="matMenu" xPosition="after">
+                        <button mat-menu-item (click)="detalhes(item)">
+                            <span class="material-symbols-outlined icon"> visibility</span>
+                            <span>Detalhes</span>
                         </button>
-                        <mat-menu #menu="matMenu" xPosition="after">
-                            <button mat-menu-item (click)="detalhes(item)">
-                                <span class="material-symbols-outlined icon"> visibility</span>
-                                <span>Detalhes</span>
-                            </button>
-                            <button mat-menu-item (click)="editar(item)">
-                                <span class="material-symbols-outlined icon">edit</span>
-                                <span>Editar</span>
-                            </button>
-                            <button mat-menu-item (click)="excluir(item)">
-                                <span class="material-symbols-outlined icon">delete_forever</span>
-                                <span>Excluir</span>
-                            </button>
-                        </mat-menu>
-                    </div>
-                    <div class="cell txt col-2"><span>{{item.dataCadastro | timestampToDate}}</span></div>
-                    <div class="cell txt col-3"><span>{{item.cliente?.nome}}</span></div>
-                    <div class="cell txt col"><span>{{item.cliente?.endereco?.logradouro}}</span></div>
-                    <div class="cell txt col-2"><span>{{item?.valorTotal}}</span></div>
-                    <div class="cell txt col-2"><span>{{item?.status}}</span></div>
-
-                    <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
-                        (page)="onPageChange($event)">
-                    </mat-paginator>
+                        <button mat-menu-item (click)="editar(item)">
+                            <span class="material-symbols-outlined icon">edit</span>
+                            <span>Editar</span>
+                        </button>
+                        <button mat-menu-item (click)="excluir(item)">
+                            <span class="material-symbols-outlined icon">delete_forever</span>
+                            <span>Excluir</span>
+                        </button>
+                    </mat-menu>
                 </div>
+                <div class="align-center col" style="width: 5%;"><span>{{item.dataCadastro |
+                        timestampToDate}}</span>
+                </div>
+                <div class="align-center col" style="width: 15%;"><span>{{item.cliente?.nome}}</span></div>
+                <div class="align-center col" style="width: 30%;">
+                    <span>{{item.cliente?.endereco?.logradouro}}</span>
+                </div>
+                <div class="align-center col" style="width: 5%;"><span>{{formataValor(item?.valorTotal)}}</span>
+                </div>
+                <div class="align-center col" style="width: 20%;"><span>{{item?.tipoPagamento.nome}}</span></div>
+                <div class="align-center col" style="width: 20%;"><span class="status" matTooltip="Alterar status"
+                        [ngClass]="item.status">{{item?.status}}</span></div>
+
             </div>
+            <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+                (page)="onPageChange($event)">
+            </mat-paginator>
         </div>
     </div>
 </div>

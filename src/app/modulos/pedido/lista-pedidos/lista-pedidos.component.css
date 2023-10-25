@@ -13,9 +13,8 @@ h1 {
 }
 
 .head {
-    padding: 16px;
+    padding: 12px;
     background-color: #323f4e;
-    align-items: center;
 }
 
 .head span {
@@ -24,17 +23,41 @@ h1 {
     background-color: #323f4e;
 }
 
-.cell {
-    padding: 0 16px 0 16px;
-    vertical-align: middle !important;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
 .icon {
     color: #323F4E;
-    margin-right: 16px;
+    margin-right: 12px;
     font-size: 20px;
+}
+
+.body {
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    padding: 12px;
+}
+
+.status {
+    padding: 7px;
+    border-radius: 7px;
+    width: 70%;
+    cursor: pointer;
+}
+
+.Pendente {
+    background-color: #e3a7a77a;
+    color: #d50000;
+}
+
+.Pago {
+    color: #014b01;
+    background-color: #90ee907a;
+}
+
+.Cancelado {
+    color: #ff4800;
+    background: #ffe0d4;
+}
+
+.Enviado {
+    color: #7700ff;
+    background: #e1d4ff;
 }
