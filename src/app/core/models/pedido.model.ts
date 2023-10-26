@@ -19,11 +19,9 @@ export interface PedidoModel {
 
 export enum StatusPedidoModel {
     pendente = "Pendente",
-    preparando = "Preparando",
-    pronto = "Pronto",
+    fiado = "Fiado",
     enviado = "Enviado",
     pago = "Pago",
-    fiado = "Fiado",
     cancelado = "Cancelado"
 }
 

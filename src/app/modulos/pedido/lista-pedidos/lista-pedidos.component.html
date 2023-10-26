@@ -47,7 +47,7 @@
 
         <div class="body">
             <div class="row"
-                *ngFor="let item of lista | slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)  | orderBy: ['status', 'dataCadastro'] : true">
+                *ngFor="let item of lista| slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)  | orderBy: ['status', 'dataCadastro'] : true;let i = index; ">
                 <div class="align-center col-1" style="width: 5%;">
                     <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
                         <span class="material-symbols-outlined"> more_vert </span>
@@ -77,9 +77,14 @@
                 <div class="align-center col" style="width: 5%;"><span>{{formataValor(item?.valorTotal)}}</span>
                 </div>
                 <div class="align-center col" style="width: 20%;"><span>{{item?.tipoPagamento.nome}}</span></div>
-                <div class="align-center col" style="width: 20%;"><span class="status" matTooltip="Alterar status"
-                        [ngClass]="item.status">{{item?.status}}</span></div>
-
+                <div class="align-center col" style="width: 20%;">
+                    <select class="form-select" [ngClass]="item.status" (change)="alterarStatus(item , $event)">
+                        <option [selected]="(item.status == status)" value="{{status}}"
+                            *ngFor="let status of listaStatus">
+                            {{status}}
+                        </option>
+                    </select>
+                </div>
             </div>
             <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
                 (page)="onPageChange($event)">

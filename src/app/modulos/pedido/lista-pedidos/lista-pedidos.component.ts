@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 
@@ -18,6 +19,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   pageIndex: number = 0;
   lista: any[] = [];
   listaAux: any[] = [];
+  listaStatus: any[] = ["Pendente", "Pago", "Enviado", "Cancelado", "Fiado"];
   itens: any[] = [];
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: PedidoService) {
@@ -44,6 +46,12 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   detalhes(item: any) { }
   editar(item: any) { }
   excluir(item: any) { }
-  alterarStatus() { }
+  alterarStatus(item: any, event: any) {
+    if (item && event.target.value) {
+      item.status = event.target.value;
 
+      this.service.atualizarPedido(item).then(x => console.log('status atualizado'))
+        .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
+    }
+  }
 }
