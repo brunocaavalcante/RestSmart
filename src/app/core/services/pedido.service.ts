@@ -3,6 +3,7 @@ import { BaseService } from "./base.service";
 import { AngularFirestore } from '@angular/fire/compat/firestore';
 import { Observable, catchError, map } from "rxjs";
 import { PedidoModel, TipoPagamentoModel } from "../models/pedido.model";
+import { Timestamp } from 'firebase/firestore';
 
 @Injectable({ providedIn: 'root' })
 export class PedidoService extends BaseService {
@@ -24,8 +25,16 @@ export class PedidoService extends BaseService {
             );
     }
 
-    obterTodosPedidos(): Observable<PedidoModel[]> {
-        return this.afs.collection<PedidoModel>('pedidos').snapshotChanges()
+    obterPedidosPorData(dataInicio: Date, dataFim: Date): Observable<PedidoModel[]> {
+
+        dataInicio.setHours(0, 0, 0, 0);
+        dataFim.setHours(23, 59, 59, 999);
+        const dtInicio = Timestamp.fromDate(dataInicio);
+        const dtFim = Timestamp.fromDate(dataFim);
+
+        return this.afs.collection<PedidoModel>('pedidos', (ref) =>
+            ref.where('dataCadastro', '>=', dtInicio).where('dataCadastro', '<=', dtFim))
+            .snapshotChanges()
             .pipe(
                 map((actions) =>
                     actions.map((a) => {

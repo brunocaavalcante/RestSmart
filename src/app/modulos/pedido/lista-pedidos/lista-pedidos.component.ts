@@ -4,6 +4,7 @@ import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { ClienteService } from 'src/app/core/services/cliente.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 
@@ -19,15 +20,26 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   pageIndex: number = 0;
   lista: any[] = [];
   listaAux: any[] = [];
+  listaClientes: any[] = [];
+  listaTipoPagamento: any[] = [];
   listaStatus: any[] = ["Pendente", "Pago", "Enviado", "Cancelado", "Fiado"];
   itens: any[] = [];
+  dtInicio!: string;
+  dtFim!: string;
+  status: string = "";
+  tipoPagamento: string = "";
+  nome: string = "";
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: PedidoService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: PedidoService, private clienteService: ClienteService) {
     super(route, store, dialog);
   }
 
   ngOnInit(): void {
-    this.service.obterTodosPedidos().subscribe(x => this.lista = x);
+    this.dtInicio = this.getDataAtualBrasilia();
+    this.dtFim = this.getDataAtualBrasilia();
+    this.carregarPedidos();
+    this.carregarClientes();
+    this.carregarTipoPagamento();
   }
 
   ngAfterViewInit(): void {
@@ -43,14 +55,74 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     this.pageIndex = event.pageIndex;
   }
 
+  carregarClientes() {
+    this.store.getData('clientes').subscribe(value => {
+      if (value) {
+        this.listaClientes = value.map((x: { nome: any; }) => x.nome);
+      } else {
+        this.clienteService.obterTodosClientes().subscribe(x => { this.store.setData('clientes', x); });
+      }
+    });
+  }
+
+  carregarPedidos() {
+    this.service.obterPedidosPorData(new Date(this.dtInicio.replace("-", ",")), new Date(this.dtFim.replace("-", ",")))
+      .subscribe(x => { this.listaAux = x; this.filtraPesquisa(); });
+  }
+
+  carregarTipoPagamento() {
+    this.service.obterTiposPagamento().subscribe(x => { this.listaTipoPagamento = x; console.log(x) });
+  }
+
+  getDataAtualBrasilia(): string {
+    const dataHoraObj = new Date();
+    const dia = String(dataHoraObj.getDate()).padStart(2, '0');
+    const mes = String(dataHoraObj.getMonth() + 1).padStart(2, '0');
+    const ano = dataHoraObj.getFullYear();
+    return `${ano}-${mes}-${dia}`;
+  }
+
   detalhes(item: any) { }
+
   editar(item: any) { }
+
   excluir(item: any) { }
+
+  pesquisaCliente(nome: any) {
+    this.nome = nome;
+    this.filtraPesquisa();
+  }
+
+  pesquisaTipoPagamento(event: any) {
+    this.tipoPagamento = event.target.value;
+    this.filtraPesquisa();
+  }
+
+  pesquisaStatus(event: any) {
+    this.status = event.target.value;
+    this.filtraPesquisa();
+  }
+
+  filtraPesquisa() {
+    this.lista = this.listaAux;
+
+    if (this.status) {
+      this.lista = this.lista.filter(x => x.status == this.status);
+    }
+
+    if (this.nome) {
+      this.lista = this.lista.filter(x => x.cliente.nome == this.nome);
+    }
+
+    if (this.tipoPagamento) {
+      this.lista = this.lista.filter(x => x.tipoPagamento.nome == this.tipoPagamento);
+    }
+  }
+
   alterarStatus(item: any, event: any) {
     if (item && event.target.value) {
       item.status = event.target.value;
-
-      this.service.atualizarPedido(item).then(x => console.log('status atualizado'))
+      this.service.atualizarPedido(item).then(x => this.carregarPedidos())
         .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
     }
   }

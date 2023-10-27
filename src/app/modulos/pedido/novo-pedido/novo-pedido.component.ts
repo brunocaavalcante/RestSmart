@@ -157,7 +157,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     if (this.form.valid) {
       this.pedido = Object.assign({}, this.pedido, this.form.value);
       this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == this.pedido.tipoPagamento);
-      this.pedido.dataCadastro = new Date();
+      this.pedido.dataCadastro = this.getDataAtualBrasilia();
       this.pedido.desconto = super.stringToDecimal(this.pedido.desconto) ?? 0;
       this.pedido.usuario = this.usuario;
       this.pedido.status = StatusPedidoModel.pendente;
@@ -169,6 +169,17 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
         })
         .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
     }
+  }
+
+  getDataAtualBrasilia(): Date {
+    const dataHoraObj = new Date();
+    const dia = String(dataHoraObj.getDate()).padStart(2, '0');
+    const mes = String(dataHoraObj.getMonth() + 1).padStart(2, '0');
+    const ano = dataHoraObj.getFullYear();
+    const hora = String(dataHoraObj.getHours()).padStart(2, '0');
+    const minuto = String(dataHoraObj.getMinutes()).padStart(2, '0');
+    const segundo = String(dataHoraObj.getSeconds()).padStart(2, '0');
+    return new Date(`${ano}-${mes}-${dia}T${hora}:${minuto}:${segundo}`);
   }
 
   cancelar() {

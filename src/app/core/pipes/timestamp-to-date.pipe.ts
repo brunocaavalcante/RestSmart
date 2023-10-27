@@ -1,14 +1,26 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { Timestamp } from 'firebase/firestore';
 
 @Pipe({
     name: 'timestampToDate'
 })
 export class TimestampToDatePipe implements PipeTransform {
-    transform(timestamp: any): string | null {
+    transform(timestamp: Timestamp): string | null {
         if (timestamp) {
             const date = timestamp.toDate(); // Converte o Timestamp em um objeto Date
-            return new DatePipe('en-US').transform(date, 'dd/MM/yyyy hh:mm');
+
+            const options: Intl.DateTimeFormatOptions = {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+            };
+
+            const formattedDate = date.toLocaleString('pt-BR', options);
+
+            return formattedDate || '';
         }
         return '';
     }

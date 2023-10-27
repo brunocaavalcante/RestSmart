@@ -7,28 +7,41 @@
 
     <div class="row">
         <div class="col">
-            <app-barra-pesquisa [placeholder]="'Pesquisar nome do cliente'"></app-barra-pesquisa>
+            <app-barra-pesquisa [itens]="listaClientes" (pesquisaRealizada)="pesquisaCliente($event)"
+                [placeholder]="'Pesquisar nome do cliente'"></app-barra-pesquisa>
         </div>
     </div>
 
     <div class="row">
         <div class="mb-3  col form-floating form-group">
-            <input type="date" class="form-control" id="dataInicio" name="dataInicio">
+            <input type="date" class="form-control" id="dataInicio" name="dataInicio" [(ngModel)]="dtInicio"
+                (change)="carregarPedidos()">
             <label class="control-label ms-2" for="dataInicio">Data Início</label>
         </div>
+
         <div class="mb-3  col form-floating form-group">
-            <input type="date" class="form-control" id="dataFim" name="dataFim">
+            <input type="date" class="form-control" id="dataFim" name="dataFim" [(ngModel)]="dtFim"
+                (change)="carregarPedidos()">
             <label class="control-label ms-2" for="dataFim">Data Fim</label>
         </div>
-        <div class="mb-3 col">
-            <select class="form-control p-3" id="tipoPagamento" name="tipoPagamento">
-                <option value="">Tipo de pagamento</option>
+
+        <div class="form-floating mb-3 col">
+            <select class="form-select" id="tipoPagamento" name="tipoPagamento"
+                (change)="pesquisaTipoPagamento($event)">
+                <option value="" selected>Todos</option>
+                <option value="{{item.nome}}" *ngFor="let item of listaTipoPagamento">{{item.nome}}</option>
             </select>
+            <label class="control-label ms-2" for="tipoPagamento">Tipo de Pagamento</label>
         </div>
-        <div class="mb-3 col">
-            <select class="form-control p-3" id="status" name="status">
-                <option value="">Status</option>
+
+        <div class="form-floating mb-3 col">
+            <select class="form-select" id="status" name="status" (change)="pesquisaStatus($event)">
+                <option value="" selected>Todos</option>
+                <option value="{{status}}" *ngFor="let status of listaStatus">
+                    {{status}}
+                </option>
             </select>
+            <label class="control-label ms-2" for="status">Status</label>
         </div>
     </div>
 
