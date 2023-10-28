@@ -19,6 +19,7 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterViewInit {
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   showFiller = false;
+  editar: boolean = false;
   form!: FormGroup;
   pedido: any = { produtos: [] = [] };
   listaClientes: any[] = [];
@@ -46,7 +47,6 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
 
   ngAfterViewInit(): void {
     super.configurarValidacaoFormularioBase(this.formInputElements, this.form);
-
   }
 
   ngOnInit(): void {
@@ -58,6 +58,16 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
       observacao: ['', [Validators.minLength(3)]],
       tipoPagamento: ['', [Validators.required]],
       desconto: ['']
+    });
+
+    this.store.getData('pedido').subscribe(x => {
+      if (x) {
+        console.log(x);
+        this.pedido = x;
+        this.showFiller = true;
+        this.editar = true;
+        this.form.patchValue({ observacao: x.observacao, tipoPagamento: x.tipoPagamento.id, desconto: x.desconto });
+      }
     });
   }
 
@@ -138,7 +148,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   }
 
   removerEntregador() {
-    this.pedido.entregador = undefined;
+    this.pedido.entregador = null;
   }
 
   incluirDesconto(event: any) {
@@ -157,17 +167,32 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     if (this.form.valid) {
       this.pedido = Object.assign({}, this.pedido, this.form.value);
       this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == this.pedido.tipoPagamento);
-      this.pedido.dataCadastro = this.getDataAtualBrasilia();
       this.pedido.desconto = super.stringToDecimal(this.pedido.desconto) ?? 0;
       this.pedido.usuario = this.usuario;
-      this.pedido.status = StatusPedidoModel.pendente;
 
-      this.service.criarPedido(this.pedido)
-        .then(x => {
-          this.openDialog('Atenção', "Operação realizada com sucesso!", DialogType.Sucesso);
-          this.redirecionarPara('/pedido/');
-        })
-        .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+
+      if (this.editar == false) {
+
+        this.pedido.dataCadastro = this.getDataAtualBrasilia();
+        this.pedido.status = StatusPedidoModel.pendente;
+
+        this.service.criarPedido(this.pedido)
+          .then(x => {
+            this.openDialog('Atenção', "Operação realizada com sucesso!", DialogType.Sucesso);
+            this.redirecionarPara('/pedido/');
+          })
+          .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+      }
+      else {
+        this.service.atualizarPedido(this.pedido)
+          .then(x => {
+            this.openDialog('Atenção', "Operação realizada com sucesso!", DialogType.Sucesso);
+            this.redirecionarPara('/pedido/');
+          })
+          .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+      }
+
+      this.store.reset('pedido');
     }
   }
 
@@ -184,12 +209,14 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
 
   cancelar() {
     this.openDialogCancelar();
+    this.store.reset('pedido');
   }
 
   protected openDialogCancelar(): void {
+    var title = this.editar ? "Deseja cancelar a edição do pedido?" : "Deseja realmente cancelar o pedido?";
 
     const data: DialogData = {
-      title: 'Deseja realmente cancelar o pedido?',
+      title: title,
       okButton: 'SIM',
       cancelButton: 'NÃO',
     };

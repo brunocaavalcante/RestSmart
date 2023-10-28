@@ -22,7 +22,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   listaAux: any[] = [];
   listaClientes: any[] = [];
   listaTipoPagamento: any[] = [];
-  listaStatus: any[] = ["Pendente", "Pago", "Enviado", "Cancelado", "Fiado"];
+  listaStatus: any[] = ["Pendente", "Pago", "Cancelado", "Fiado"];
   itens: any[] = [];
   dtInicio!: string;
   dtFim!: string;
@@ -84,7 +84,12 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
 
   detalhes(item: any) { }
 
-  editar(item: any) { }
+  editar(item: any) {
+    if (item) {
+      this.store.setData('pedido', item);
+      this.redirecionarPara('pedido/cadastro');
+    }
+  }
 
   excluir(item: any) { }
 

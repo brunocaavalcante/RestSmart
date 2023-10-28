@@ -8,7 +8,8 @@
             [showBtnNovoProduto]="false"></app-lista-produtos>
     </div>
 
-    <mat-drawer #drawer class="example-sidenav" style="max-width: 30%;" mode="side" position="end">
+    <mat-drawer [opened]="showFiller" #drawer class="example-sidenav" style="max-width: 30%;" mode="side"
+        position="end">
 
         <mat-stepper [linear]="true" #stepper>
 
@@ -117,38 +118,33 @@
                 <h1 class="mt-3">Pagamento:</h1>
                 <form [formGroup]="form" (ngSubmit)="salvar()">
                     <div class="row mt-3">
-                        <h3>Observação (Opcional):</h3>
                         <div class="mb-3 form-floating form-group">
                             <textarea class="form-control" formControlName="observacao" id="observacao"
                                 name="observacao"></textarea>
-                            <label class="control-label ms-2" for="observacao">Descrição:</label>
+                            <label class="control-label ms-2" for="observacao">Observação (Opcional):</label>
+                        </div>
+
+                        <div class="col form-floating mb-3">
+                            <select class="form-select p-3" formControlName="tipoPagamento" id="tipoPagamento"
+                                name="tipoPagamento" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }"
+                                required>
+                                <option *ngFor="let item of listaTipoPagamento" value="{{item?.id}}">
+                                    {{item?.nome}}
+                                </option>
+                            </select>
+                            <label class="control-label ms-2" for="tipoPagamento">Tipo de Pagamento</label>
+                            <span class="text-danger" *ngIf="displayMessage['tipoPagamento']">
+                                <p [innerHTML]="displayMessage['tipoPagamento']"></p>
+                            </span>
                         </div>
 
                         <div class="col">
-                            <div class="mb-3">
-                                <h3 for="tipoPagamento">Tipo de Pagamento:</h3>
-                                <select class="form-control p-3" formControlName="tipoPagamento" id="tipoPagamento"
-                                    name="tipoPagamento" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }"
-                                    required>
-                                    <option value="" disabled>Selecione o pagamento</option>
-                                    <option *ngFor="let item of listaTipoPagamento" value="{{item?.id}}">
-                                        {{item?.nome}}
-                                    </option>
-                                </select>
-                                <span class="text-danger" *ngIf="displayMessage['tipoPagamento']">
-                                    <p [innerHTML]="displayMessage['tipoPagamento']"></p>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="col">
-                            <h3>Desconto (Opcional):</h3>
                             <div class="mb-3 form-floating form-group">
                                 <input type="text" class="form-control" formControlName="desconto" id="desconto"
                                     mask="separator.2" [thousandSeparator]="'.'" prefix="R$ " decimal=","
                                     (change)="incluirDesconto($event)"
                                     [ngClass]="{ 'is-invalid': displayMessage['desconto'] }">
-                                <label class="control-label" for="desconto">Valor de Desconto:</label>
+                                <label class="control-label" for="desconto">Valor de Desconto (Opcional)</label>
                                 <span class="text-danger" *ngIf="displayMessage['desconto']">
                                     <p [innerHTML]="displayMessage['desconto']"></p>
                                 </span>

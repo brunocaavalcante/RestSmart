@@ -99,6 +99,11 @@
                     </select>
                 </div>
             </div>
+            <div class="row" *ngIf="lista.length == 0">
+                <div class="col text-center">
+                    <h3>Nenhum pedido encontrado para os filtros selecionados! <b class="ms-2">:(</b></h3>
+                </div>
+            </div>
             <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
                 (page)="onPageChange($event)">
             </mat-paginator>
