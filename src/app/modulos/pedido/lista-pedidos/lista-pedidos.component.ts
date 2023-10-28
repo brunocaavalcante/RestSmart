@@ -3,7 +3,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
-import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
+import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -91,7 +92,9 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     }
   }
 
-  excluir(item: any) { }
+  excluir(item: any) {
+    if (item) this.openDialogConfirmarExclusao(item);
+  }
 
   pesquisaCliente(nome: any) {
     this.nome = nome;
@@ -130,5 +133,28 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
       this.service.atualizarPedido(item).then(x => this.carregarPedidos())
         .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
     }
+  }
+
+  openDialogConfirmarExclusao(item: any): void {
+
+    const data: DialogData = {
+      title: 'Deseja excluir o pedido? A exclusão sera permanente.',
+      okButton: 'EXCLUIR',
+      cancelButton: 'CANCELAR',
+    };
+
+    const dialogRef = this.dialog.open(DialogConfirmComponent, { width: '500px', data: data });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.service.excluirPedido(item).then(() => {
+          this.openDialog("Operação efetuada com sucesso!", "", DialogType.Sucesso);
+        })
+          .catch((error) => {
+            console.error(error);
+            this.openDialog("Atenção", "Error ao exluir, tente novamente!", DialogType.Erro);
+          });
+      }
+    });
   }
 }
