@@ -1,0 +1,14 @@
+.img {
+    border-radius: 6%;
+    width: 90%;
+}
+
+.icon-map {
+    font-size: 5em;
+    color: var(--d-azul);
+    cursor: pointer;
+}
+
+.title {
+    font-family: 'Martian Mono', monospace;
+}

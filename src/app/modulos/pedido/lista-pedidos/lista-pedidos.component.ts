@@ -8,6 +8,7 @@ import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.m
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
+import { DetalhePedidoComponent } from '../detalhe-pedido/detalhe-pedido.component';
 
 @Component({
   selector: 'app-lista-pedidos',
@@ -83,7 +84,13 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     return `${ano}-${mes}-${dia}`;
   }
 
-  detalhes(item: any) { }
+  detalhes(item: any) {
+    if (item) {
+      const componentType = DetalhePedidoComponent;
+      const inputData = item;
+      this.openCustomDialog({ componentType, inputData });
+    }
+  }
 
   editar(item: any) {
     if (item) {

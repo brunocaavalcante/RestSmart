@@ -8,9 +8,10 @@ import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.mod
 import { ProdutoModule } from '../produto/produto.module';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 import { ListaPedidosComponent } from './lista-pedidos/lista-pedidos.component';
+import { DetalhePedidoComponent } from './detalhe-pedido/detalhe-pedido.component';
 
 @NgModule({
-  declarations: [PedidoAppComponent, NovoPedidoComponent, ListaPedidosComponent],
+  declarations: [PedidoAppComponent, NovoPedidoComponent, ListaPedidosComponent, DetalhePedidoComponent],
   imports: [
     CommonModule,
     PedidoRoutingModule,

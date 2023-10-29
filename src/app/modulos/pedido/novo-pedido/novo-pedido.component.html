@@ -125,7 +125,7 @@
                         </div>
 
                         <div class="col form-floating mb-3">
-                            <select class="form-select p-3" formControlName="tipoPagamento" id="tipoPagamento"
+                            <select class="form-select" formControlName="tipoPagamento" id="tipoPagamento"
                                 name="tipoPagamento" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }"
                                 required>
                                 <option *ngFor="let item of listaTipoPagamento" value="{{item?.id}}">
