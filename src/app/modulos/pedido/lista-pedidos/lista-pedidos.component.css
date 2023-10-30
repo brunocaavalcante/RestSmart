@@ -47,6 +47,16 @@ h1 {
     color: #d50000;
 }
 
+.Total {
+    background-color: var(--d-azul);
+    color: white;
+}
+
+.Cartao {
+    color: #01494b;
+    background-color: #90eee17a;
+}
+
 .Pago {
     color: #014b01;
     background-color: #90ee907a;
@@ -60,4 +70,9 @@ h1 {
 .Enviado {
     color: #7700ff;
     background: #e1d4ff;
+}
+
+.totais div {
+    border-radius: 6px;
+    font-size: large;
 }

@@ -45,6 +45,37 @@
         </div>
     </div>
 
+    <div class="row totais">
+        <div class="col p-3 m-2 align-center Pago">
+            <span class="me-2">Débito:</span>
+            <span>{{calculaTotais('Cartão de Debito')}}</span>
+        </div>
+
+        <div class="col p-3 m-2 align-center Cartao">
+            <span class="me-2">Crédito:</span>
+            <span>{{calculaTotais('Cartão de Crédito')}}</span>
+        </div>
+
+        <div class="col p-3 m-2 align-center Enviado">
+            <span class="me-2">Dinheiro:</span>
+            <span>{{calculaTotais('Dinheiro')}}</span>
+        </div>
+
+        <div class="col p-3 m-2 align-center Cancelado">
+            <span class="me-2">Pix:</span>
+            <span>{{calculaTotais('Pix')}}</span>
+        </div>
+
+        <div class="col p-3 m-2 align-center Pendente">
+            <span class="me-2">Fiado:</span>
+            <span>{{calculaTotais('Fiado')}}</span>
+        </div>
+        <div class="col p-3 m-2 align-center Total">
+            <span class="me-2">Total:</span>
+            <span>{{calculaTotais('Total')}}</span>
+        </div>
+    </div>
+
     <div class="row mt-3 mb-5 tabela">
         <div class="my-table">
             <div class="head row">

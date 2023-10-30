@@ -24,7 +24,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   listaAux: any[] = [];
   listaClientes: any[] = [];
   listaTipoPagamento: any[] = [];
-  listaStatus: any[] = ["Pendente", "Pago", "Cancelado", "Fiado"];
+  listaStatus: any[] = ["Pendente", "Pago", "Cancelado"];
   itens: any[] = [];
   dtInicio!: string;
   dtFim!: string;
@@ -163,5 +163,17 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
           });
       }
     });
+  }
+
+  calculaTotais(tipo: string) {
+    var valor = 0;
+    this.lista.forEach(x => {
+      if (x.tipoPagamento.nome == tipo) {
+        valor += x.valorTotal;
+      }
+
+      if (tipo == 'Total') valor += x.valorTotal;
+    });
+    return this.formataValor(valor);
   }
 }
