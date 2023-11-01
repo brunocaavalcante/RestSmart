@@ -55,4 +55,9 @@ export class UsuarioService extends BaseService {
         const userRef: AngularFirestoreDocument<any> = this.afs.doc(`users/${user.id}`);
         return userRef.set(user, { merge: true });
     }
+
+    atualizarUsuario(item: UsuarioModel) {
+        return this.afs.collection('users').doc(item.id).update(item);
+    }
+
 }

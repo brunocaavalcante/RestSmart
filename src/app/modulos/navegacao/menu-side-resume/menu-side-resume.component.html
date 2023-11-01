@@ -1,9 +1,11 @@
 <div class="col text-center">
     <mat-list>
-        <mat-list-item class="mt-4 mb-4">
-            <img *ngIf="usuario?.photo" [src]="usuario?.photo" alt="Foto do usuário" class="user-photo shadow">
+        <mat-list-item class="mt-4 mb-4 align-center">
+            <img *ngIf="usuario?.photo" [src]="usuario?.photo" alt="Foto do usuário" matTooltip="Meu Perfil"
+                [routerLink]="['/usuario/cadastro']" class="user-photo shadow">
+
             <a class="material-symbols-outlined icon" *ngIf="!usuario?.photo" matTooltip="Meu Perfil"
-                [routerLink]="['']">
+                [routerLink]="['/usuario/cadastro']">
                 account_circle
             </a>
         </mat-list-item>

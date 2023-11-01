@@ -3,6 +3,7 @@ import { EnderecoModel } from "./endereco.model";
 export interface UsuarioModel {
     id: string;
     photo: string;
+    refPhoto: string;
     nome: string;
     telefone: string;
     telefoneAuxiliar: string;

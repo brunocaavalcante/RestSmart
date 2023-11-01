@@ -10,6 +10,7 @@ import { ClienteService } from 'src/app/core/services/cliente.service';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
+import { getDataAtualBrasilia } from 'src/app/core/ultils/ultils';
 
 @Component({
   selector: 'app-novo-pedido',
@@ -173,7 +174,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
 
       if (this.editar == false) {
 
-        this.pedido.dataCadastro = this.getDataAtualBrasilia();
+        this.pedido.dataCadastro = getDataAtualBrasilia();
         this.pedido.status = StatusPedidoModel.pendente;
 
         this.service.criarPedido(this.pedido)
@@ -196,16 +197,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     }
   }
 
-  getDataAtualBrasilia(): Date {
-    const dataHoraObj = new Date();
-    const dia = String(dataHoraObj.getDate()).padStart(2, '0');
-    const mes = String(dataHoraObj.getMonth() + 1).padStart(2, '0');
-    const ano = dataHoraObj.getFullYear();
-    const hora = String(dataHoraObj.getHours()).padStart(2, '0');
-    const minuto = String(dataHoraObj.getMinutes()).padStart(2, '0');
-    const segundo = String(dataHoraObj.getSeconds()).padStart(2, '0');
-    return new Date(`${ano}-${mes}-${dia}T${hora}:${minuto}:${segundo}`);
-  }
+
 
   cancelar() {
     this.openDialogCancelar();

@@ -1,7 +1,10 @@
 import { AfterViewInit, Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
+import { AngularFireStorage } from '@angular/fire/compat/storage';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { Observable, finalize } from 'rxjs';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
@@ -17,9 +20,14 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
 
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   usuarioForm!: FormGroup;
+  uploadPercent?: Observable<number | undefined>;
+  downloadURL: string = ""; alterouImg: boolean = false;
+  filePath: string = "";
+  editar: boolean = false;
+  title: string = "Cadastro de Usuário";
 
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService,
-    private usuarioService: UsuarioService, dialog: MatDialog) {
+    private usuarioService: UsuarioService, dialog: MatDialog, private storage: AngularFireStorage, private spinner: NgxSpinnerService) {
     super(router, store, dialog);
 
     this.validationMessages = {
@@ -99,34 +107,84 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
     });
 
     this.usuarioForm.patchValue({ sexo: '1' });
+    this.carregarUsuario();
+  }
+
+  carregarUsuario() {
+    this.store.getData('user').subscribe(user => {
+      if (user) {
+        this.editar = true;
+        this.title = "Meu perfil";
+        this.downloadURL = user.photo ?? "";
+        this.filePath = user.refPhoto ?? "";
+
+        this.usuarioForm.patchValue({
+          nome: user.nome,
+          telefone: user.telefone,
+          telefoneAuxiliar: user.telefoneAuxiliar,
+          email: user.email,
+          sexo: user.sexo,
+          dataNascimento: user.dataNascimento,
+          senha: user.senha,
+          confirmarSenha: user.senha,
+          endereco: {
+            logradouro: user.endereco.logradouro,
+            numero: user.endereco.numero,
+            complemento: user.endereco.complemento,
+            bairro: user.endereco.bairro,
+            cep: user.endereco.cep,
+            cidade: user.endereco.cidade,
+            estado: user.endereco.estado
+          }
+        });
+      }
+    });
   }
 
   ngAfterViewInit(): void {
-    super.configurarValidacaoFormularioBase(this.formInputElements, this.usuarioForm)
+    super.configurarValidacaoFormularioBase(this.formInputElements, this.usuarioForm);
+    console.log(this.usuarioForm);
   }
 
-  criarConta() {
-    if (this.usuarioForm.dirty && this.usuarioForm.valid && this.usuario) {
+  salvar() {
+    if ((this.usuarioForm.dirty || this.alterouImg) && this.usuarioForm.valid && this.usuario) {
       this.usuarioForm.get('endereco.logradouro')?.enable();
       this.usuarioForm.get('endereco.bairro')?.enable();
       this.usuarioForm.get('endereco.cep')?.enable();
       this.usuarioForm.get('endereco.cidade')?.enable();
       this.usuarioForm.get('endereco.estado')?.enable();
       this.usuario = Object.assign({}, this.usuario, this.usuarioForm.value);
+      this.usuario!.refPhoto = this.filePath ?? "";
+      this.usuario!.photo = this.downloadURL ?? "";
 
-      this.usuarioService.criarUsuario(this.usuario!).then((value) => {
-        this.usuarioForm.get('endereco.logradouro')?.disable();
-        this.usuarioForm.get('endereco.bairro')?.disable();
-        this.usuarioForm.get('endereco.cep')?.disable();
-        this.usuarioForm.get('endereco.cidade')?.disable();
-        this.usuarioForm.get('endereco.estado')?.disable();
-        this.openDialog("Atenção", "Operação realizada com sucesso!", DialogType.Sucesso);
-        this.router.navigate(['/']);
-      })
-        .catch(erro => {
-          console.log("Erro:" + erro)
-          this.openDialog("Atenção", "Ocorreu um erro ao processar a operação, tente novamente!", DialogType.Erro);
-        });
+      if (this.editar) {
+        this.usuarioService.atualizarUsuario(this.usuario!).then((value) => {
+          this.usuarioForm.get('endereco.logradouro')?.disable();
+          this.usuarioForm.get('endereco.bairro')?.disable();
+          this.usuarioForm.get('endereco.cep')?.disable();
+          this.usuarioForm.get('endereco.cidade')?.disable();
+          this.usuarioForm.get('endereco.estado')?.disable();
+          this.openDialog("Atenção", "Operação realizada com sucesso!", DialogType.Sucesso);
+        })
+          .catch(erro => {
+            this.openDialog("Atenção", "Ocorreu um erro ao processar a operação, tente novamente!", DialogType.Erro);
+          });
+      }
+      else {
+        this.usuarioService.criarUsuario(this.usuario!).then((value) => {
+          this.usuarioForm.get('endereco.logradouro')?.disable();
+          this.usuarioForm.get('endereco.bairro')?.disable();
+          this.usuarioForm.get('endereco.cep')?.disable();
+          this.usuarioForm.get('endereco.cidade')?.disable();
+          this.usuarioForm.get('endereco.estado')?.disable();
+          this.openDialog("Atenção", "Operação realizada com sucesso!", DialogType.Sucesso);
+          this.router.navigate(['/']);
+        })
+          .catch(erro => {
+            console.log("Erro:" + erro)
+            this.openDialog("Atenção", "Ocorreu um erro ao processar a operação, tente novamente!", DialogType.Erro);
+          });
+      }
     }
   }
 
@@ -158,5 +216,35 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
         estado: ""
       }
     });
+  }
+
+  onFileSelected(event: any) {
+    const file = event.target.files[0];
+    const id = Date.now();
+
+    if (file.type.split('/')[0] !== 'image') {
+      this.openDialog('Atenção!', 'Selecione um arquivo de imagem válido (PNG ou JPEG).', DialogType.Erro);
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      this.openDialog('Atenção', 'O arquivo é muito grande. O tamanho máximo permitido é de 5MB.', DialogType.Erro);
+      return;
+    }
+
+    this.spinner.show();
+    if (!this.filePath) this.filePath = `usuarios/${id}`;
+    const fileRef = this.storage.ref(this.filePath);
+    const task = this.storage.upload(this.filePath, file);
+
+    this.uploadPercent = task.percentageChanges();
+
+    task.snapshotChanges().pipe(
+      finalize(() => {
+        fileRef.getDownloadURL().subscribe(value => this.downloadURL = value);
+        this.alterouImg = true;
+        this.spinner.hide();
+      })
+    ).subscribe();
   }
 }

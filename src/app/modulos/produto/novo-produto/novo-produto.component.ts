@@ -115,14 +115,14 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
       const model = Object.assign({}, this.produto, this.form.value);
 
       this.produto = {
-        nome: model.nome,
-        descricao: model.descricao,
+        nome: model.nome ?? "",
+        descricao: model.descricao ?? "",
         disponibilidade: model.disponibilidade,
-        categoriaProduto: this.listaCategorias.find(x => x.id == model.categoria)!,
-        refImagem: this.filePath,
-        urlImagem: this.downloadURL,
-        status: model.status,
-        id: model.id,
+        categoriaProduto: this.listaCategorias.find(x => x.id == model.categoria)! ?? null,
+        refImagem: this.filePath ?? "",
+        urlImagem: this.downloadURL ?? "",
+        status: model.status ?? "",
+        id: model.id ?? "",
         valorCusto: this.stringToDecimal(model.valorCusto) ?? 0,
         valorVenda: this.stringToDecimal(model.valorVenda) ?? 0
       };
