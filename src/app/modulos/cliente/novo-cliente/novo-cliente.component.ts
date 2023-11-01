@@ -3,8 +3,7 @@ import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/fo
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
-import { DialogAvisoComponent } from 'src/app/core/components/dialogs/dialog-aviso/dialog-aviso.component';
-import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { UsuarioModel } from 'src/app/core/models/usuario.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
@@ -40,24 +39,8 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
         required: 'Informe o telefone',
         telefoneInvalido: 'Telefone inválido',
       },
-      logradouro: {
-        required: 'Informe o Logradouro',
-      },
-      numero: {
-        required: 'Informe o Número',
-      },
-      bairro: {
-        required: 'Informe o Bairro',
-      },
       cep: {
-        required: 'Informe o CEP',
         cepInvalido: 'CEP em formato inválido'
-      },
-      cidade: {
-        required: 'Informe a Cidade',
-      },
-      estado: {
-        required: 'Informe o Estado',
       }
     };
 
@@ -65,46 +48,48 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
   }
 
   ngOnInit() {
-
-    this.store.getData('cliente').subscribe(value => {
-      if (value) { this.cliente = value; this.title = "Editar Cliente"; }
-    });
-
     this.usuarioForm = this.fb.group({
       nome: ['', [Validators.required]],
       telefone: ['', [Validators.required, telefoneValidator]],
       telefoneAuxiliar: ['', [telefoneValidator]],
       endereco: this.fb.group({
-        logradouro: [{ value: '', disabled: true }, [Validators.required]],
-        numero: ['', [Validators.required]],
+        logradouro: [{ value: '', disabled: true }, []],
+        numero: ['', []],
         complemento: [''],
-        bairro: [{ value: '', disabled: true }, [Validators.required]],
-        cep: ['', [Validators.required, cepValidator]],
-        cidade: [{ value: '', disabled: true }, [Validators.required]],
-        estado: [{ value: '', disabled: true }, [Validators.required]]
+        bairro: [{ value: '', disabled: true }, []],
+        cep: ['', [cepValidator]],
+        cidade: [{ value: '', disabled: true }, []],
+        estado: [{ value: '', disabled: true }, []]
       })
     });
   }
 
   ngAfterViewInit(): void {
     super.configurarValidacaoFormularioBase(this.formInputElements, this.usuarioForm);
+    setTimeout(() => {
+      this.store.getData('cliente').subscribe(value => {
+        if (value) {
+          this.cliente = value;
+          this.title = "Editar Cliente";
+          this.editar = true;
 
-    if (this.cliente) {
-      this.editar = true;
-      this.usuarioForm.patchValue({
-        nome: this.cliente.nome,
-        telefone: this.cliente.telefone,
-        telefoneAuxiliar: this.cliente.telefoneAuxiliar,
-        endereco: {
-          cep: this.cliente.endereco.cep,
-          logradouro: this.cliente.endereco.logradouro,
-          bairro: this.cliente.endereco.bairro,
-          cidade: this.cliente.endereco.cidade,
-          estado: this.cliente.endereco.estado,
-          numero: this.cliente.endereco.numero
+          this.usuarioForm.patchValue({
+            nome: this.cliente.nome,
+            telefone: this.cliente.telefone,
+            telefoneAuxiliar: this.cliente.telefoneAuxiliar,
+            endereco: {
+              cep: this.cliente.endereco.cep,
+              logradouro: this.cliente.endereco.logradouro,
+              bairro: this.cliente.endereco.bairro,
+              cidade: this.cliente.endereco.cidade,
+              estado: this.cliente.endereco.estado,
+              numero: this.cliente.endereco.numero
+            }
+          });
         }
       });
-    }
+    })
+
   }
 
   salvar() {
