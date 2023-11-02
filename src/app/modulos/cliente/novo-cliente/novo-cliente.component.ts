@@ -109,6 +109,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
 
       if (this.editar == false) {
         this.clienteService.criarCliente(this.cliente!).then((value) => {
+          this.openDialog('Atenção', 'Operação realizada com sucesso!', DialogType.Sucesso);
           this.router.navigate(['/cliente/']);
         })
           .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
@@ -116,6 +117,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
 
       if (this.editar) {
         this.clienteService.atualizarCliente(this.cliente!).then((value) => {
+          this.openDialog('Atenção', 'Operação realizada com sucesso!', DialogType.Sucesso);
           this.router.navigate(['/cliente/']);
         })
           .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));

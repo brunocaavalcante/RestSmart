@@ -21,6 +21,7 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
 
   opcaoSelecionada: string = 'Refeições';
   lista$: Observable<ProdutoModel[]>;
+  itens: any[] = [];
   listaFiltrada$: BehaviorSubject<ProdutoModel[]> = new BehaviorSubject<ProdutoModel[]>([]);
   listaCategorias: CategoriaProdutoModel[] = [];
 
@@ -47,6 +48,8 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
       } else {
         this.listaFiltrada$.next(value);
       }
+
+      this.itens = value.map(x => x.nome);
 
       if (this.listaCategorias.length == 0) this.carregaCategoriasProduto();
       this.spinner.hide();
@@ -75,6 +78,17 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
     const componentType = DetalheProdutoComponent;
     const inputData = item;
     this.openCustomDialog({ componentType, inputData });
+  }
+
+  pesquisar(item: any) {
+    this.lista$.subscribe(produtos => {
+      if (item == "") {
+        this.listaFiltrada$.next(produtos);
+      } else {
+        const listaFiltrada = produtos.filter(produto => produto.nome == item);
+        this.listaFiltrada$.next(listaFiltrada);
+      }
+    });
   }
 
   editar(item: any) {

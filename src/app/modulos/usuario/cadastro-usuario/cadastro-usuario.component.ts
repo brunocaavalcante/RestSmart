@@ -24,6 +24,7 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
   downloadURL: string = ""; alterouImg: boolean = false;
   filePath: string = "";
   editar: boolean = false;
+  showBtnEditar: boolean = false;
   title: string = "Cadastro de Usuário";
 
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService,
@@ -117,6 +118,8 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
         this.title = "Meu perfil";
         this.downloadURL = user.photo ?? "";
         this.filePath = user.refPhoto ?? "";
+        this.habiliarCampos(false);
+        this.showBtnEditar = true;
 
         this.usuarioForm.patchValue({
           nome: user.nome,
@@ -186,6 +189,9 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
           });
       }
     }
+    else if (!this.usuarioForm.dirty && !this.alterouImg) {
+      this.openDialog("Atenção", "Nenhum dado foi alterado!", DialogType.Erro);
+    }
   }
 
   buscarEndereco(event: any) {
@@ -246,5 +252,39 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
         this.spinner.hide();
       })
     ).subscribe();
+  }
+
+  edicao() {
+    this.habiliarCampos(true);
+    this.showBtnEditar = false;
+  }
+
+  cancelar() {
+    this.carregarUsuario();
+  }
+
+  habiliarCampos(enable: boolean) {
+    if (enable) {
+      this.usuarioForm.get('nome')?.enable();
+      this.usuarioForm.get('sexo')?.enable();
+      this.usuarioForm.get('telefone')?.enable();
+      this.usuarioForm.get('telefoneAuxiliar')?.enable();
+      this.usuarioForm.get('email')?.enable();
+      this.usuarioForm.get('dataNascimento')?.enable();
+      this.usuarioForm.get('endereco.numero')?.enable();
+      this.usuarioForm.get('endereco.complemento')?.enable();
+      this.usuarioForm.get('endereco.cep')?.enable();
+    }
+    else {
+      this.usuarioForm.get('nome')?.disable();
+      this.usuarioForm.get('sexo')?.disable();
+      this.usuarioForm.get('telefone')?.disable();
+      this.usuarioForm.get('telefoneAuxiliar')?.disable();
+      this.usuarioForm.get('email')?.disable();
+      this.usuarioForm.get('dataNascimento')?.disable();
+      this.usuarioForm.get('endereco.numero')?.disable();
+      this.usuarioForm.get('endereco.complemento')?.disable();
+      this.usuarioForm.get('endereco.cep')?.disable();
+    }
   }
 }
