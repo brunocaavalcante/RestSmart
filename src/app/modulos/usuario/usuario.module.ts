@@ -5,20 +5,24 @@ import { LoginComponent } from './login/login.component';
 import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { BaseModule } from 'src/app/core/modulos/base.module';
 import { CadastroUsuarioComponent } from './cadastro-usuario/cadastro-usuario.component';
-
-
+import { ListaUsuariosComponent } from './lista-usuarios/lista-usuarios.component';
+import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
+import { MeuPerfilComponent } from './meu-perfil/meu-perfil.component';
 
 @NgModule({
   declarations: [
     UsuarioAppComponent,
     CadastroUsuarioComponent,
-    LoginComponent
+    LoginComponent,
+    ListaUsuariosComponent,
+    MeuPerfilComponent
   ],
   imports: [
     UsuarioRoutingModule,
     NgxMaskDirective,
     NgxMaskPipe,
-    BaseModule
+    BaseModule,
+    AngularMaterialModule
   ],
   providers: [provideNgxMask()]
 })

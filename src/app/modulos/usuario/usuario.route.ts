@@ -4,13 +4,23 @@ import { UsuarioAppComponent } from "./usuario.app.component";
 import { CadastroUsuarioComponent } from "./cadastro-usuario/cadastro-usuario.component";
 import { LoginComponent } from "./login/login.component";
 import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
+import { ListaUsuariosComponent } from "./lista-usuarios/lista-usuarios.component";
+import { MeuPerfilComponent } from "./meu-perfil/meu-perfil.component";
 
 const router: Routes = [
     {
         path: '', component: UsuarioAppComponent,
         children: [
             {
+                path: '', component: ListaUsuariosComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
+            {
                 path: 'cadastro', component: CadastroUsuarioComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
+            {
+                path: 'meu-perfil', component: MeuPerfilComponent,
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
             { path: 'login', component: LoginComponent }

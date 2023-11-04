@@ -38,6 +38,19 @@ export class UsuarioService extends BaseService {
             );
     }
 
+    obterTodosUsuarios(): Observable<UsuarioModel[]> {
+        return this.afs.collection<UsuarioModel>('users').snapshotChanges()
+            .pipe(
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as UsuarioModel;
+                        data.id = a.payload.doc.id;
+                        return data;
+                    })),
+                catchError(super.serviceError)
+            );
+    }
+
     criarUsuario(model: UsuarioModel) {
         return this.afAuth
             .createUserWithEmailAndPassword(model.email, model.senha)

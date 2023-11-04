@@ -1,0 +1,60 @@
+<ngx-spinner type="ball-scale-multiple" size="large" [fullScreen]="true">
+    <p style="color: white"> Carregando... </p>
+</ngx-spinner>
+
+<div class="container mt-5">
+    <h1>Gerenciar Usuários</h1>
+    <app-barra-pesquisa [placeholder]="'Pesquisar nome do usuário'" [itens]="itens"
+        (pesquisaRealizada)="pesquisar($event)"></app-barra-pesquisa>
+
+    <div class="row mt-5 mb-5 p-3 tabela">
+        <div class="my-table">
+            <div class="head row">
+                <div class="col-1"></div>
+                <div class="col-3"><span>Nome</span></div>
+                <div class="col"><span>Endereço</span></div>
+                <div class="col-2"><span>Telefone</span></div>
+                <div class="col-1"></div>
+            </div>
+        </div>
+
+        <div class="body">
+            <div class="row-custom row mb-2 mt-2"
+                *ngFor="let item of lista | slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)">
+                <div class="col-1">
+                    <img *ngIf="item?.photo" [src]="item?.photo" alt="Foto do usuário" class="user-photo shadow">
+                    <span class="material-symbols-outlined icon" style="font-size: 3em;" *ngIf="!item.photo">
+                        account_circle
+                    </span>
+                </div>
+                <div class="cell txt col-3">
+                    <span>{{item.nome}}</span>
+                </div>
+                <div class="cell txt col"><span>{{item.endereco.logradouro}}</span></div>
+                <div class="cell txt col-2"><span>{{item.telefone | mask: '(00) 00000-0000||(00) 0000-0000'}}</span>
+                </div>
+                <div class="col-1" style="width: 5% !important;">
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <span class="material-symbols-outlined"> more_vert </span>
+                    </button>
+                    <mat-menu #menu="matMenu" xPosition="after">
+                        <button mat-menu-item (click)="detalhes(item)">
+                            <span class="material-symbols-outlined icon"> visibility</span>
+                            <span>Detalhes</span>
+                        </button>
+                    </mat-menu>
+                </div>
+            </div>
+            <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+                (page)="onPageChange($event)">
+            </mat-paginator>
+        </div>
+    </div>
+
+    <footer class="fixed-bottom d-flex justify-content-end">
+        <button mat-fab color="primary" matTooltip="Novo usuário" [routerLink]="['/usuario/cadastro']"
+            style="right: 4%; bottom: 4%; position: fixed;">
+            <mat-icon>add</mat-icon>
+        </button>
+    </footer>
+</div>

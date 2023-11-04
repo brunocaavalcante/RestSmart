@@ -7,6 +7,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { Observable, finalize } from 'rxjs';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { UsuarioModel } from 'src/app/core/models/usuario.model';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
 import { UsuarioService } from 'src/app/core/services/usuario.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -24,6 +25,7 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
   downloadURL: string = ""; alterouImg: boolean = false;
   filePath: string = "";
   editar: boolean = false;
+  user!: UsuarioModel;
   showBtnEditar: boolean = false;
   title: string = "Cadastro de Usuário";
 
@@ -112,10 +114,11 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
   }
 
   carregarUsuario() {
-    this.store.getData('user').subscribe(user => {
+    this.store.getData('usuario').subscribe(user => {
       if (user) {
         this.editar = true;
-        this.title = "Meu perfil";
+        this.user = user;
+        this.title = "Detalhes do Usuário";
         this.downloadURL = user.photo ?? "";
         this.filePath = user.refPhoto ?? "";
         this.habiliarCampos(false);
@@ -156,38 +159,41 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
       this.usuarioForm.get('endereco.cep')?.enable();
       this.usuarioForm.get('endereco.cidade')?.enable();
       this.usuarioForm.get('endereco.estado')?.enable();
-      this.usuario = Object.assign({}, this.usuario, this.usuarioForm.value);
-      this.usuario!.refPhoto = this.filePath ?? "";
-      this.usuario!.photo = this.downloadURL ?? "";
+      this.user = Object.assign({}, this.user, this.usuarioForm.value);
+      this.user!.refPhoto = this.filePath ?? "";
+      this.user!.photo = this.downloadURL ?? "";
 
       if (this.editar) {
-        this.usuarioService.atualizarUsuario(this.usuario!).then((value) => {
+        this.usuarioService.atualizarUsuario(this.user).then((value) => {
           this.usuarioForm.get('endereco.logradouro')?.disable();
           this.usuarioForm.get('endereco.bairro')?.disable();
           this.usuarioForm.get('endereco.cep')?.disable();
           this.usuarioForm.get('endereco.cidade')?.disable();
           this.usuarioForm.get('endereco.estado')?.disable();
+          this.redirecionarPara('/usuario/');
           this.openDialog("Atenção", "Operação realizada com sucesso!", DialogType.Sucesso);
         })
           .catch(erro => {
+            console.error(erro);
             this.openDialog("Atenção", "Ocorreu um erro ao processar a operação, tente novamente!", DialogType.Erro);
           });
       }
       else {
-        this.usuarioService.criarUsuario(this.usuario!).then((value) => {
+        this.usuarioService.criarUsuario(this.user!).then((value) => {
           this.usuarioForm.get('endereco.logradouro')?.disable();
           this.usuarioForm.get('endereco.bairro')?.disable();
           this.usuarioForm.get('endereco.cep')?.disable();
           this.usuarioForm.get('endereco.cidade')?.disable();
           this.usuarioForm.get('endereco.estado')?.disable();
           this.openDialog("Atenção", "Operação realizada com sucesso!", DialogType.Sucesso);
-          this.router.navigate(['/']);
+          this.redirecionarPara('/usuario/');
         })
           .catch(erro => {
             console.log("Erro:" + erro)
             this.openDialog("Atenção", "Ocorreu um erro ao processar a operação, tente novamente!", DialogType.Erro);
           });
       }
+      this.store.reset('usuario');
     }
     else if (!this.usuarioForm.dirty && !this.alterouImg) {
       this.openDialog("Atenção", "Nenhum dado foi alterado!", DialogType.Erro);
@@ -260,7 +266,8 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
   }
 
   cancelar() {
-    this.carregarUsuario();
+    this.redirecionarPara('/usuario/');
+    this.store.reset('usuario');
   }
 
   habiliarCampos(enable: boolean) {
