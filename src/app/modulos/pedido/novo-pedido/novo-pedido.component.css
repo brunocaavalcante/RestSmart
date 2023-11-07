@@ -5,6 +5,11 @@
     z-index: 1;
 }
 
+.btn-pesquisa-icon {
+    color: white;
+    background-color: var(--d-azul);
+}
+
 .img {
     border-radius: 6%;
     width: 100%;

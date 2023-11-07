@@ -44,8 +44,17 @@
             <mat-step [completed]="pedido.cliente" label="Cliente">
                 <div class="me-4 mb-5">
                     <h1> Adicione um cliente</h1><br>
-                    <app-barra-pesquisa [placeholder]="'Pesquisar nome do cliente'" [itens]="listaClientesBar"
-                        (pesquisaRealizada)="adicionarCliente($event)" [icon]="'add'"></app-barra-pesquisa>
+                    <div class="row">
+                        <div class="col">
+                            <app-barra-pesquisa [placeholder]="'Pesquisar nome do cliente'" [itens]="listaClientesBar"
+                                [showBtn]="false" (pesquisaRealizada)="adicionarCliente($event)"></app-barra-pesquisa>
+                        </div>
+                        <div class="col-1">
+                            <button mat-fab class="btn-pesquisa-icon" matTooltip="Novo Cliente"
+                                (click)="novoCliente()"><mat-icon>add</mat-icon>
+                            </button>
+                        </div>
+                    </div>
 
                     <div *ngIf="pedido.cliente">
                         <div class="row row-custom mb-2 p-3">

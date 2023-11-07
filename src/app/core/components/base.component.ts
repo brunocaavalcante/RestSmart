@@ -29,6 +29,10 @@ export abstract class BaseComponent {
         }
     }
 
+    goBack() {
+        window.history.back();
+    }
+
     protected configurarMensagensValidacaoBase(validationMessages: ValidationMessages) {
         this.genericValidator = new ValidadorGenerico(validationMessages);
     }

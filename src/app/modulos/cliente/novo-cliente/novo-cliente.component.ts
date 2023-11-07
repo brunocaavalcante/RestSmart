@@ -1,8 +1,9 @@
-import { AfterViewInit, Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { UsuarioModel } from 'src/app/core/models/usuario.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
@@ -19,12 +20,13 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   usuarioForm!: FormGroup;
   cliente!: UsuarioModel;
+  @Input() inputData: any;
 
   editar: boolean = false;
   title: string = "Cadastro de Clientes";
 
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, dialog: MatDialog,
-    private clienteService: ClienteService) {
+    private clienteService: ClienteService, private dialogRef: MatDialogRef<DialogCustomComponent>) {
     super(router, store, dialog);
 
     this.validationMessages = {
@@ -110,7 +112,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
       if (this.editar == false) {
         this.clienteService.criarCliente(this.cliente!).then((value) => {
           this.openDialog('Atenção', 'Operação realizada com sucesso!', DialogType.Sucesso);
-          this.router.navigate(['/cliente/']);
+          this.irParaRotaAnterior();
         })
           .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
       }
@@ -118,7 +120,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
       if (this.editar) {
         this.clienteService.atualizarCliente(this.cliente!).then((value) => {
           this.openDialog('Atenção', 'Operação realizada com sucesso!', DialogType.Sucesso);
-          this.router.navigate(['/cliente/']);
+          this.irParaRotaAnterior();
         })
           .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
       }
@@ -137,7 +139,15 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
 
   cancelar() {
     this.store.reset('cliente');
-    this.router.navigate(['/cliente/']);
+    this.irParaRotaAnterior();
+  }
+
+  irParaRotaAnterior() {
+    if (this.inputData) {
+      this.dialogRef.close();
+    } else {
+      this.goBack();
+    }
   }
 
   buscarEndereco(event: any) {

@@ -11,6 +11,7 @@ import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { getDataAtualBrasilia } from 'src/app/core/ultils/ultils';
+import { NovoClienteComponent } from '../../cliente/novo-cliente/novo-cliente.component';
 
 @Component({
   selector: 'app-novo-pedido',
@@ -120,6 +121,12 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     }
   }
 
+  novoCliente() {
+    const componentType = NovoClienteComponent;
+    const inputData = true;
+    this.openCustomDialog({ componentType, inputData }, "800px");
+  }
+
   abrirGoogleMaps(nomeRua: string, numero: string) {
     const nomeRuaFormatado = nomeRua.replace(/\s+/g, '+');
     const endereco = `${nomeRuaFormatado} ${numero}`;
@@ -196,8 +203,6 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
       this.store.reset('pedido');
     }
   }
-
-
 
   cancelar() {
     this.openDialogCancelar();
