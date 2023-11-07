@@ -178,7 +178,6 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
       this.pedido.desconto = super.stringToDecimal(this.pedido.desconto) ?? 0;
       this.pedido.usuario = this.usuario;
 
-
       if (this.editar == false) {
 
         this.pedido.dataCadastro = getDataAtualBrasilia();

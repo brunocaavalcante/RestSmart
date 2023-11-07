@@ -9,6 +9,7 @@ import { ClienteService } from 'src/app/core/services/cliente.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { DetalhePedidoComponent } from '../detalhe-pedido/detalhe-pedido.component';
+import { NgxSpinnerService } from 'ngx-spinner';
 
 @Component({
   selector: 'app-lista-pedidos',
@@ -32,16 +33,20 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   tipoPagamento: string = "";
   nome: string = "";
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: PedidoService, private clienteService: ClienteService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: PedidoService, private clienteService: ClienteService) {
     super(route, store, dialog);
   }
 
   ngOnInit(): void {
-    this.dtInicio = this.getDataAtualBrasilia();
-    this.dtFim = this.getDataAtualBrasilia();
-    this.carregarPedidos();
-    this.carregarClientes();
-    this.carregarTipoPagamento();
+    this.spinner.show();
+    setTimeout(() => {
+      this.dtInicio = this.getDataAtualBrasilia();
+      this.dtFim = this.getDataAtualBrasilia();
+      this.carregarPedidos();
+      this.carregarClientes();
+      this.carregarTipoPagamento();
+      this.spinner.hide();
+    });
   }
 
   ngAfterViewInit(): void {
