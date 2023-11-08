@@ -137,6 +137,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     if (this.tipoPagamento) {
       this.lista = this.lista.filter(x => x.tipoPagamento.nome == this.tipoPagamento);
     }
+    this.paginator.firstPage();
   }
 
   alterarStatus(item: any, event: any) {

@@ -41,7 +41,6 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
       tipoPagamento: {
         required: 'Campo obrigatório!',
       },
-      desconto: {}
     };
 
     super.configurarMensagensValidacaoBase(this.validationMessages);
@@ -59,16 +58,16 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     this.form = this.fb.group({
       observacao: ['', [Validators.minLength(3)]],
       tipoPagamento: ['', [Validators.required]],
-      desconto: ['']
+      desconto: [''],
+      acrescimo: ['']
     });
 
     this.store.getData('pedido').subscribe(x => {
       if (x) {
-        console.log(x);
         this.pedido = x;
         this.showFiller = true;
         this.editar = true;
-        this.form.patchValue({ observacao: x.observacao, tipoPagamento: x.tipoPagamento.id, desconto: x.desconto });
+        this.form.patchValue({ observacao: x.observacao, tipoPagamento: x.tipoPagamento.id, desconto: x.desconto, acrescimo: x.acrescimo });
       }
     });
   }
@@ -106,6 +105,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     });
 
     this.pedido.valorTotal = this.pedido.valorTotal - (this.pedido.desconto ?? 0);
+    this.pedido.valorTotal = this.pedido.valorTotal + (this.pedido.acrescimo ?? 0);
     return this.pedido.valorTotal;
   }
 
@@ -163,6 +163,10 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     this.pedido.desconto = super.stringToDecimal(event.target.value);
   }
 
+  incluirAcrescimo(event: any) {
+    this.pedido.acrescimo = super.stringToDecimal(event.target.value);
+  }
+
   incrementarQuantidade(item: any) {
     item.qtd++;
   }
@@ -176,6 +180,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
       this.pedido = Object.assign({}, this.pedido, this.form.value);
       this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == this.pedido.tipoPagamento);
       this.pedido.desconto = super.stringToDecimal(this.pedido.desconto) ?? 0;
+      this.pedido.acrescimo = super.stringToDecimal(this.pedido.acrescimo) ?? 0;
       this.pedido.usuario = this.usuario;
 
       if (this.editar == false) {

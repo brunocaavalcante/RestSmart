@@ -68,6 +68,7 @@ export class ListaUsuariosComponent extends BaseComponent implements OnInit, Aft
     } else {
       this.lista = this.listaAux;
     }
+    this.paginator.firstPage();
   }
 
   detalhes(item: any) {

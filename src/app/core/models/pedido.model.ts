@@ -7,6 +7,7 @@ export interface PedidoModel {
     dataCadastro: Date;
     valorTotal: number;
     desconto: number;
+    acrescimo: number;
     taxaEntrega: number;
     observacao: string;
     entregador: FuncionarioModel;

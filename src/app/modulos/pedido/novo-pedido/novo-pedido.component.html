@@ -129,11 +129,11 @@
                     <div class="row mt-3">
                         <div class="mb-3 form-floating form-group">
                             <textarea class="form-control" formControlName="observacao" id="observacao"
-                                name="observacao"></textarea>
+                                style="height: 100px;" name="observacao"></textarea>
                             <label class="control-label ms-2" for="observacao">Observação (Opcional):</label>
                         </div>
 
-                        <div class="col form-floating mb-3">
+                        <div class="form-floating mb-3">
                             <select class="form-select" formControlName="tipoPagamento" id="tipoPagamento"
                                 name="tipoPagamento" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }"
                                 required>
@@ -145,6 +145,19 @@
                             <span class="text-danger" *ngIf="displayMessage['tipoPagamento']">
                                 <p [innerHTML]="displayMessage['tipoPagamento']"></p>
                             </span>
+                        </div>
+
+                        <div class="col">
+                            <div class="mb-3 form-floating form-group">
+                                <input type="text" class="form-control" formControlName="acrescimo" id="acrescimo"
+                                    mask="separator.2" [thousandSeparator]="'.'" prefix="R$ " decimal=","
+                                    (change)="incluirAcrescimo($event)"
+                                    [ngClass]="{ 'is-invalid': displayMessage['acrescimo'] }">
+                                <label class="control-label" for="acrescimo">Valor de Acréscimo (Opcional)</label>
+                                <span class="text-danger" *ngIf="displayMessage['acrescimo']">
+                                    <p [innerHTML]="displayMessage['acrescimo']"></p>
+                                </span>
+                            </div>
                         </div>
 
                         <div class="col">
@@ -179,6 +192,15 @@
                         </div>
                         <div class="col-3">
                             <span class="price" style="font-size: medium;">{{formataValor(pedido?.desconto??0)}}</span>
+                        </div>
+                    </div>
+
+                    <div class="row p-2">
+                        <div class="col">
+                            <b class="title">Acréscimo: {{formataValor(pedido?.acrescimo??0)}}</b>
+                        </div>
+                        <div class="col-3">
+                            <span class="price" style="font-size: medium;">{{formataValor(pedido?.acrescimo??0)}}</span>
                         </div>
                     </div>
                     <hr>

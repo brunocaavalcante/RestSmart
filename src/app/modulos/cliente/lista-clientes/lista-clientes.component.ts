@@ -72,6 +72,7 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
     } else {
       this.lista = this.listaAux;
     }
+    this.paginator.firstPage();
   }
 
   excluir(item: any) {
