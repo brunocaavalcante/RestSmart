@@ -15,7 +15,6 @@ export class DetalhePedidoComponent extends BaseComponent {
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog, private dialogRef: MatDialogRef<DialogCustomComponent>) {
     super(route, store, dialog);
-    console.log(this.inputData);
   }
 
   abrirGoogleMaps(nomeRua: string, numero: string) {

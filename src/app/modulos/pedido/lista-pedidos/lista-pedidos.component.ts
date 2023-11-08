@@ -10,6 +10,7 @@ import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { DetalhePedidoComponent } from '../detalhe-pedido/detalhe-pedido.component';
 import { NgxSpinnerService } from 'ngx-spinner';
+import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 
 @Component({
   selector: 'app-lista-pedidos',
@@ -24,6 +25,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   lista: any[] = [];
   listaAux: any[] = [];
   listaClientes: any[] = [];
+  listaEntregadores: any[] = [];
   listaTipoPagamento: any[] = [];
   listaStatus: any[] = ["Pendente", "Pago", "Cancelado"];
   itens: any[] = [];
@@ -33,7 +35,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   tipoPagamento: string = "";
   nome: string = "";
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: PedidoService, private clienteService: ClienteService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: PedidoService, private clienteService: ClienteService, private funcionarioService: FuncionarioService) {
     super(route, store, dialog);
   }
 
@@ -45,6 +47,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
       this.carregarPedidos();
       this.carregarClientes();
       this.carregarTipoPagamento();
+      this.carregarFuncionarios();
       this.spinner.hide();
     });
   }
@@ -78,7 +81,17 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   }
 
   carregarTipoPagamento() {
-    this.service.obterTiposPagamento().subscribe(x => { this.listaTipoPagamento = x; console.log(x) });
+    this.service.obterTiposPagamento().subscribe(x => { this.listaTipoPagamento = x; });
+  }
+
+  carregarFuncionarios() {
+    this.store.getData('funcionarios').subscribe((value: any) => {
+      if (value) {
+        this.listaEntregadores = value.filter((x: any) => x.cargo.nome == 'Entregador');
+      } else {
+        this.funcionarioService.obterTodosFuncionarios().subscribe(x => { this.store.setData('funcionarios', x); });
+      }
+    });
   }
 
   getDataAtualBrasilia(): string {
@@ -143,6 +156,14 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   alterarStatus(item: any, event: any) {
     if (item && event.target.value) {
       item.status = event.target.value;
+      this.service.atualizarPedido(item).then(x => this.carregarPedidos())
+        .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
+    }
+  }
+
+  alterarEntregador(item: any, event: any) {
+    if (item && event.target.value) {
+      item.entregador = this.listaEntregadores.find(x => x.id == event.target.value);
       this.service.atualizarPedido(item).then(x => this.carregarPedidos())
         .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
     }

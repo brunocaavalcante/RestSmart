@@ -149,7 +149,6 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
 
   ngAfterViewInit(): void {
     super.configurarValidacaoFormularioBase(this.formInputElements, this.usuarioForm);
-    console.log(this.usuarioForm);
   }
 
   salvar() {
@@ -189,7 +188,7 @@ export class CadastroUsuarioComponent extends BaseComponent implements OnInit, A
           this.redirecionarPara('/usuario/');
         })
           .catch(erro => {
-            console.log("Erro:" + erro)
+            console.error("Erro:" + erro)
             this.openDialog("Atenção", "Ocorreu um erro ao processar a operação, tente novamente!", DialogType.Erro);
           });
       }

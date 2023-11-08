@@ -145,7 +145,6 @@ export class MeuPerfilComponent extends BaseComponent implements OnInit, AfterVi
 
   ngAfterViewInit(): void {
     super.configurarValidacaoFormularioBase(this.formInputElements, this.usuarioForm);
-    console.log(this.usuarioForm);
   }
 
   salvar() {
