@@ -1,0 +1,100 @@
+<ngx-spinner type="ball-scale-multiple" size="large" [fullScreen]="true">
+    <p style="color: white"> Carregando... </p>
+</ngx-spinner>
+
+<div class="body">
+    <div class="container pt-5">
+        <h1>Bom dia {{ usuario?.nome!.split(' ')[0] || ''}}, esse é o resumo de hoje:</h1>
+
+        <hr>
+        <div class="row mt-5">
+            <div class="col">
+                <div class="card shadow me-3" style="min-height: 328px;">
+                    <div class="card-header card-header-warning card-header-icon">
+                        <div class="card-icon icon-red"><span class="material-symbols-outlined icon">payments</span>
+                        </div>
+                        <h2 class="card-category">Balanço</h2>
+                        <h3 class="card-title" style="font-size: 30px;">{{formataValor(retornaTotalPagamento())}}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mt-3">
+                            <div class="col text-center">
+                                <span class="txt ms-4">Total Pago</span>
+                                <div class="txt-pag align-center mt-3">
+                                    {{formataValor(retornaTotalPorStatus("Pago"))}}
+                                </div>
+                            </div>
+                            <div class="col text-center">
+                                <span class="txt">Total Pendente</span>
+                                <div class="txt-pend align-center mt-3">
+                                    {{formataValor(retornaTotalPorStatus("Pendente"))}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="card shadow me-3 card-custom">
+                    <div class="card-header card-header-warning card-header-icon">
+                        <div class="card-icon pagamento"><span
+                                class="material-symbols-outlined icon">currency_exchange</span>
+                        </div>
+                        <h2 class="card-category">Vendas</h2>
+                        <h3 class="card-title" style="font-size: 30px;">{{formataValor(retornaTotalPagamento())}}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mt-3" *ngFor="let item of listaTipoPagemento">
+                            <div class="col">
+                                <span class="txt">{{item.nome}}</span>
+                            </div>
+                            <div class="col-3">{{ formataValor(retornaTotalPorTipoPagamento(item.id))}}</div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div><br>
+
+        <div class="row mt-5 mb-5">
+            <!--div class="col">
+                <div class="card shadow me-3">
+                    <div class="card-header card-header-icon">
+                        <div class="card-icon icon-blue">
+                            <span class="material-symbols-outlined icon">directions_bike</span>
+                        </div>
+                        <h2 class="card-category">Entregadores</h2>
+                        <h3 class="card-title">{{lista.length}}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row m-0">
+                            <div *ngFor="let item of listaCategorias" class="col-4 p-3 text-center">
+                                <span class="num">{{retornaQtdCategoria(item.id)}}</span><br><br>
+                                <span class="txt">{{item.nome}}</span><br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div-->
+            <div class="col">
+                <div class="card shadow me-3">
+                    <div class="card-header card-header-icon">
+                        <div class="card-icon pedidos"><span
+                                class="material-symbols-outlined icon">restaurant_menu</span></div>
+                        <h2 class="card-category">Pedidos</h2>
+                        <h3 class="card-title">{{lista.length}}</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="row m-0">
+                            <div *ngFor="let item of listaCategorias" class="col-4 p-3 text-center">
+                                <span class="num">{{retornaQtdCategoria(item.id)}}</span><br><br>
+                                <span class="txt">{{item.nome}}</span><br>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

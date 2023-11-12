@@ -156,7 +156,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   alterarStatus(item: any, event: any) {
     if (item && event.target.value) {
       item.status = event.target.value;
-      this.service.atualizarPedido(item).then(x => this.carregarPedidos())
+      this.service.atualizarPedido(item).then()
         .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
     }
   }
@@ -164,7 +164,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   alterarEntregador(item: any, event: any) {
     if (item && event.target.value) {
       item.entregador = this.listaEntregadores.find(x => x.id == event.target.value);
-      this.service.atualizarPedido(item).then(x => this.carregarPedidos())
+      this.service.atualizarPedido(item).then()
         .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
     }
   }

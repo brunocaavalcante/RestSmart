@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, OnInit, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnInit, Optional, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
@@ -26,7 +26,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
   title: string = "Cadastro de Clientes";
 
   constructor(router: Router, store: LocalStore, private fb: FormBuilder, private enderecoService: EnderecoService, dialog: MatDialog,
-    private clienteService: ClienteService, private dialogRef: MatDialogRef<DialogCustomComponent>) {
+    private clienteService: ClienteService, @Optional() private dialogRef: MatDialogRef<DialogCustomComponent>) {
     super(router, store, dialog);
 
     this.validationMessages = {

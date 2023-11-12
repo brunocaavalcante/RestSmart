@@ -1,0 +1,95 @@
+.card-header {
+    text-align: right;
+    margin: 0 15px;
+    background: white
+}
+
+.card-icon {
+    color: white;
+    border-radius: 3px;
+    padding: 15px;
+    margin-top: -35px;
+    float: left;
+}
+
+.pedidos {
+    background: linear-gradient(60deg, #ffa726, #fb8c00);
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14), 0 7px 10px -5px rgba(255, 152, 0, .4);
+}
+
+.pagamento {
+    background: linear-gradient(60deg, #66bb6a, #43a047);
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14), 0 7px 10px -5px rgba(76, 175, 80, .4);
+}
+
+.icon-red {
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14), 0 7px 10px -5px rgba(244, 67, 54, .4);
+    background: linear-gradient(60deg, #ef5350, #e53935);
+}
+
+.icon-blue {
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14), 0 7px 10px -5px rgba(0, 188, 212, .4);
+    background: linear-gradient(60deg, #26c6da, #00acc1);
+}
+
+.txt-pag {
+    font-size: 22px;
+    color: white;
+    font-family: 'Signika Negative', sans-serif;
+    font-weight: 600;
+    background: linear-gradient(60deg, #66bb6a, #43a047);
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14), 0 7px 10px -5px rgba(76, 175, 80, .4);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.txt-pend {
+    font-size: 22px;
+    color: white;
+    font-family: 'Signika Negative', sans-serif;
+    font-weight: 600;
+    box-shadow: 0 4px 20px 0 rgba(0, 0, 0, .14), 0 7px 10px -5px rgba(244, 67, 54, .4);
+    background: linear-gradient(60deg, #ef5350, #e53935);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.icon {
+    font-size: 46px;
+    line-height: 66px;
+    width: 66px;
+    height: 66px;
+    text-align: center;
+}
+
+.card-category {
+    font-family: 'Signika Negative', sans-serif;
+    color: #999;
+    font-size: 26px;
+}
+
+.card-title {
+    font-family: "Roboto", "Helvetica", "Arial", sans-serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: #636262;
+}
+
+.num {
+    font-family: 'Signika Negative', sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    color: #999;
+}
+
+.txt {
+    font-family: 'Signika Negative', sans-serif;
+    font-size: 20px;
+    color: #999;
+}
+
+.body {
+    background-color: #eee;
+    height: 100%;
+    overflow-y: auto;
+}
