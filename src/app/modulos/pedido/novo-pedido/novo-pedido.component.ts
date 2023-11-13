@@ -10,8 +10,9 @@ import { ClienteService } from 'src/app/core/services/cliente.service';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
-import { getDataAtualBrasilia } from 'src/app/core/ultils/ultils';
+import { incluirHoraDate, timeStampToDate } from 'src/app/core/ultils/ultils';
 import { NovoClienteComponent } from '../../cliente/novo-cliente/novo-cliente.component';
+import { ValidaData } from 'src/app/core/validations/ultils.validation';
 
 @Component({
   selector: 'app-novo-pedido',
@@ -38,6 +39,10 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
       observacao: {
         minlength: 'O nome ser maior que 3 caracteres'
       },
+      dataCadastro: {
+        required: 'Informe a data do Pedido',
+        dataInvalida: 'Data no formato inválido.'
+      },
       tipoPagamento: {
         required: 'Campo obrigatório!',
       },
@@ -58,6 +63,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     this.form = this.fb.group({
       observacao: ['', [Validators.minLength(3)]],
       tipoPagamento: ['', [Validators.required]],
+      dataCadastro: ['', [Validators.required, ValidaData]],
       desconto: [''],
       acrescimo: ['']
     });
@@ -67,7 +73,13 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
         this.pedido = x;
         this.showFiller = true;
         this.editar = true;
-        this.form.patchValue({ observacao: x.observacao, tipoPagamento: x.tipoPagamento.id, desconto: x.desconto, acrescimo: x.acrescimo });
+        this.form.patchValue({
+          observacao: x.observacao,
+          tipoPagamento: x.tipoPagamento.id,
+          desconto: x.desconto,
+          acrescimo: x.acrescimo,
+          dataCadastro: timeStampToDate(x.dataCadastro)
+        });
       }
     });
   }
@@ -181,11 +193,10 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
       this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == this.pedido.tipoPagamento);
       this.pedido.desconto = super.stringToDecimal(this.pedido.desconto) ?? 0;
       this.pedido.acrescimo = super.stringToDecimal(this.pedido.acrescimo) ?? 0;
+      this.pedido.dataCadastro = incluirHoraDate(this.pedido.dataCadastro);
       this.pedido.usuario = this.usuario;
 
       if (this.editar == false) {
-
-        this.pedido.dataCadastro = getDataAtualBrasilia();
         this.pedido.status = StatusPedidoModel.pendente;
 
         this.service.criarPedido(this.pedido)

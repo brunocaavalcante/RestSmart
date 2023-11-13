@@ -41,7 +41,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
 
   carregarPedidos() {
     this.pedidoService.obterPedidosPorData(new Date(), new Date())
-      .subscribe(x => { this.lista = x; console.log(this.lista); });
+      .subscribe(x => { this.lista = x; });
   }
 
   carregarTipoPagamento() {

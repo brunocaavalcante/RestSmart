@@ -47,9 +47,8 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
         });
       } else {
         this.listaFiltrada$.next(value);
+        this.itens = value.map(x => x.nome);
       }
-
-      this.itens = value.map(x => x.nome);
 
       if (this.listaCategorias.length == 0) this.carregaCategoriasProduto();
       this.spinner.hide();

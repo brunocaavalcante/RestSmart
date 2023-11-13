@@ -1,10 +1,18 @@
-export function getDataAtualBrasilia(): Date {
+import { Timestamp } from "firebase/firestore";
+
+export function incluirHoraDate(dataPedido: string) {
     const dataHoraObj = new Date();
-    const dia = String(dataHoraObj.getDate()).padStart(2, '0');
-    const mes = String(dataHoraObj.getMonth() + 1).padStart(2, '0');
-    const ano = dataHoraObj.getFullYear();
     const hora = String(dataHoraObj.getHours()).padStart(2, '0');
     const minuto = String(dataHoraObj.getMinutes()).padStart(2, '0');
     const segundo = String(dataHoraObj.getSeconds()).padStart(2, '0');
-    return new Date(`${ano}-${mes}-${dia}T${hora}:${minuto}:${segundo}`);
+    return new Date(`${dataPedido}T${hora}:${minuto}:${segundo}`);
+}
+
+export function timeStampToDate(timestamp: Timestamp): string {
+    const date = timestamp.toDate();
+    const day = String(date.getDate()).padStart(2, '0');
+    const month = String(date.getMonth() + 1).padStart(2, '0');
+    const year = date.getFullYear();
+
+    return `${year}-${month}-${day}`;
 }

@@ -132,8 +132,9 @@
                                 style="height: 100px;" name="observacao"></textarea>
                             <label class="control-label ms-2" for="observacao">Observação (Opcional):</label>
                         </div>
-
-                        <div class="form-floating mb-3">
+                    </div>
+                    <div class="row">
+                        <div class="form-floating col mb-3">
                             <select class="form-select" formControlName="tipoPagamento" id="tipoPagamento"
                                 name="tipoPagamento" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }"
                                 required>
@@ -147,6 +148,18 @@
                             </span>
                         </div>
 
+                        <div class="mb-3 col form-floating form-group">
+                            <input type="date" class="form-control" id="dataCadastro" name="dataCadastro"
+                                formControlName="dataCadastro"
+                                [ngClass]="{ 'is-invalid': displayMessage['dataCadastro'] }">
+                            <label class="control-label ms-2" for="dataCadastro">Data do Pedido</label>
+
+                            <span class="text-danger" *ngIf="displayMessage['dataCadastro']">
+                                <p [innerHTML]="displayMessage['dataCadastro']"></p>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="col">
                             <div class="mb-3 form-floating form-group">
                                 <input type="text" class="form-control" formControlName="acrescimo" id="acrescimo"
