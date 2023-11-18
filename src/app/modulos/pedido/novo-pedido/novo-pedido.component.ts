@@ -10,7 +10,7 @@ import { ClienteService } from 'src/app/core/services/cliente.service';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
-import { incluirHoraDate, timeStampToDate } from 'src/app/core/ultils/ultils';
+import { getDate, incluirHoraDate, timeStampToDate } from 'src/app/core/ultils/ultils';
 import { NovoClienteComponent } from '../../cliente/novo-cliente/novo-cliente.component';
 import { ValidaData } from 'src/app/core/validations/ultils.validation';
 
@@ -79,6 +79,10 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
           desconto: x.desconto,
           acrescimo: x.acrescimo,
           dataCadastro: timeStampToDate(x.dataCadastro)
+        });
+      } else {
+        this.form.patchValue({
+          dataCadastro: getDate()
         });
       }
     });

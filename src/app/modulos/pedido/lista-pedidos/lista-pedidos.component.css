@@ -21,6 +21,28 @@ h1 {
     color: white;
     font-weight: 500;
     background-color: #323f4e;
+    margin-bottom: 5px;
+}
+
+.head button {
+    color: white;
+    font-weight: 500;
+    background-color: #323f4e;
+    margin-bottom: 5px;
+}
+
+.head input {
+    background-color: #606c79;
+    color: white;
+    border-radius: 6px;
+    padding: 3px;
+}
+
+.head select {
+    background-color: #606c79;
+    color: white;
+    border-radius: 6px;
+    padding: 3px;
 }
 
 .icon {

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnInit, ViewChild, ViewChildren } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
 import { Router } from '@angular/router';
@@ -11,6 +11,9 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 import { DetalhePedidoComponent } from '../detalhe-pedido/detalhe-pedido.component';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
+import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
+import { PedidoModel } from 'src/app/core/models/pedido.model';
+import { getDate, incluirHoraDate } from 'src/app/core/ultils/ultils';
 
 @Component({
   selector: 'app-lista-pedidos',
@@ -19,11 +22,16 @@ import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 })
 export class ListaPedidosComponent extends BaseComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
+
+  form!: FormGroup;
+  pedido!: PedidoModel;
   pageSize: number = 10;
   pageSizeOptions: number[] = [5, 10, 15];
   pageIndex: number = 0;
   lista: any[] = [];
   listaAux: any[] = [];
+  listaClientesBar: string[] = [];
   listaClientes: any[] = [];
   listaEntregadores: any[] = [];
   listaTipoPagamento: any[] = [];
@@ -35,17 +43,44 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   tipoPagamento: string = "";
   nome: string = "";
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: PedidoService, private clienteService: ClienteService, private funcionarioService: FuncionarioService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: PedidoService, private clienteService: ClienteService, private funcionarioService: FuncionarioService, private fb: FormBuilder,) {
     super(route, store, dialog);
+
+    this.validationMessages = {
+      cliente: {
+        required: 'Campo Obrigatório'
+      },
+      observacao: {
+        required: 'Campo Obrigatório'
+      },
+      valorTotal: {
+        required: 'Campo obrigatório',
+      },
+      tipoPagamento: {
+        required: 'Campo obrigatório!',
+      },
+      status: {
+        required: 'Campo obrigatório!',
+      }
+    };
+
+    super.configurarMensagensValidacaoBase(this.validationMessages);
   }
 
   ngOnInit(): void {
     this.spinner.show();
+    this.carregarClientes();
+    this.form = this.fb.group({
+      observacao: ['', [Validators.required]],
+      cliente: ['', [Validators.required]],
+      valorTotal: ['', [Validators.required]],
+      tipoPagamento: ['', [Validators.required]],
+      status: ['', [Validators.required]]
+    });
     setTimeout(() => {
       this.dtInicio = this.getDataAtualBrasilia();
       this.dtFim = this.getDataAtualBrasilia();
       this.carregarPedidos();
-      this.carregarClientes();
       this.carregarTipoPagamento();
       this.carregarFuncionarios();
       this.spinner.hide();
@@ -58,6 +93,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     this.paginator._intl.nextPageLabel = 'Próxima página';
     this.paginator._intl.previousPageLabel = 'Página anterior';
     this.paginator._intl.itemsPerPageLabel = 'Itens por página';
+    super.configurarValidacaoFormularioBase(this.formInputElements, this.form);
   }
 
   onPageChange(event: any): void {
@@ -68,7 +104,8 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   carregarClientes() {
     this.store.getData('clientes').subscribe(value => {
       if (value) {
-        this.listaClientes = value.map((x: { nome: any; }) => x.nome);
+        this.listaClientes = value;
+        this.listaClientesBar = value.map((x: { nome: any; }) => x.nome);
       } else {
         this.clienteService.obterTodosClientes().subscribe(x => { this.store.setData('clientes', x); });
       }
@@ -119,6 +156,33 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
 
   excluir(item: any) {
     if (item) this.openDialogConfirmarExclusao(item);
+  }
+
+  novoPedidoResumido() {
+    if (this.form.valid) {
+      var model = Object.assign({}, this.pedido, this.form.value);
+      this.pedido = Object.assign({}, this.pedido);
+      this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == model.tipoPagamento);
+      this.pedido.cliente = this.listaClientes.find(x => x.nome == model.cliente);
+      this.pedido.valorTotal = super.stringToDecimal(model.valorTotal) ?? 0;
+      this.pedido.status = model.status;
+      this.pedido.dataCadastro = incluirHoraDate(getDate());
+      this.pedido.usuario = this.usuario!;
+      this.pedido.observacao = model.observacao;
+
+      this.service.criarPedido(this.pedido)
+        .then(x => {
+          this.openDialog('Atenção', "Operação realizada com sucesso!", DialogType.Sucesso);
+          this.form.patchValue({
+            observacao: "",
+            cliente: "",
+            valorTotal: "",
+            tipoPagamento: "",
+            status: ""
+          });
+        })
+        .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
+    }
   }
 
   pesquisaCliente(nome: any) {
