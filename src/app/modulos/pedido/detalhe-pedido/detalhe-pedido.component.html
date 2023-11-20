@@ -14,11 +14,11 @@
                 <div class="col">
                     <b>Nome:</b> {{inputData?.cliente.nome}}<br>
                     <b>Telefone:</b> {{inputData?.cliente.telefone | mask: '(00) 00000-0000'}}<br>
-                    <b>CEP:</b> {{inputData?.cliente.endereco.cep | mask: "00000-000"}}<br>
-                    <b>Bairro:</b> {{inputData?.cliente.endereco.bairro}}<br>
-                    <b>Rua:</b> {{inputData?.cliente.endereco.logradouro}}<br>
-                    <b>Nº:</b> {{inputData?.cliente.endereco.numero}}<br>
-                    <b>Complemento:</b> {{inputData?.cliente.endereco.complemento}}<br>
+                    <b>CEP:</b> {{inputData?.cliente?.endereco.cep | mask: "00000-000"}}<br>
+                    <b>Bairro:</b> {{inputData?.cliente?.endereco.bairro}}<br>
+                    <b>Rua:</b> {{inputData?.cliente?.endereco.logradouro}}<br>
+                    <b>Nº:</b> {{inputData?.cliente?.endereco.numero}}<br>
+                    <b>Complemento:</b> {{inputData?.cliente?.endereco.complemento}}<br>
                 </div>
                 <div class="col-2">
                     <span class="material-symbols-outlined icon-map align-center"

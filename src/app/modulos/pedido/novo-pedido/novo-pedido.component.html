@@ -13,7 +13,7 @@
 
         <mat-stepper [linear]="true" #stepper>
 
-            <mat-step [completed]="pedido.produtos.length > 0">
+            <mat-step [completed]="pedido?.produtos?.length > 0">
                 <ng-template matStepLabel>Itens</ng-template>
                 <div class="m-4">
                     <div class="row row-custom p-2 mt-3" *ngFor="let item of pedido.produtos; let i = index">
@@ -37,7 +37,7 @@
                         </div>
                     </div>
 
-                    <h1 *ngIf="pedido.produtos.length == 0">Adicione um item ao pedido!</h1>
+                    <h1 *ngIf="pedido.produtos?.length == 0">Adicione um item ao pedido!</h1>
                 </div>
             </mat-step>
 
@@ -190,7 +190,7 @@
                     <!-----------------------------------Produtos---------------------------------------------------------->
                     <hr>
                     <h1 class="mt-3">Produtos:</h1>
-                    <div class="row p-2" *ngFor="let item of pedido.produtos">
+                    <div class="row p-2" *ngFor="let item of pedido?.produtos">
                         <div class="col">
                             <b class="title">{{item?.qtd}} {{item?.nome}} {{formataValor(item?.valorVenda )}}</b>
                         </div>

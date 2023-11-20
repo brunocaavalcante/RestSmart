@@ -1,0 +1,135 @@
+<ngx-spinner type="ball-scale-multiple" size="large" [fullScreen]="true">
+    <p style="color: white"> Carregando... </p>
+</ngx-spinner>
+
+<div class="container pt-5">
+    <div class="row">
+        <h1 class="col">Despesas</h1>
+        <button type="button" class="btn col-2 d-azul m-3" style="color:white" [routerLink]="'/despesa/cadastro'">Nova
+            Despesa</button>
+    </div>
+
+    <div class="row">
+        <div class="col">
+            <app-barra-pesquisa [itens]="listaBar" (pesquisaRealizada)="pesquisa($event)"
+                [placeholder]="'Pesquisar titulo da despesa'"></app-barra-pesquisa>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="mb-3  col form-floating form-group">
+            <input type="date" class="form-control" id="dataInicio" name="dataInicio" [(ngModel)]="dtInicio"
+                (change)="carregarDespesas()">
+            <label class="control-label ms-2" for="dataInicio">Data Início</label>
+        </div>
+
+        <div class="mb-3  col form-floating form-group">
+            <input type="date" class="form-control" id="dataFim" name="dataFim" [(ngModel)]="dtFim"
+                (change)="carregarDespesas()">
+            <label class="control-label ms-2" for="dataFim">Data Fim</label>
+        </div>
+
+        <div class="form-floating mb-3 col">
+            <select class="form-select" id="status" name="status" (change)="pesquisaStatus($event)">
+                <option value="" selected>Todos</option>
+                <option value="{{status}}" *ngFor="let status of listaStatus">
+                    {{status}}
+                </option>
+            </select>
+            <label class="control-label ms-2" for="status">Status</label>
+        </div>
+    </div>
+
+    <div class="row totais">
+        <div class="col p-3 m-2 align-center Pago">
+            <span class="me-2">Débito:</span>
+            <span>{{calculaTotais('Cartão de Debito')}}</span>
+        </div>
+
+        <div class="col p-3 m-2 align-center Cartao">
+            <span class="me-2">Crédito:</span>
+            <span>{{calculaTotais('Cartão de Crédito')}}</span>
+        </div>
+
+        <div class="col p-3 m-2 align-center Enviado">
+            <span class="me-2">Dinheiro:</span>
+            <span>{{calculaTotais('Dinheiro')}}</span>
+        </div>
+
+        <div class="col p-3 m-2 align-center Cancelado">
+            <span class="me-2">Pix:</span>
+            <span>{{calculaTotais('Pix')}}</span>
+        </div>
+
+        <div class="col p-3 m-2 align-center Total">
+            <span class="me-2">Total:</span>
+            <span>{{calculaTotais('Total')}}</span>
+        </div>
+    </div>
+
+    <div class="row mt-3 mb-5 tabela">
+        <div class="my-table">
+
+            <div class="head row">
+                <div class="col align-center" style="width: 5%;"><span>Data</span></div>
+                <div class="col align-center" style="width: 15%;"><span>Título</span></div>
+                <div class="col align-center" style="width: 5%;"><span>Valor Pago</span></div>
+                <div class="col align-center" style="width: 30%;"> <span>Valor Pendente</span> </div>
+                <div class="col align-center" style="width: 20%;"><span>Observação</span></div>
+                <div class="col align-center" style="width: 20%;"><span>Status</span></div>
+                <div class="col-1 align-center" style=" width: 4%;"></div>
+            </div>
+        </div>
+
+        <div class="body">
+            <div class="row"
+                *ngFor="let item of lista| slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize) ;let i = index; ">
+
+                <div class="align-center col" style="width: 5%;"><span>{{item.dataCadastro |
+                        timestampToDate}}</span>
+                </div>
+                <div class="align-center col" style="width: 15%;"><span>{{item?.titulo}}</span></div>
+
+                <div class="align-center col" style="width: 5%;"><span>{{formataValor(item?.valorTotal)}}</span>
+                </div>
+
+                <div class="align-center col" style="width: 20%;"><span>{{formataValor(item?.valorPago)}}</span>
+                </div>
+
+                <div class="align-center col" style="width: 30%;"><span>{{item?.observacao}}</span></div>
+
+                <div class="align-center col" style="width: 20%;"><span [ngClass]="item.status"
+                        style="padding: 5px;border-radius: 5px;">{{item?.status}}</span>
+                </div>
+
+                <div class="align-center col-1" style="width: 5%;">
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <span class="material-symbols-outlined"> more_vert </span>
+                    </button>
+                    <mat-menu #menu="matMenu" xPosition="after">
+                        <button mat-menu-item (click)="detalhes(item)">
+                            <span class="material-symbols-outlined icon"> visibility</span>
+                            <span>Detalhes</span>
+                        </button>
+                        <button mat-menu-item (click)="editar(item)">
+                            <span class="material-symbols-outlined icon">edit</span>
+                            <span>Editar</span>
+                        </button>
+                        <button mat-menu-item (click)="excluir(item)">
+                            <span class="material-symbols-outlined icon">delete_forever</span>
+                            <span>Excluir</span>
+                        </button>
+                    </mat-menu>
+                </div>
+            </div>
+            <div class="row" *ngIf="lista.length == 0">
+                <div class="col text-center">
+                    <h3>Nenhum registro encontrado para os filtros selecionados! <b class="ms-2">:(</b></h3>
+                </div>
+            </div>
+            <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+                (page)="onPageChange($event)">
+            </mat-paginator>
+        </div>
+    </div>
+</div>

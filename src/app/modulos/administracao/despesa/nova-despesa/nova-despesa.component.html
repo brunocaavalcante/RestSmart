@@ -1,0 +1,103 @@
+<div class="container mt-5">
+
+    <h1>{{title}}</h1>
+    <hr class="mb-3 " />
+
+    <form novalidate (ngSubmit)="salvar()" [formGroup]="form">
+
+        <div class="col mb-4 form-floating form-group">
+            <input type="text" class="form-control" formControlName="titulo" id="titulo" name="titulo"
+                [ngClass]="{ 'is-invalid': displayMessage['titulo'] }" required>
+            <label class="control-label ms-2" class="control-label" for="titulo">Titulo</label>
+            <span class="text-danger" *ngIf="displayMessage['titulo']">
+                <p [innerHTML]="displayMessage['titulo']"></p>
+            </span>
+        </div>
+
+        <div class="mb-4 col form-floating form-group">
+            <textarea class="form-control" formControlName="observacao" id="observacao" style="height: 100px;"
+                name="observacao"></textarea>
+            <label class="control-label ms-2" for="observacao">Observação (Opcional):</label>
+        </div>
+
+        <div class="row mb-4">
+            <div class=" col  form-floating form-group">
+                <input type="text" class="form-control" formControlName="valorTotal" id="valorTotal" mask="separator.2"
+                    [thousandSeparator]="'.'" prefix="R$ " decimal=","
+                    [ngClass]="{ 'is-invalid': displayMessage['valorTotal'] }" required>
+                <label class="control-label ms-2" for="valorTotal">Valor:</label>
+                <span class="text-danger" *ngIf="displayMessage['valorTotal']">
+                    <p [innerHTML]="displayMessage['valorTotal']"></p>
+                </span>
+            </div>
+
+            <div class="col  form-floating form-group">
+                <input type="text" class="form-control" formControlName="valorPago" id="valorPago" mask="separator.2"
+                    [thousandSeparator]="'.'" prefix="R$ " decimal=","
+                    [ngClass]="{ 'is-invalid': displayMessage['valorPago'] }">
+                <label class="control-label ms-2" for="valorPago">Valor Pago (Opcional)</label>
+                <span class="text-danger" *ngIf="displayMessage['valorPago']">
+                    <p [innerHTML]="displayMessage['valorPago']"></p>
+                </span>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col form-floating form-group">
+                <input type="date" class="form-control" id="dataCadastro" name="dataCadastro"
+                    formControlName="dataCadastro" [ngClass]="{ 'is-invalid': displayMessage['dataCadastro'] }">
+                <label class="control-label ms-2" for="dataCadastro">Data da Despesa</label>
+
+                <span class="text-danger" *ngIf="displayMessage['dataCadastro']">
+                    <p [innerHTML]="displayMessage['dataCadastro']"></p>
+                </span>
+            </div>
+
+            <div class="col form-floating form-group">
+                <input type="date" class="form-control" id="dataVencimento" name="dataVencimento"
+                    formControlName="dataVencimento" [ngClass]="{ 'is-invalid': displayMessage['dataVencimento'] }">
+                <label class="control-label ms-2" for="dataVencimento">Data Vencimento (Opcional)</label>
+
+                <span class="text-danger" *ngIf="displayMessage['dataVencimento']">
+                    <p [innerHTML]="displayMessage['dataVencimento']"></p>
+                </span>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col">
+                <div class="form-floating mb-3 col form-group">
+                    <select class="form-select" id="tipoPagamento" formControlName="tipoPagamento" name="tipoPagamento">
+                        <option value="{{item.id}}" *ngFor="let item of listaTipoPagamento">
+                            {{item.nome}}</option>
+                    </select>
+                    <label class="control-label ms-2" for="tipoPagamento">Tipo Pagamento (Opcional)</label>
+                </div>
+            </div>
+            <div class="col">
+                <div class="row">
+                    <div class="form-floating mb-3 col form-group">
+                        <select class="form-select" id="tipoDespesa" formControlName="tipoDespesa" name="tipoDespesa">
+                            <option value="{{item.id}}" *ngFor="let item of listaTipoDespesa">
+                                {{item.nome}}</option>
+                        </select>
+                        <label class="control-label ms-2" for="tipoDespesa">Categoria Despesa</label>
+                    </div>
+
+                    <div class="col-1">
+                        <button mat-fab color="primary" type="button" matTooltip="Novo Categoria"
+                            (click)="openPopupAddTipoDespesa()" class="small-fab">
+                            <mat-icon>add</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row justify-content-end mb-4">
+            <button type="button" class="btn col-2 btn-danger m-3" (click)="cancelar()">Cancelar</button>
+            <button type="submit" class="btn col-2 d-azul m-3" style="color:white"
+                [disabled]="!form.valid">Salvar</button>
+        </div>
+    </form>
+</div>

@@ -11,7 +11,7 @@ const router: Routes = [
         children: [
             {
                 path: '', component: ListaPedidosComponent,
-                //canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
             {
                 path: 'cadastro', component: NovoPedidoComponent,

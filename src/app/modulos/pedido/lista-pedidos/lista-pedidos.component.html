@@ -100,30 +100,31 @@
                                 [ngClass]="{ 'is-invalid': displayMessage['valorTotal'] }">
                         </div>
                     </div>
+
                     <div class="col align-center" style="width: 20%;">
                         <div style="display: flex; flex-direction: column;width: 100%;">
                             <span>Tipo pagamento</span>
                             <select class="form-select text-center" formControlName="tipoPagamento" id="tipoPagamento"
                                 name="tipoPagamento" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }">
-                                <option value="" selected>Selecione</option>
                                 <option *ngFor="let item of listaTipoPagamento" value="{{item?.id}}">
                                     {{item?.nome}}
                                 </option>
                             </select>
                         </div>
                     </div>
+
                     <div class="col align-center" style="width: 20%;">
                         <div style="display: flex; flex-direction: column;width: 100%;">
                             <span>Status</span>
                             <select class="form-select text-center" formControlName="status" id="status" name="status"
                                 [ngClass]="{ 'is-invalid': displayMessage['status'] }" required>
-                                <option value="" selected>Selecione</option>
                                 <option *ngFor="let item of listaStatus" value="{{item}}">
                                     {{item}}
                                 </option>
                             </select>
                         </div>
                     </div>
+
                     <div class="col align-center" style="width: 30%;">
                         <div style="display: flex; flex-direction: column;width: 100%;">
                             <span>Observação</span>
@@ -141,8 +142,8 @@
             </div>
 
             <div class="body">
-                <div class="row"
-                    *ngFor="let item of lista| slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize)  | orderBy: ['status', 'dataCadastro'] : true;let i = index; ">
+                <div class="row" [ngClass]="{ 'pre-cad': item.produtos.length == 0 }"
+                    *ngFor="let item of lista| slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize) ;let i = index; ">
 
                     <div class="align-center col" style="width: 5%;"><span>{{item.dataCadastro |
                             timestampToDate}}</span>

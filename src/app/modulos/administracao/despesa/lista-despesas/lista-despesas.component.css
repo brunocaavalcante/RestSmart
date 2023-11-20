@@ -1,0 +1,71 @@
+.body {
+    height: 100%;
+    overflow-y: auto;
+}
+
+h1 {
+    color: var(--d-azul);
+    font-size: 35px;
+}
+
+.tabela th {
+    background-color: #323F4E !important;
+    color: #FCFCFC;
+}
+
+.mat-form-field-outline {
+    border-radius: 10px;
+}
+
+.head {
+    padding: 12px;
+    background-color: #323f4e;
+}
+
+.head span {
+    color: white;
+    font-weight: 500;
+    background-color: #323f4e;
+    margin-bottom: 5px;
+}
+
+.Total {
+    background-color: var(--d-azul);
+    color: white;
+}
+
+.Cartao {
+    color: #01494b;
+    background-color: #90eee17a;
+}
+
+.Pendente {
+    background-color: #e3a7a77a;
+    color: #d50000;
+}
+
+.Pago {
+    color: #014b01;
+    background-color: #90ee907a;
+}
+
+.Cancelado {
+    color: #0011ff;
+    background: #d4e7ff;
+}
+
+.Enviado {
+    color: #7700ff;
+    background: #e1d4ff;
+}
+
+.totais div {
+    border-radius: 6px;
+    font-size: large;
+}
+
+.icon {
+    color: #323F4E;
+    margin-right: 12px;
+    font-size: 20px;
+}

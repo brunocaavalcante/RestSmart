@@ -12,15 +12,15 @@ const router: Routes = [
         children: [
             {
                 path: '', component: MenuAdmComponent,
-                /*canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]*/
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
             {
                 path: 'funcionario', component: ListaFuncionariosComponent,
-                /*canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]*/
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
             {
                 path: 'funcionario/cadastro', component: NovoFuncionarioComponent,
-                /*canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]*/
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
         ]
     }

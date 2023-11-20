@@ -13,7 +13,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { PedidoModel } from 'src/app/core/models/pedido.model';
-import { getDate, incluirHoraDate } from 'src/app/core/ultils/ultils';
+import { obterData, incluirHoraDate } from 'src/app/core/ultils/ultils';
 
 @Component({
   selector: 'app-lista-pedidos',
@@ -78,8 +78,8 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
       status: ['', [Validators.required]]
     });
     setTimeout(() => {
-      this.dtInicio = this.getDataAtualBrasilia();
-      this.dtFim = this.getDataAtualBrasilia();
+      this.dtInicio = obterData();
+      this.dtFim = obterData();
       this.carregarPedidos();
       this.carregarTipoPagamento();
       this.carregarFuncionarios();
@@ -131,14 +131,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     });
   }
 
-  getDataAtualBrasilia(): string {
-    const dataHoraObj = new Date();
-    const dia = String(dataHoraObj.getDate()).padStart(2, '0');
-    const mes = String(dataHoraObj.getMonth() + 1).padStart(2, '0');
-    const ano = dataHoraObj.getFullYear();
-    return `${ano}-${mes}-${dia}`;
-  }
-
   detalhes(item: any) {
     if (item) {
       const componentType = DetalhePedidoComponent;
@@ -165,10 +157,13 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
       this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == model.tipoPagamento);
       this.pedido.cliente = this.listaClientes.find(x => x.nome == model.cliente);
       this.pedido.valorTotal = super.stringToDecimal(model.valorTotal) ?? 0;
+      this.pedido.desconto = 0;
+      this.pedido.acrescimo = 0;
       this.pedido.status = model.status;
-      this.pedido.dataCadastro = incluirHoraDate(getDate());
+      this.pedido.dataCadastro = incluirHoraDate(obterData());
       this.pedido.usuario = this.usuario!;
       this.pedido.observacao = model.observacao;
+      this.pedido.produtos = [];
 
       this.service.criarPedido(this.pedido)
         .then(x => {

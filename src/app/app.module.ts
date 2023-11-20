@@ -24,6 +24,7 @@ import { NgxSpinnerModule } from "ngx-spinner";
 import { UsuarioGuard } from './core/services/guards/usuario.guard';
 import { FuncionarioService } from './core/services/funcionario.service';
 import { PedidoService } from './core/services/pedido.service';
+import { DespesaService } from './core/services/despesa.service';
 
 @NgModule({
   declarations: [
@@ -46,7 +47,7 @@ import { PedidoService } from './core/services/pedido.service';
     NgxSpinnerModule,
   ],
   providers: [
-    UsuarioGuard, FuncionarioService, PedidoService,
+    UsuarioGuard, FuncionarioService, PedidoService, DespesaService,
     EnderecoService, UsuarioService, LocalStore, ClienteService,
     ProdutoService, provideEnvironmentNgxMask()
   ],
