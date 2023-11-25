@@ -76,8 +76,8 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
         this.form.patchValue({
           observacao: x.observacao,
           tipoPagamento: x.tipoPagamento.id,
-          desconto: x.desconto,
-          acrescimo: x.acrescimo,
+          desconto: x.desconto ?? 0,
+          acrescimo: x.acrescimo ?? 0,
           dataCadastro: timeStampToDate(x.dataCadastro)
         });
       } else {

@@ -1,0 +1,16 @@
+<div class="container">
+    <div class="row mt-4">
+        <div class="col">
+            <div class="card shadow p-3 card-custom">
+                <h2 class="title">Despesa X Receita no ano de {{ano}}</h2>
+                <div class="card-body">
+                    <ngx-charts-bar-vertical-2d *ngIf="multi" [view]="view" [scheme]="colorScheme" [results]="multi"
+                        [gradient]="gradient" [xAxis]="showXAxis" [yAxis]="showYAxis" [legend]="showLegend"
+                        [showXAxisLabel]="showXAxisLabel" [showYAxisLabel]="showYAxisLabel" [xAxisLabel]="xAxisLabel"
+                        [yAxisLabel]="yAxisLabel" [legendTitle]="legendTitle">
+                    </ngx-charts-bar-vertical-2d>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

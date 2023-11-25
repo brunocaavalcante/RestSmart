@@ -7,7 +7,7 @@ import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { DespesaModel, StatusDespesaModel } from 'src/app/core/models/despesa.model';
 import { DespesaService } from 'src/app/core/services/despesa.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
-import { incluirHoraDate, timeStampToDate } from 'src/app/core/ultils/ultils';
+import { incluirHoraDate, obterData, timeStampToDate } from 'src/app/core/ultils/ultils';
 import { ValidaData } from 'src/app/core/validations/ultils.validation';
 import { TipoDespesaComponent } from '../tipo-despesa/tipo-despesa.component';
 
@@ -91,6 +91,10 @@ export class NovaDespesaComponent extends BaseComponent implements OnInit, After
           valorPago: x.valorPago,
           tipoPagamento: x.tipoPagamento.id,
           tipoDespesa: x.tipoDespesa.id
+        });
+      } else {
+        this.form.patchValue({
+          dataCadastro: obterData()
         });
       }
     });
