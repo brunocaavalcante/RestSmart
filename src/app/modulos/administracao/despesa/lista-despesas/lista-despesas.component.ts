@@ -9,6 +9,7 @@ import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.m
 import { DespesaService } from 'src/app/core/services/despesa.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { obterData } from 'src/app/core/ultils/ultils';
+import { DetalheDespesaComponent } from '../detalhe-despesa/detalhe-despesa.component';
 
 @Component({
   selector: 'app-lista-despesas',
@@ -40,8 +41,8 @@ export class ListaDespesasComponent extends BaseComponent implements OnInit, Aft
       this.dtInicio = obterData();
       this.dtFim = obterData();
       this.carregarDespesas();
-      this.spinner.hide();
-    })
+    });
+    this.spinner.hide();
   }
 
   ngAfterViewInit(): void {
@@ -72,11 +73,11 @@ export class ListaDespesasComponent extends BaseComponent implements OnInit, Aft
   }
 
   detalhes(item: any) {
-    /* if (item) {
-       const componentType = DetalheDespesaComponent;
-       const inputData = item;
-       this.openCustomDialog({ componentType, inputData });
-     }*/
+    if (item) {
+      const componentType = DetalheDespesaComponent;
+      const inputData = item;
+      this.openCustomDialog({ componentType, inputData }, '700px');
+    }
   }
 
   editar(item: any) {

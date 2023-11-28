@@ -1,0 +1,37 @@
+<div class="row p-3" style="max-width: 700px;">
+    <div class="col p-2 text-center">
+        <h2 class="mb-4">{{inputData?.titulo}}</h2>
+        <hr>
+        <div class="txt" *ngIf="inputData?.observacao">
+            <span>Observação da Despesa: {{inputData?.observacao}}</span>
+        </div>
+
+        <div class="txt">
+            <span>Tipo da Despesa: {{inputData?.tipoDespesa?.nome}}</span>
+        </div>
+
+        <div class="txt">
+            <span class="">Data da Despesa: {{inputData?.dataCadastro | timestampToDate}}</span>
+        </div>
+
+        <div class="txt" *ngIf="inputData?.dataVencimento">
+            <span class="">Data de Vencimento: {{inputData?.dataVencimento | timestampToDate}}</span>
+        </div>
+
+        <div class="txt" *ngIf="inputData?.tipoPagamento">
+            <span>Tipo de Pagameto: {{inputData?.tipoPagamento?.nome}}</span>
+        </div>
+
+        <div class="txt">
+            <span class="valor"> Valor pendente: {{formataValor(inputData?.valorTotal - inputData?.valorPago)}}</span>
+        </div>
+
+        <div class="txt"><span class="valor"> Valor pago: {{formataValor(inputData?.valorPago)}}</span> </div>
+
+        <div class="txt">
+            <span class="valor"> Valor total: {{formataValor(inputData?.valorTotal)}}</span>
+        </div>
+
+        <div class="txt"><span class="valor"> Status: {{inputData?.status}}</span></div>
+    </div>
+</div>

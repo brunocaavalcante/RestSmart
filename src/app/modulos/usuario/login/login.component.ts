@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, ViewChildren } from '@angular/core';
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { UsuarioService } from 'src/app/core/services/usuario.service';
@@ -17,7 +18,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   loginForm!: FormGroup;
 
-  constructor(router: Router, private fb: FormBuilder, private service: UsuarioService, store: LocalStore, dialog: MatDialog) {
+  constructor(router: Router, private fb: FormBuilder, private service: UsuarioService, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService) {
     super(router, store, dialog);
 
     this.validationMessages = {
@@ -45,6 +46,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
   }
 
   async login() {
+    this.spinner.show();
     if (this.loginForm.dirty && this.loginForm.valid) {
       try {
         const email = this.loginForm.get('email')?.value;
@@ -60,6 +62,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
         } else {
           this.openDialog('Atenção', 'Falha ao fazer login, tente noavamente!', DialogType.Aviso);
         }
+        this.spinner.hide();
       } catch (error) {
         console.error('Erro ao fazer login:', error);
         this.openDialog('Atenção', 'Erro ao fazer login, tente noavamente!', DialogType.Erro);

@@ -8,6 +8,7 @@ import { DespesaAppComponent } from './despesa.app.component';
 import { ListaDespesasComponent } from './lista-despesas/lista-despesas.component';
 import { NovaDespesaComponent } from './nova-despesa/nova-despesa.component';
 import { TipoDespesaComponent } from './tipo-despesa/tipo-despesa.component';
+import { DetalheDespesaComponent } from './detalhe-despesa/detalhe-despesa.component';
 
 
 
@@ -16,7 +17,8 @@ import { TipoDespesaComponent } from './tipo-despesa/tipo-despesa.component';
     DespesaAppComponent,
     ListaDespesasComponent,
     NovaDespesaComponent,
-    TipoDespesaComponent
+    TipoDespesaComponent,
+    DetalheDespesaComponent
   ],
   imports: [
     AngularMaterialModule,
