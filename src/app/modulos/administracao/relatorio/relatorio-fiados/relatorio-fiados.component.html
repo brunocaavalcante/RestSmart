@@ -1,0 +1,29 @@
+<div class="container">
+
+    <div class="row">
+        <div class="col">
+            <div class="card mt-4" id="card-1">
+                <div class="card-body">
+                    <h2 class="card-title">Dia Pagamento Fiados</h2>
+
+                    <div class="input-group mb-3">
+                        <input type="text" class="form-control" placeholder="Pesquisar cliente..."
+                            (input)="filterClients($event.target)">
+                    </div>
+
+                    <div style="height: 250px; overflow-y: scroll;">
+                        <ul class="list-group">
+                            <li class="list-group-item mb-2 me-2 d-flex justify-content-between align-items-center"
+                                *ngFor="let client of filteredItensCard1">
+                                <span>{{ client.nome }}</span>
+                                <span>{{ client.diaPagamento }}/{{ date }}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col"></div>
+    </div>
+
+</div>

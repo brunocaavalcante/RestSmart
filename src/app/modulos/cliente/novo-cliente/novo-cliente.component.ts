@@ -54,6 +54,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
       nome: ['', [Validators.required]],
       telefone: ['', [Validators.required, telefoneValidator]],
       telefoneAuxiliar: ['', [telefoneValidator]],
+      diaPagamento: ['', []],
       endereco: this.fb.group({
         logradouro: [{ value: '', disabled: true }, []],
         numero: ['', []],
@@ -79,6 +80,7 @@ export class NovoClienteComponent extends BaseComponent implements OnInit, After
             nome: this.cliente.nome,
             telefone: this.cliente.telefone,
             telefoneAuxiliar: this.cliente.telefoneAuxiliar,
+            diaPagamento: this.cliente.diaPagamento,
             endereco: {
               cep: this.cliente.endereco.cep,
               logradouro: this.cliente.endereco.logradouro,

@@ -4,6 +4,7 @@ import { RelatorioAppComponent } from "./ralatorio.app.component";
 import { HomeRelatorioComponent } from "./home-relatorio/home-relatorio.component";
 import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
 import { RelatorioDespesasComponent } from "./relatorio-despesas/relatorio-despesas.component";
+import { RelatorioFiadosComponent } from "./relatorio-fiados/relatorio-fiados.component";
 
 const router: Routes = [
     {
@@ -15,6 +16,10 @@ const router: Routes = [
             },
             {
                 path: 'relatorio-despesas', component: RelatorioDespesasComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
+            {
+                path: 'relatorio-fiados', component: RelatorioFiadosComponent,
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
         ]

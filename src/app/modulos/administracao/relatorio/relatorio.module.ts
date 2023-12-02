@@ -5,6 +5,7 @@ import { HomeRelatorioComponent } from './home-relatorio/home-relatorio.componen
 import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { FormsModule } from '@angular/forms';
 import { RelatorioDespesasComponent } from './relatorio-despesas/relatorio-despesas.component';
+import { RelatorioFiadosComponent } from './relatorio-fiados/relatorio-fiados.component';
 
 
 
@@ -12,7 +13,8 @@ import { RelatorioDespesasComponent } from './relatorio-despesas/relatorio-despe
   declarations: [
     RelatorioAppComponent,
     HomeRelatorioComponent,
-    RelatorioDespesasComponent
+    RelatorioDespesasComponent,
+    RelatorioFiadosComponent
   ],
   imports: [
     RelatorioRoutingModule,

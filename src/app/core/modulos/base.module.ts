@@ -8,6 +8,7 @@ import { TypeaheadModule } from 'ngx-bootstrap/typeahead';
 import { NgxSpinnerModule } from 'ngx-spinner';
 import { TimestampToDatePipe } from '../pipes/timestamp-to-date.pipe';
 import { OrderByPipe } from '../pipes/orderby.pipe';
+import { NumberOnlyDirective } from '../diretivas/number-only';
 
 
 const COMPONENTS = [
@@ -18,6 +19,10 @@ const PIPES = [
   TimestampToDatePipe,
   OrderByPipe
 ]
+
+const DIRETIVAS = [
+  NumberOnlyDirective
+];
 
 const MODULES = [
   CommonModule,
@@ -30,8 +35,8 @@ const MODULES = [
 ]
 
 @NgModule({
-  declarations: [COMPONENTS, PIPES],
+  declarations: [COMPONENTS, PIPES, DIRETIVAS],
   imports: [MODULES],
-  exports: [COMPONENTS, MODULES, PIPES]
+  exports: [COMPONENTS, MODULES, PIPES, DIRETIVAS]
 })
 export class BaseModule { }

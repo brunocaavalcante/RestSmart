@@ -15,21 +15,23 @@
             </div>
         </div>
 
-        <!--div class="col-3">
-            <div class="card shadow mt-4 me-3 card-custom" matTooltip="Pendente desenvolvimento">
-                <span class="material-symbols-outlined icon">passkey</span>
+        <div class="col-3">
+            <div class="card shadow mt-4 me-3 card-custom" [routerLink]="['/relatorio/relatorio-fiados']">
+                <span class="material-symbols-outlined icon">
+                    highlight_keyboard_focus
+                </span>
 
                 <div class="card-body">
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item text-center">
-                            <p class="card-text">Permissões de Usuário</p>
+                            <p class="card-text">Fiados rlatórios</p>
                         </li>
                     </ul>
                 </div>
             </div>
         </div>
 
-        <div class="col-3">
+        <!--div class="col-3">
             <div class="card shadow mt-4 me-3 card-custom" [routerLink]="['/administracao/funcionario']">
                 <span class="material-symbols-outlined icon">badge</span>
 

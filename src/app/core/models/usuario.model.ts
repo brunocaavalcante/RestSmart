@@ -13,4 +13,5 @@ export interface UsuarioModel {
     confirmarSenha: string;
     dataNascimento: Date;
     sexo: string;
+    diaPagamento: number;
 }
