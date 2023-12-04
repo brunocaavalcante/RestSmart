@@ -6,6 +6,7 @@ import { NgxChartsModule } from '@swimlane/ngx-charts';
 import { FormsModule } from '@angular/forms';
 import { RelatorioDespesasComponent } from './relatorio-despesas/relatorio-despesas.component';
 import { RelatorioFiadosComponent } from './relatorio-fiados/relatorio-fiados.component';
+import { BaseModule } from 'src/app/core/modulos/base.module';
 
 
 
@@ -20,6 +21,7 @@ import { RelatorioFiadosComponent } from './relatorio-fiados/relatorio-fiados.co
     RelatorioRoutingModule,
     FormsModule,
     NgxChartsModule,
+    BaseModule
   ]
 })
 export class RelatorioModule { }

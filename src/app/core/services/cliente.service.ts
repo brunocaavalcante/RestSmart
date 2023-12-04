@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
 import { BaseService } from "./base.service";
 import { AngularFirestore } from '@angular/fire/compat/firestore';
-import { UsuarioModel } from "../models/usuario.model";
 import { Observable, catchError, map } from "rxjs";
+import { ClienteModel } from "../models/cliente.model";
 
 @Injectable({ providedIn: 'root' })
 export class ClienteService extends BaseService {
@@ -10,12 +10,12 @@ export class ClienteService extends BaseService {
         super()
     }
 
-    obterCliente(id: string): Observable<UsuarioModel> {
+    obterCliente(id: string): Observable<ClienteModel> {
         return this.afs.doc(`clientes/${id}`).valueChanges()
             .pipe(
                 map((usuario) => {
                     if (usuario) {
-                        return usuario as UsuarioModel;
+                        return usuario as ClienteModel;
                     } else {
                         throw new Error('Usuário não encontrado');
                     }
@@ -24,12 +24,12 @@ export class ClienteService extends BaseService {
             );
     }
 
-    obterTodosClientes(): Observable<UsuarioModel[]> {
-        return this.afs.collection<UsuarioModel>('clientes').snapshotChanges()
+    obterTodosClientes(): Observable<ClienteModel[]> {
+        return this.afs.collection<ClienteModel>('clientes').snapshotChanges()
             .pipe(
                 map((actions) =>
                     actions.map((a) => {
-                        const data = a.payload.doc.data() as UsuarioModel;
+                        const data = a.payload.doc.data() as ClienteModel;
                         data.id = a.payload.doc.id;
                         return data;
                     })),
@@ -37,15 +37,15 @@ export class ClienteService extends BaseService {
             );
     }
 
-    atualizarCliente(user: UsuarioModel) {
+    atualizarCliente(user: ClienteModel) {
         return this.afs.collection('clientes').doc(user.id).update(user);
     }
 
-    criarCliente(user: UsuarioModel) {
+    criarCliente(user: ClienteModel) {
         return this.afs.collection(`clientes`).add(user);
     }
 
-    excluirCliente(user: UsuarioModel): Promise<void> {
+    excluirCliente(user: ClienteModel): Promise<void> {
         return this.afs.collection('clientes').doc(user.id).delete();
     }
 }

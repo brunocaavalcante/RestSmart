@@ -16,8 +16,15 @@ import { timeStampToDate } from 'src/app/core/ultils/ultils';
 export class RelatorioDespesasComponent extends BaseComponent implements OnInit {
   meses = ["", "Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 
-  vendas: any[] = [];
-  despesas: any[] = [];
+  vendas: any[] = Array.from({ length: 13 }, (_, index) => ({
+    mes: this.meses[index],
+    valor: 0
+  }));
+
+  despesas: any[] = Array.from({ length: 13 }, (_, index) => ({
+    mes: this.meses[index],
+    valor: 0
+  }));
 
   multi!: any[];
   view: [number, number] = [1200, 400];
@@ -75,7 +82,6 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
   }
 
   carregaVendas(lista: any) {
-    this.vendas = [];
     lista.forEach((x: any) => {
       var mes = timeStampToDate(x.dataCadastro).split('-');
 
@@ -98,7 +104,6 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
   }
 
   carregaDespesas(lista: any) {
-    this.despesas = [];
     lista.forEach((x: any) => {
       var mes = timeStampToDate(x.dataCadastro).split('-');
 

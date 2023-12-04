@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
-import { UsuarioModel } from 'src/app/core/models/usuario.model';
+import { ClienteModel } from 'src/app/core/models/cliente.model';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { EnderecoService } from 'src/app/core/services/endereco.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -19,7 +19,7 @@ import { cepValidator, telefoneValidator } from 'src/app/core/validations/ultils
 export class NovoClienteComponent extends BaseComponent implements OnInit, AfterViewInit {
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   usuarioForm!: FormGroup;
-  cliente!: UsuarioModel;
+  cliente!: ClienteModel;
   @Input() inputData: any;
 
   editar: boolean = false;

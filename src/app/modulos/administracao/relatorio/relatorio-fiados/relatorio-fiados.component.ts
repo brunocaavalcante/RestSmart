@@ -1,36 +1,85 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { Router } from '@angular/router';
+import { NgxSpinnerService } from 'ngx-spinner';
+import { BaseComponent } from 'src/app/core/components/base.component';
 import { ClienteService } from 'src/app/core/services/cliente.service';
+import { PedidoService } from 'src/app/core/services/pedido.service';
+import { LocalStore } from 'src/app/core/stores/local.store';
 
 @Component({
   selector: 'app-relatorio-fiados',
   templateUrl: './relatorio-fiados.component.html',
   styleUrls: ['./relatorio-fiados.component.css']
 })
-export class RelatorioFiadosComponent implements OnInit {
+export class RelatorioFiadosComponent extends BaseComponent implements OnInit {
+  clientes: any[] = [];
   itensCard1: any[] = [];
   date: string = "";
   filteredItensCard1: any[] = [];
 
-  constructor(private clienteService: ClienteService) { }
+  pedidosPendentes: any[] = [];
+  filterPedidosPendentes: any[] = [];
+
+  constructor(
+    route: Router,
+    store: LocalStore,
+    dialog: MatDialog,
+    private clienteService: ClienteService,
+    private pedidoService: PedidoService,
+    private spinner: NgxSpinnerService
+  ) {
+    super(route, store, dialog);
+  }
 
   ngOnInit(): void {
+    this.spinner.show();
     this.date = this.formatDate(new Date());
     this.obterClientes();
+    this.obterPedidosPendentes();
   }
 
   obterClientes() {
-    this.clienteService.obterTodosClientes().subscribe(clients => {
-      this.itensCard1 = clients
-        .filter(client => client.diaPagamento && client.diaPagamento > 0)
-        .sort((a, b) => a.diaPagamento - b.diaPagamento);
+    this.store.getData('clientes').subscribe((value: any) => {
+      if (value) {
+        this.clientes = value;
 
-      this.filteredItensCard1 = this.itensCard1;
+        this.itensCard1 = value
+          .filter((client: any) => client.diaPagamento && client.diaPagamento > 0)
+          .sort((a: any, b: any) => a.diaPagamento - b.diaPagamento);
+
+        this.filteredItensCard1 = this.itensCard1;
+        this.spinner.hide();
+      } else {
+        this.clienteService.obterTodosClientes().subscribe(clients => {
+          this.store.setData('clientes', clients);
+          this.spinner.hide();
+        });
+      }
     });
   }
 
   filterClients(searchTerm: any): void {
     this.filteredItensCard1 = this.itensCard1.filter(client =>
       client.nome.toLowerCase().includes(searchTerm.value.toLowerCase())
+    );
+  }
+
+  obterPedidosPendentes() {
+    this.store.getData('pedidos-pendentes').subscribe(x => {
+      if (x) {
+        this.pedidosPendentes = this.pedidoService.getPedidosAgrupadosPorCliente(x);
+        this.filterPedidosPendentes = this.pedidosPendentes;
+      } else {
+        console.log('consultou serviço');
+        this.pedidoService.obterPedidosPendentes().subscribe(x => this.store.setData('pedidos-pendentes', x));
+      }
+    })
+  }
+
+  filterFiados(searchTerm: any): void {
+    this.filterPedidosPendentes = this.pedidosPendentes.filter(pedido =>
+      pedido.cliente.toLowerCase().includes(searchTerm.value.toLowerCase())
     );
   }
 
