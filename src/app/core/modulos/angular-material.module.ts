@@ -15,6 +15,9 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatStepperModule } from '@angular/material/stepper';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatTabsModule } from '@angular/material/tabs';
+
 
 const MODULES = [
     MatCheckboxModule,
@@ -32,7 +35,10 @@ const MODULES = [
     MatMenuModule,
     MatDialogModule,
     MatBadgeModule,
-    MatStepperModule
+    MatStepperModule,
+    MatInputModule,
+    MatFormFieldModule,
+    MatTabsModule
 ];
 
 @NgModule({

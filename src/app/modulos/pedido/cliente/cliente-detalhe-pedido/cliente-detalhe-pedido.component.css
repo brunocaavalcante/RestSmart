@@ -1,0 +1,10 @@
+img {
+    height: 100px;
+    width: 100px;
+}
+
+.scrollable-list {
+    height: 82vh;
+    overflow-y: auto;
+    caret-color: antiquewhite;
+}

@@ -9,9 +9,13 @@ import { ProdutoModule } from '../produto/produto.module';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 import { ListaPedidosComponent } from './lista-pedidos/lista-pedidos.component';
 import { DetalhePedidoComponent } from './detalhe-pedido/detalhe-pedido.component';
+import { ClienteNovoPedidoComponent } from './cliente/cliente-novo-pedido/cliente-novo-pedido.component';
+import { ClienteInfoPedidoComponent } from './cliente/cliente-info-pedido/cliente-info-pedido.component';
+import { ClienteDetalhePedidoComponent } from './cliente/cliente-detalhe-pedido/cliente-detalhe-pedido.component';
+import { ResumoPedidoComponent } from './cliente/resumo-pedido/resumo-pedido.component';
 
 @NgModule({
-  declarations: [PedidoAppComponent, NovoPedidoComponent, ListaPedidosComponent, DetalhePedidoComponent],
+  declarations: [PedidoAppComponent, NovoPedidoComponent, ListaPedidosComponent, DetalhePedidoComponent, ClienteNovoPedidoComponent, ClienteInfoPedidoComponent, ClienteDetalhePedidoComponent, ResumoPedidoComponent],
   imports: [
     CommonModule,
     PedidoRoutingModule,

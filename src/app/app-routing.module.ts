@@ -1,11 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './modulos/navegacao/home/home.component';
+import { UsuarioGuard } from './core/services/guards/usuario.guard';
 
 const routes: Routes = [
   {
     path: '',
-    component: HomeComponent
+    component: HomeComponent,
+    canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
   },
   {
     path: 'usuario',

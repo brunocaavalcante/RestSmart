@@ -1,0 +1,56 @@
+<!-- formulario-pedido.component.html -->
+<div class="container mt-5">
+    <form novalidate (ngSubmit)="proximo()" [formGroup]="form">
+        <div class="form-group mb-4">
+            <label for="nome" class="font-weight-bold mb-1 ms-1">Nome:</label>
+            <input type="text" class="form-control" id="nome" placeholder="Digite seu nome" required
+                formControlName="nome" style="font-size: 16px;" [ngClass]="{ 'is-invalid': displayMessage['nome'] }">
+            <span class="text-danger" *ngIf="displayMessage['nome']">
+                <p [innerHTML]="displayMessage['nome']"></p>
+            </span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="telefone" class="font-weight-bold mb-1 ms-1">Telefone para Contato:</label>
+            <input type="tel" class="form-control" id="telefone" placeholder="Digite seu telefone"
+                [ngClass]="{ 'is-invalid': displayMessage['telefone'] }" formControlName="telefone"
+                mask="(00) 00000-0000||(00) 0000-0000" style="font-size: 16px;">
+            <span class="text-danger" *ngIf="displayMessage['telefone']">
+                <p [innerHTML]="displayMessage['telefone']"></p>
+            </span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="endereco" class="font-weight-bold mb-1 ms-1">Endereço (Rua e Número):</label>
+            <input type="text" class="form-control" id="endereco" placeholder="Digite seu endereço" required
+                [ngClass]="{ 'is-invalid': displayMessage['rua'] }" formControlName="rua" style="font-size: 16px;">
+            <span class="text-danger" *ngIf="displayMessage['rua']">
+                <p [innerHTML]="displayMessage['rua']"></p>
+            </span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="formaPagamento" class="font-weight-bold mb-1 ms-1">Forma de Pagamento:</label>
+            <select class="form-control" id="formaPagamento" style="font-size: 16px;" formControlName="tipoPagamento"
+                [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }">
+                <option value="">Selecione</option>
+                <option *ngFor="let item of tipoPagamentos" value="{{item.id}}">{{item.nome}}</option>
+            </select>
+            <span class="text-danger" *ngIf="displayMessage['tipoPagamento']">
+                <p [innerHTML]="displayMessage['tipoPagamento']"></p>
+            </span>
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="observacoes" class="font-weight-bold mb-1 ms-1">Observações:</label>
+            <textarea class="form-control" id="observacoes" rows="3" placeholder="Digite suas observações"
+                formControlName="observacao" style="font-size: 16px;"></textarea>
+        </div>
+
+        <div class="row justify-content-end mb-4">
+            <button type="button" class="btn col btn-danger m-3" [routerLink]="['/pedido/detalhe']">Voltar</button>
+            <button type="submit" class="btn col d-azul m-3" style="color:white" (click)="proximo()"
+                [disabled]="!form.valid">Próximo</button>
+        </div>
+    </form>
+</div>

@@ -11,7 +11,7 @@ export class UsuarioGuard implements CanLoad, CanActivate {
     private isUserAuthenticated(): Promise<boolean> {
         return this.store.getData('user')
             .pipe(take(1)).toPromise()
-            .then(user => !!user); // Verifique se o usuário existe (ou seja, se está autenticado).
+            .then(user => !!user);
     }
 
     async canLoad(): Promise<boolean> {

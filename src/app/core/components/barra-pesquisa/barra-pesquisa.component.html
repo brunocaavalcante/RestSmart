@@ -1,7 +1,7 @@
 <div class="row p-0 position-relative mt-2 mb-2">
     <div class="col">
         <input type="text" [(ngModel)]="selectedItem" [typeahead]="itens" placeholder="{{placeholder}}" maxlength="100"
-            class="form-control barra" (keyup.enter)="pesquisar()" />
+            class="form-control barra" (keyup.enter)="pesquisar()" (keyup)="keyPress($event)" />
     </div>
     <div *ngIf="showBtn" class="col-1">
         <button mat-fab class="btn-pesquisa-icon" (click)="pesquisar()">

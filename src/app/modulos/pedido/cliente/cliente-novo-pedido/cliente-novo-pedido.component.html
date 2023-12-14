@@ -1,0 +1,34 @@
+<div class="container">
+
+    <app-barra-pesquisa (keyPressPesquisa)="applyFilter($event)" [showBtn]="false"
+        [placeholder]="'Pesquisar nome do produto'"></app-barra-pesquisa>
+
+    <div class="scrollable-list">
+        <div class="row">
+            <div *ngFor="let product of filteredProducts" class="col-md-4 mb-3">
+                <div class="card p-2">
+                    <div class="row no-gutters">
+                        <div class="col-4">
+                            <img class="card-img align-center" [src]="product.urlImagem" alt="Imagem do Produto">
+                        </div>
+                        <div class="col">
+                            <div class="card-body">
+                                <h3 class="card-title">{{ product.nome }}</h3>
+                                <p class="card-text">{{ product.descricao }}</p>
+                                <p class="card-text">Valor: {{ formataValor(product.valorVenda) }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" (click)="adicionarItemPedido(product)">Adicionar ao Pedido</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fab-container">
+        <button (click)="irParaInfoCliente()" mat-fab [matBadge]="pedido?.produtos?.length ?? 0" matTooltip="Ver Pedido"
+            matBadgeColor="warn" color="accent">
+            <mat-icon>shopping_cart</mat-icon>
+        </button>
+    </div>
+</div>

@@ -22,10 +22,17 @@ export class BarraPesquisaComponent {
   @Output()
   pesquisaRealizada = new EventEmitter<any>();
 
+  @Output()
+  keyPressPesquisa = new EventEmitter<any>();
+
   selectedItem: string = '';
 
   pesquisar() {
     this.pesquisaRealizada.emit(this.selectedItem);
     this.selectedItem = '';
+  }
+
+  keyPress(event: any) {
+    this.keyPressPesquisa.emit(event.target.value);
   }
 }

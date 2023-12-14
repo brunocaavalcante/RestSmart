@@ -4,6 +4,10 @@ import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
 import { PedidoAppComponent } from "./pedido.app.component";
 import { NovoPedidoComponent } from "./novo-pedido/novo-pedido.component";
 import { ListaPedidosComponent } from "./lista-pedidos/lista-pedidos.component";
+import { ClienteNovoPedidoComponent } from "./cliente/cliente-novo-pedido/cliente-novo-pedido.component";
+import { ClienteInfoPedidoComponent } from "./cliente/cliente-info-pedido/cliente-info-pedido.component";
+import { ClienteDetalhePedidoComponent } from "./cliente/cliente-detalhe-pedido/cliente-detalhe-pedido.component";
+import { ResumoPedidoComponent } from "./cliente/resumo-pedido/resumo-pedido.component";
 
 const router: Routes = [
     {
@@ -17,6 +21,10 @@ const router: Routes = [
                 path: 'cadastro', component: NovoPedidoComponent,
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
+            { path: 'novo', component: ClienteNovoPedidoComponent },
+            { path: 'cliente', component: ClienteInfoPedidoComponent },
+            { path: 'detalhe', component: ClienteDetalhePedidoComponent },
+            { path: 'resumo', component: ResumoPedidoComponent },
         ]
     }
 ]

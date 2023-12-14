@@ -37,6 +37,21 @@ export class ClienteService extends BaseService {
             );
     }
 
+    obterClientePorTelefone(telefone: string): Observable<ClienteModel[]> {
+        return this.afs.collection<ClienteModel>('clientes', (ref) =>
+            ref.where('telefone', '==', telefone))
+            .snapshotChanges()
+            .pipe(
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as ClienteModel;
+                        data.id = a.payload.doc.id;
+                        return data;
+                    })),
+                catchError(super.serviceError)
+            );
+    }
+
     atualizarCliente(user: ClienteModel) {
         return this.afs.collection('clientes').doc(user.id).update(user);
     }

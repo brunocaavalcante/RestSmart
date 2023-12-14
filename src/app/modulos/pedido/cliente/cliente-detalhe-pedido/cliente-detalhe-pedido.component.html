@@ -1,0 +1,36 @@
+<div class="scrollable-list p-2">
+    <div class="row mt-4" *ngIf="pedido?.produtos?.length > 0">
+        <h2>Itens Selecionados:</h2>
+
+        <div *ngFor="let item of pedido?.produtos; let i = index" class="col-md-4 mb-3">
+            <div class="card p-2 position-relative">
+                <span class="material-symbols-outlined icon-close position-absolute top-0 end-0 p-2"
+                    (click)="removerItemPedido(i)" matTooltip="Remover item">
+                    close
+                </span>
+                <div class="row no-gutters">
+                    <div class="col-4">
+                        <img class="card-img align-center" [src]="item.urlImagem" alt="Imagem do Produto">
+                        <button class="btn btn-light" (click)="decrementarQuantidade(i)"><b>-</b></button>
+                        <span class="ms-2 me-2">{{ item.qtd }}</span>
+                        <button class="btn btn-light " (click)="incrementarQuantidade(i)"><b>+</b></button>
+                    </div>
+                    <div class="col">
+                        <div class="card-body">
+                            <h2 class="card-title">{{ item.nome }}</h2>
+                            <p class="card-text">{{ item.descricao }}</p>
+                            <p class="card-text">Valor: {{ formataValor(item.valorVenda) }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h1 *ngIf="!pedido || pedido?.produtos?.length == 0" class="align-center mt-5">Adicione um item ao pedido!</h1>
+</div>
+
+<div class="row justify-content-end">
+    <button type="button" class="btn col btn-danger m-3" [routerLink]="['/pedido/novo']">Voltar</button>
+    <button type="button" class="btn col d-azul m-3" style="color:white" (click)="proximo()"
+        [disabled]="!pedido || pedido?.produtos?.length == 0">Próximo</button>
+</div>

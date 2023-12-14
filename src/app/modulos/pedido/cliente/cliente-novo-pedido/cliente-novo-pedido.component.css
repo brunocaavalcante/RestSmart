@@ -1,0 +1,21 @@
+.fab-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.search-bar {
+    width: 100%;
+}
+
+.scrollable-list {
+    max-height: 80vh;
+    overflow-y: auto;
+    caret-color: antiquewhite;
+}
+
+img {
+    height: 100px;
+    width: 100px;
+}
