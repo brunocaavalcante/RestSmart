@@ -18,8 +18,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
   listaTipoPagemento: any[] = [];
   lista: any[] = [];
 
-  constructor(private serviceCategoria: ProdutoService, private pedidoService: PedidoService, route: Router, store: LocalStore, dialog: MatDialog,
-    private spinner: NgxSpinnerService) {
+  constructor(private serviceCategoria: ProdutoService, private pedidoService: PedidoService, route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService) {
     super(route, store, dialog);
   }
 

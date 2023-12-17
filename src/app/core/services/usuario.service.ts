@@ -11,13 +11,9 @@ export class UsuarioService extends BaseService {
         super()
     }
 
-    async login(email: string, senha: string): Promise<string> {
+    login(email: string, senha: string): Promise<any> {
         try {
-            const result = await this.afAuth.signInWithEmailAndPassword(email, senha);
-            if (result.user) return result.user.uid;
-
-            return "";
-
+            return this.afAuth.signInWithEmailAndPassword(email, senha);
         } catch (error) {
             console.error('Erro ao fazer login:', error);
             throw error;
@@ -73,4 +69,12 @@ export class UsuarioService extends BaseService {
         return this.afs.collection('users').doc(item.id).update(item);
     }
 
+    logout(): Promise<void> {
+        try {
+            return this.afAuth.signOut();
+        } catch (error) {
+            console.error('Erro ao fazer logout:', error);
+            throw error;
+        }
+    }
 }

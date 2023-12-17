@@ -7,20 +7,18 @@
         </button>
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
             <ul class="navbar-nav">
-                <li class="nav-item">
-                    <a class="nav-link text-white" [routerLink]="['/']">Pratos</a>
-                </li>
+
                 <li class="nav-item">
                     <a class="nav-link text-white" [routerLink]="['/']">Sobre nós</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-white" [routerLink]="['/']">Promoções</a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link text-white" [routerLink]="['/']">Feedback</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white" [routerLink]="'/usuario/login'">Login</a>
+                    <a class="nav-link text-white" *ngIf="!usuario" [routerLink]="'/usuario/login'">Login</a>
+                    <span class="material-symbols-outlined icon" matTooltip="Sair" *ngIf="usuario" (click)="logout()">
+                        logout
+                    </span>
                 </li>
             </ul>
         </div>

@@ -45,24 +45,24 @@ export class LoginComponent extends BaseComponent implements OnInit {
     super.configurarValidacaoFormularioBase(this.formInputElements, this.loginForm)
   }
 
-  async login() {
+  login() {
     this.spinner.show();
     if (this.loginForm.dirty && this.loginForm.valid) {
       try {
         const email = this.loginForm.get('email')?.value;
         const senha = this.loginForm.get('senha')?.value;
-        const id = await this.service.login(email, senha);
+        this.service.login(email, senha).then(result => {
+          if (result.user) {
+            this.service.obterUsuario(result.user.uid).subscribe(data => {
+              this.store.setData('user', data);
+              this.router.navigate(['/']);
+            });
 
-        if (id != "") {
-          this.service.obterUsuario(id).subscribe(data => {
-            this.store.setData('user', data);
-            this.router.navigate(['/']);
-          });
-
-        } else {
-          this.openDialog('Atenção', 'Falha ao fazer login, tente noavamente!', DialogType.Aviso);
-        }
-        this.spinner.hide();
+          } else {
+            this.openDialog('Atenção', 'Falha ao fazer login, tente novamente!', DialogType.Aviso);
+          }
+          this.spinner.hide();
+        });
       } catch (error) {
         console.error('Erro ao fazer login:', error);
         this.openDialog('Atenção', 'Erro ao fazer login, tente noavamente!', DialogType.Erro);

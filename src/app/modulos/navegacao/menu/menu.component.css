@@ -2,3 +2,10 @@
     background-color: var(--d-azul);
     padding: 20px;
 }
+
+.icon {
+    cursor: pointer;
+    color: whitesmoke;
+    margin-left: 5px;
+    margin-top: 5px;
+}
