@@ -4,6 +4,7 @@ import { ProdutoAppComponent } from "./produto.app.component";
 import { NovoProdutoComponent } from "./novo-produto/novo-produto.component";
 import { ListaProdutosComponent } from "./lista-produtos/lista-produtos.component";
 import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
+import { CardapioDiaComponent } from "./cardapio-dia/cardapio-dia.component";
 
 const router: Routes = [
     {
@@ -15,6 +16,10 @@ const router: Routes = [
             },
             {
                 path: 'cadastro', component: NovoProdutoComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
+            {
+                path: 'cardapio-do-dia', component: CardapioDiaComponent,
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
         ]

@@ -9,9 +9,10 @@ import { NovaCategoriaProdutoComponent } from './nova-categoria-produto/nova-cat
 import { ListaProdutosComponent } from './lista-produtos/lista-produtos.component';
 import { BaseModule } from 'src/app/core/modulos/base.module';
 import { DetalheProdutoComponent } from './detalhe-produto/detalhe-produto.component';
+import { CardapioDiaComponent } from './cardapio-dia/cardapio-dia.component';
 
 @NgModule({
-  declarations: [ProdutoAppComponent, NovoProdutoComponent, NovaCategoriaProdutoComponent, ListaProdutosComponent, DetalheProdutoComponent],
+  declarations: [ProdutoAppComponent, NovoProdutoComponent, NovaCategoriaProdutoComponent, ListaProdutosComponent, DetalheProdutoComponent, CardapioDiaComponent],
   imports: [
     CommonModule,
     ProdutoRoutingModule,

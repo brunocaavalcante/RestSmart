@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { StatusPedidoModel } from 'src/app/core/models/pedido.model';
+import { ClienteService } from 'src/app/core/services/cliente.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { incluirHoraDate, obterData } from 'src/app/core/ultils/ultils';
@@ -16,7 +17,7 @@ import { incluirHoraDate, obterData } from 'src/app/core/ultils/ultils';
 export class ResumoPedidoComponent extends BaseComponent implements OnInit {
   pedido!: any;
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: PedidoService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: PedidoService, private clienteService: ClienteService) {
     super(route, store, dialog);
   }
 
@@ -42,7 +43,6 @@ export class ResumoPedidoComponent extends BaseComponent implements OnInit {
         this.pedido.valorTotal += item.valorVenda * item.qtd;
       });
     }
-
     this.pedido.valorTotal = this.pedido.valorTotal - (this.pedido.desconto ?? 0);
     this.pedido.valorTotal = this.pedido.valorTotal + (this.pedido.acrescimo ?? 0);
     return this.pedido.valorTotal;
@@ -52,6 +52,13 @@ export class ResumoPedidoComponent extends BaseComponent implements OnInit {
     if (this.pedido) {
       this.pedido.dataCadastro = incluirHoraDate(obterData());
       this.pedido.status = StatusPedidoModel.pendente;
+
+      this.clienteService.obterClientePorTelefone(this.pedido.cliente.telefone).subscribe(x => {
+        if (!x || x.length == 0) {
+          this.clienteService.criarCliente(this.pedido.cliente).then(x => {
+          });
+        }
+      });
 
       this.service.criarPedido(this.pedido)
         .then(x => {

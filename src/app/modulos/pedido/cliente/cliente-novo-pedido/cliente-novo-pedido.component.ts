@@ -38,17 +38,9 @@ export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit 
   }
 
   obterProdutos() {
-    this.store.getData('produtos').subscribe(x => {
-      if (x) {
-        this.products = x;
-        this.filteredProducts = this.products;
-      } else {
-        this.produtoService.obterTodosProdutos().subscribe(x => {
-          this.store.setData('produtos', x);
-          this.products = x;
-          this.filteredProducts = this.products;
-        });
-      }
+    this.produtoService.obterProdutosCardapioDia().subscribe(x => {
+      this.products = x;
+      this.filteredProducts = this.products;
     });
   }
 

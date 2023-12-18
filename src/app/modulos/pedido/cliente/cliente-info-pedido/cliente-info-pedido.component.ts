@@ -3,7 +3,6 @@ import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/fo
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
-import { ClienteService } from 'src/app/core/services/cliente.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { telefoneValidator } from 'src/app/core/validations/ultils.validation';
@@ -19,7 +18,7 @@ export class ClienteInfoPedidoComponent extends BaseComponent implements OnInit,
   pedido!: any;
   tipoPagamentos: any[] = [];
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private fb: FormBuilder, private pedidoService: PedidoService, private clienteService: ClienteService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private fb: FormBuilder, private pedidoService: PedidoService) {
     super(route, store, dialog);
 
     this.validationMessages = {
@@ -87,28 +86,15 @@ export class ClienteInfoPedidoComponent extends BaseComponent implements OnInit,
       var item = this.form.value;
       this.pedido.tipoPagamento = this.tipoPagamentos.find(x => x.id == item.tipoPagamento);
       this.pedido.observacao = item.observacao;
-
-      this.clienteService.obterClientePorTelefone(item.telefone).subscribe(x => {
-        if (x && x.length > 0) {
-          this.pedido.cliente = x[0];
-          this.pedido.cliente.nome = item.nome;
-          this.pedido.cliente.endereco.logradouro = item.rua;
-          this.store.setData('pedido-cliente', this.pedido);
-          this.redirecionarPara('/pedido/resumo');
-        } else {
-          this.pedido.cliente = {
-            nome: item.nome,
-            telefone: item.telefone,
-            endereco: {
-              logradouro: item.rua
-            }
-          }
-          this.clienteService.criarCliente(this.pedido.cliente).then(x => {
-            this.store.setData('pedido-cliente', this.pedido);
-            this.redirecionarPara('/pedido/resumo');
-          });
+      this.pedido.cliente = {
+        nome: item.nome,
+        telefone: item.telefone,
+        endereco: {
+          logradouro: item.rua
         }
-      });
+      }
+      this.store.setData('pedido-cliente', this.pedido);
+      this.redirecionarPara('/pedido/resumo');
     }
   }
 }
