@@ -178,6 +178,10 @@
                             <span class="material-symbols-outlined"> more_vert </span>
                         </button>
                         <mat-menu #menu="matMenu" xPosition="after">
+                            <button mat-menu-item (click)="imprimir(item)">
+                                <span class="material-symbols-outlined icon">print</span>
+                                <span>Imprimir</span>
+                            </button>
                             <button mat-menu-item (click)="detalhes(item)">
                                 <span class="material-symbols-outlined icon"> visibility</span>
                                 <span>Detalhes</span>
@@ -204,4 +208,82 @@
             </div>
         </div>
     </form>
+</div>
+
+<div class="card" #pedidoPrint *ngIf="inputData">
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
+                <!-- Informações do Cliente -->
+                <div class="mb-4">
+                    <span>CLIENTE</span>
+                    <hr>
+
+                    <div class="row mb-2">
+                        <div class="col">
+                            <span>Nome: {{inputData.cliente.nome}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col">
+                            <span>Telefone: {{inputData.cliente.telefone | mask: '(00) 00000-0000'}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col"><span>Endereço: {{inputData?.cliente?.endereco.logradouro}}</span></div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col"><span>Observação: {{inputData.observacao}}</span></div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col">
+                            <span style="margin-right: 15px;">Data: </span>
+                            <span>{{inputData?.dataCadastro | timestampToDate}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <br>
+                <div class="mb-4 mt-4">
+                    <span>PRODUTOS</span>
+                    <hr>
+                    <div class="row" *ngFor="let item of inputData.produtos">
+                        <div class="col">
+                            <span style="margin-right: 5px;">{{item.nome}}</span>
+                            <span style="margin-right: 5px;">({{item.qtd}})</span>
+                            <span>{{formataValor(item.valorVenda)}}</span>
+                        </div>
+                    </div>
+                    <div class="row mt-2" *ngIf="inputData?.desconto">
+                        <div class="col">
+                            <span style="margin-right: 15px;">Desconto:</span>
+                            <span>{{formataValor(inputData?.desconto)}}</span>
+                        </div>
+                    </div>
+                    <div class="row mt-2" *ngIf="inputData?.acrescimo">
+                        <div class="col">
+                            <span style="margin-right: 15px;">Acrescimo:</span>
+                            <span>{{formataValor(inputData?.acrescimo)}}</span>
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col">
+                            <span style="margin-right: 15px;">Total:</span>
+                            <span>{{formataValor(inputData.valorTotal)}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalhes do Pedido -->
+                <div class="mb-2 mt-4">
+                    <div class="row">
+                        <div class="col">
+                            <span style="margin-right: 10px;">Forma de pagamento:</span>
+                            <span>{{inputData.tipoPagamento.nome}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

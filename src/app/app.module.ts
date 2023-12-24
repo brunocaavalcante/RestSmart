@@ -25,6 +25,7 @@ import { UsuarioGuard } from './core/services/guards/usuario.guard';
 import { FuncionarioService } from './core/services/funcionario.service';
 import { PedidoService } from './core/services/pedido.service';
 import { DespesaService } from './core/services/despesa.service';
+import { PrintService } from './core/services/print.service';
 
 @NgModule({
   declarations: [
@@ -48,7 +49,7 @@ import { DespesaService } from './core/services/despesa.service';
   ],
   providers: [
     UsuarioGuard, FuncionarioService, PedidoService, DespesaService,
-    EnderecoService, UsuarioService, LocalStore, ClienteService,
+    EnderecoService, UsuarioService, LocalStore, ClienteService, PrintService,
     ProdutoService, provideEnvironmentNgxMask()
   ],
   bootstrap: [AppComponent],

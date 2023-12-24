@@ -1,81 +1,69 @@
-<div class="container">
-    <div class="row">
-        <h2 class="col" mat-dialog-title>Detalhes do pedido</h2>
-        <div class="col-1 me-3">
-            <button mat-icon-button (click)="closeDialog()" matTooltip="Fechar"><mat-icon>close</mat-icon></button>
-        </div>
+<div class="card" *ngIf="inputData">
+    <div class="card-header">
+        <h2 class="text-center">Confirmação do Pedido</h2>
     </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col">
 
-    <div mat-dialog-content class="mb-5">
-        <!-----------------------------------Cliente--------------------------------------------->
-        <h2>Cliente:</h2>
-        <div *ngIf="inputData?.cliente">
-            <div class="row row-custom mb-2 p-3">
-                <div class="col">
-                    <b>Nome:</b> {{inputData?.cliente.nome}}<br>
-                    <b>Telefone:</b> {{inputData?.cliente.telefone | mask: '(00) 00000-0000'}}<br>
-                    <b>CEP:</b> {{inputData?.cliente?.endereco.cep | mask: "00000-000"}}<br>
-                    <b>Bairro:</b> {{inputData?.cliente?.endereco.bairro}}<br>
-                    <b>Rua:</b> {{inputData?.cliente?.endereco.logradouro}}<br>
-                    <b>Nº:</b> {{inputData?.cliente?.endereco.numero}}<br>
-                    <b>Complemento:</b> {{inputData?.cliente?.endereco.complemento}}<br>
-                </div>
-                <div class="col-2">
-                    <span class="material-symbols-outlined icon-map align-center"
-                        (click)="abrirGoogleMaps(inputData?.cliente.endereco.logradouro,inputData?.cliente.endereco.numero);"
-                        matTooltip="Abrir no google maps">travel_explore</span>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <!-----------------------------------itens----------------------------------------------->
-        <h2>itens:</h2>
-        <div class="m-4">
-            <div class="row mt-3" *ngFor="let item of inputData?.produtos; let i = index">
-                <div class="col align-center">
-                    <b class="title">{{item.nome}}</b>
-                </div>
-                <div class="col-1 align-center">
-                    <span class="ms-2 me-2">{{ item.qtd }}</span>
-                </div>
-                <div class="col-3 p-0 align-center">
-                    <span class="me-2">{{ formataValor(item.valorVenda) }}</span>
-                </div>
-            </div>
-        </div>
-        <hr>
-        <!-----------------------------------Entregador------------------------------------------>
-        <div *ngIf="inputData?.entregador">
-            <h2>Entregador:</h2>
-            <div class="m-4">
-                <div class="row row-custom p-2 mt-3" *ngIf="inputData?.entregador">
-                    <div class="col-2 align-center">
-                        <img *ngIf="inputData?.entregador?.photo" src="{{inputData?.entregador?.photo}}"
-                            class="img rounded-circle" />
+                <!-- Informações do Cliente -->
+                <div class="mb-4">
+                    <h4 class="mb-3 title">Informações do Cliente</h4>
+
+                    <div class="row mb-2">
+                        <div class="col">
+                            <span>Nome: {{inputData.cliente.nome}}</span>
+                        </div>
                     </div>
-                    <div class="col align-center">
-                        <b class="title mt-2">{{inputData?.entregador?.nome}}</b>
+                    <div class="row mb-2">
+                        <div class="col">
+                            <span>Telefone: {{inputData.cliente.telefone | mask: '(00) 00000-0000'}}</span>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col"><span>Endereço: {{inputData?.cliente?.endereco.logradouro}}</span></div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col"><span>Observação: {{inputData.observacao}}</span></div>
                     </div>
                 </div>
+
+                <!-- Detalhes do Pedido -->
+                <div class="mb-4">
+                    <h4 class="mb-3 title">Detalhes do Pedido</h4>
+                    <div class="row mb-2">
+                        <div class="col"> <span>Data: </span></div>
+                        <div class="col-5">
+                            {{inputData?.dataCadastro | timestampToDate}}
+                        </div>
+                    </div>
+                    <div class="row" *ngFor="let item of inputData.produtos">
+                        <div class="col"><span>{{item.nome}}</span></div>
+                        <div class="col-1"><span>{{item.qtd}}</span></div>
+                        <div class="col-4"><span>{{formataValor(item.valorVenda)}}</span></div>
+                    </div>
+                    <div class="row mt-2" *ngIf="inputData?.desconto">
+                        <div class="col">Desconto:</div>
+                        <div class="col-4">{{formataValor(inputData?.desconto)}}</div>
+                    </div>
+                    <div class="row mt-2" *ngIf="inputData?.acrescimo">
+                        <div class="col">Acrescimo:</div>
+                        <div class="col-4">{{formataValor(inputData?.acrescimo)}}</div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col"><span>Total</span></div>
+                        <div class="col-4"><span>{{formataValor(inputData.valorTotal)}}</span></div>
+                    </div>
+                </div>
+
+                <!-- Detalhes do Pedido -->
+                <div class="mb-2">
+                    <h4 class="mb-2 title">Forma de pagamento</h4>
+                    <div class="row">
+                        <div class="col"><span>{{inputData.tipoPagamento.nome}}</span></div>
+                    </div>
+                </div>
             </div>
-            <hr>
         </div>
-        <!-----------------------------------Pagamento------------------------------------------->
-        <h2>Geral:</h2>
-
-        <b>Data Cadastro:</b> {{inputData?.dataCadastro | timestampToDate}}<br>
-
-        <div *ngIf="inputData?.observacao">
-            <b>Observação:</b> {{inputData?.observacao}}<br>
-        </div>
-        <b>Tipo pagamento:</b> {{inputData?.tipoPagamento.nome}}<br>
-        <div *ngIf="inputData?.desconto">
-            <b>Desconto:</b> {{formataValor(inputData?.desconto)}}<br>
-        </div>
-        <div *ngIf="inputData?.acrescimo">
-            <b>Acrescimo:</b> {{formataValor(inputData?.acrescimo)}}<br>
-        </div>
-        <b>Valor Total:</b> {{formataValor(inputData?.valorTotal)}}<br>
-        <b>Status:</b> {{inputData?.status}}<br>
     </div>
 </div>
