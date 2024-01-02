@@ -28,7 +28,8 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
 
   multi!: any[];
   view: [number, number] = [1200, 400];
-  ano: number = new Date().getFullYear();
+  ano: number = 0;
+  anos: any[] = [];
   showXAxis: boolean = true;
   showYAxis: boolean = true;
   gradient: boolean = true;
@@ -52,31 +53,38 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
   }
 
   ngOnInit(): void {
+    this.ano = new Date().getFullYear();
     this.multi = [];
     this.obterVendasAno();
     this.obterDespesasAno();
+    this.preencherSelectAno();
+  }
+
+  preencherSelectAno() {
+    this.anos = [];
+    for (var i = 2023; i <= this.ano; i++) {
+      this.anos.push(i);
+    }
   }
 
   obterVendasAno() {
-    var data = new Date();
-    this.store.getData('pedidos-ano').subscribe(x => {
+    this.store.getData('pedidos-ano-' + this.ano).subscribe(x => {
       if (x) {
         this.carregaVendas(x);
       } else {
-        this.service.obterPedidosPorData(new Date(data.getFullYear(), 1, 1), data)
-          .subscribe(x => this.store.setData('pedidos-ano', x));
+        this.service.obterPedidosPorData(new Date(this.ano, 0, 1), new Date(this.ano, 11, 31))
+          .subscribe(x => this.store.setData('pedidos-ano-' + this.ano, x));
       }
     })
   }
 
   obterDespesasAno() {
-    var data = new Date();
-    this.store.getData('despesas-ano').subscribe(x => {
+    this.store.getData('despesas-ano-' + this.ano).subscribe(x => {
       if (x) {
         this.carregaDespesas(x);
       } else {
-        this.despesaService.obterDespesasPorData(new Date(data.getFullYear(), 1, 1), data)
-          .subscribe(x => this.store.setData('despesas-ano', x));
+        this.despesaService.obterDespesasPorData(new Date(this.ano, 0, 1), new Date(this.ano, 11, 31))
+          .subscribe(x => this.store.setData('despesas-ano-' + this.ano, x));
       }
     })
   }
@@ -127,9 +135,8 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
 
   carregarGrafico() {
     this.multi = [];
-
     this.meses.forEach((x, i) => {
-      if (x && this.despesas[i] && this.vendas[i]) {
+      if (x) {
         var item = {
           "name": x,
           "series": [
@@ -148,4 +155,21 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
       }
     });
   }
+
+  changeAno(event: any) {
+    this.ano = event.target.value;
+    this.vendas = Array.from({ length: 13 }, (_, index) => ({
+      mes: this.meses[index],
+      valor: 0
+    }));
+
+    this.despesas = Array.from({ length: 13 }, (_, index) => ({
+      mes: this.meses[index],
+      valor: 0
+    }));
+    this.multi = [];
+    this.obterVendasAno();
+    this.obterDespesasAno();
+  }
+
 }

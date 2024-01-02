@@ -1,4 +1,3 @@
-// print.service.ts
 import { Injectable } from '@angular/core';
 
 @Injectable({
@@ -21,11 +20,12 @@ export class PrintService {
             <head>
             <title>Imprimir Pedido</title>
                 <style>
+                    @media print {
+                        @page {
+                            size: auto;  
+                        }
+                    }
                     body {
-                    width: 57mm; /* Largura do papel */
-                    height: 500mm; /* Altura do papel */
-                    margin: 0;
-                    padding: 0;
                     font-size: 8px;
                     }
 
