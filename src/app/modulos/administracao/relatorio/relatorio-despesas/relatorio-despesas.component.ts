@@ -94,15 +94,15 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
       var mes = timeStampToDate(x.dataCadastro).split('-');
 
       switch (mes[1]) {
-        case '1': { this.vendas[1].mes = this.meses[1]; this.vendas[1].valor += x.valorTotal; break; }
-        case '2': { this.vendas[2].mes = this.meses[2]; this.vendas[2].valor += x.valorTotal; break; }
-        case '3': { this.vendas[3].mes = this.meses[3]; this.vendas[3].valor += x.valorTotal; break; }
-        case '4': { this.vendas[4].mes = this.meses[4]; this.vendas[4].valor += x.valorTotal; break; }
-        case '5': { this.vendas[5].mes = this.meses[5]; this.vendas[5].valor += x.valorTotal; break; }
-        case '6': { this.vendas[6].mes = this.meses[6]; this.vendas[6].valor += x.valorTotal; break; }
-        case '7': { this.vendas[7].mes = this.meses[7]; this.vendas[7].valor += x.valorTotal; break; }
-        case '8': { this.vendas[8].mes = this.meses[8]; this.vendas[8].valor += x.valorTotal; break; }
-        case '9': { this.vendas[9].mes = this.meses[9]; this.vendas[9].valor += x.valorTotal; break; }
+        case '01': { this.vendas[1].mes = this.meses[1]; this.vendas[1].valor += x.valorTotal; break; }
+        case '02': { this.vendas[2].mes = this.meses[2]; this.vendas[2].valor += x.valorTotal; break; }
+        case '03': { this.vendas[3].mes = this.meses[3]; this.vendas[3].valor += x.valorTotal; break; }
+        case '04': { this.vendas[4].mes = this.meses[4]; this.vendas[4].valor += x.valorTotal; break; }
+        case '05': { this.vendas[5].mes = this.meses[5]; this.vendas[5].valor += x.valorTotal; break; }
+        case '06': { this.vendas[6].mes = this.meses[6]; this.vendas[6].valor += x.valorTotal; break; }
+        case '07': { this.vendas[7].mes = this.meses[7]; this.vendas[7].valor += x.valorTotal; break; }
+        case '08': { this.vendas[8].mes = this.meses[8]; this.vendas[8].valor += x.valorTotal; break; }
+        case '09': { this.vendas[9].mes = this.meses[9]; this.vendas[9].valor += x.valorTotal; break; }
         case '10': { this.vendas[10].mes = this.meses[10]; this.vendas[10].valor += x.valorTotal; break; }
         case '11': { this.vendas[11].mes = this.meses[11]; this.vendas[11].valor += x.valorTotal; break; }
         case '12': { this.vendas[12].mes = this.meses[12]; this.vendas[12].valor += x.valorTotal; break; }
@@ -116,15 +116,15 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
       var mes = timeStampToDate(x.dataCadastro).split('-');
 
       switch (mes[1]) {
-        case '1': { this.despesas[1].mes = this.meses[1]; this.despesas[1].valor += x.valorTotal; break; }
-        case '2': { this.despesas[2].mes = this.meses[2]; this.despesas[2].valor += x.valorTotal; break; }
-        case '3': { this.despesas[3].mes = this.meses[3]; this.despesas[3].valor += x.valorTotal; break; }
-        case '4': { this.despesas[4].mes = this.meses[4]; this.despesas[4].valor += x.valorTotal; break; }
-        case '5': { this.despesas[5].mes = this.meses[5]; this.despesas[5].valor += x.valorTotal; break; }
-        case '6': { this.despesas[6].mes = this.meses[6]; this.despesas[6].valor += x.valorTotal; break; }
-        case '7': { this.despesas[7].mes = this.meses[7]; this.despesas[7].valor += x.valorTotal; break; }
-        case '8': { this.despesas[8].mes = this.meses[8]; this.despesas[8].valor += x.valorTotal; break; }
-        case '9': { this.despesas[9].mes = this.meses[9]; this.despesas[9].valor += x.valorTotal; break; }
+        case '01': { this.despesas[1].mes = this.meses[1]; this.despesas[1].valor += x.valorTotal; break; }
+        case '02': { this.despesas[2].mes = this.meses[2]; this.despesas[2].valor += x.valorTotal; break; }
+        case '03': { this.despesas[3].mes = this.meses[3]; this.despesas[3].valor += x.valorTotal; break; }
+        case '04': { this.despesas[4].mes = this.meses[4]; this.despesas[4].valor += x.valorTotal; break; }
+        case '05': { this.despesas[5].mes = this.meses[5]; this.despesas[5].valor += x.valorTotal; break; }
+        case '06': { this.despesas[6].mes = this.meses[6]; this.despesas[6].valor += x.valorTotal; break; }
+        case '07': { this.despesas[7].mes = this.meses[7]; this.despesas[7].valor += x.valorTotal; break; }
+        case '08': { this.despesas[8].mes = this.meses[8]; this.despesas[8].valor += x.valorTotal; break; }
+        case '09': { this.despesas[9].mes = this.meses[9]; this.despesas[9].valor += x.valorTotal; break; }
         case '10': { this.despesas[10].mes = this.meses[10]; this.despesas[10].valor += x.valorTotal; break; }
         case '11': { this.despesas[11].mes = this.meses[11]; this.despesas[11].valor += x.valorTotal; break; }
         case '12': { this.despesas[12].mes = this.meses[12]; this.despesas[12].valor += x.valorTotal; break; }

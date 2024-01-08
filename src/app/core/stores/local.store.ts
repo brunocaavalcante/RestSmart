@@ -25,7 +25,6 @@ export class LocalStore {
     reset(key: string) {
         if (this.store[key]) {
             this.store[key].next(null);
-            delete this.store[key];
         }
     }
 }
