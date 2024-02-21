@@ -22,7 +22,8 @@ export class PrintService {
                 <style>
                     @media print {
                         @page {
-                            size: auto;  
+                                size: 76mm 80mm; /* Definindo o tamanho da página */
+                                margin: 0; 
                         }
                     }
                     body {

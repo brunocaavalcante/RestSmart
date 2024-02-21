@@ -1,0 +1,24 @@
+.user-photo {
+    width: 10%;
+    height: 95%;
+    object-fit: cover;
+    margin-right: 15px;
+    border-radius: 50%;
+}
+
+.c-pointer {
+    cursor: pointer;
+}
+
+.icon {
+    font-size: 26px;
+    margin-right: 15px;
+}
+
+.grid {
+    padding: 15px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 30% 30% 30%;
+    gap: 3%;
+}

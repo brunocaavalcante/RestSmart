@@ -1,0 +1,36 @@
+<div class="container pt-5">
+    <h1>Notificações de hoje:</h1>
+    <hr />
+    <div class="row ps-3 pe-3 pt-5">
+        <div class="form-floating mb-3 col">
+            <input type="text" [(ngModel)]="msg" class="form-control" id="floatingInput"
+                placeholder="Descrição nova notificação">
+            <label for="floatingInput" class="ms-3">Descrição nova notifiação:</label>
+        </div>
+        <div class="col-2">
+            <button type="button" class="btn d-azul m-0 p-3" style="color:white" (click)="adicionar()">Adicionar
+                notificação</button>
+        </div>
+    </div>
+    <div class="grid">
+        <div class="card border-dark mb-3" style="width: 20vw;" *ngFor="let item of lista">
+            <div class="card-header align-center pt-3 pb-3">
+                <img *ngIf="item.usuario?.photo" [src]="item.usuario?.photo" alt="Foto do usuário" class="user-photo">
+                <span class="material-symbols-outlined icon" *ngIf="!item.usuario?.photo">account_circle</span>
+                {{item.usuario?.nome ?? "Usuario"}}
+            </div>
+
+            <div class="card-body text-dark">
+                <h5 class="card-title">
+                    <p class="card-text text-muted">{{item.data | timestampToDate}}</p>
+                </h5>
+                <p class="card-text">{{item.msg}}</p>
+            </div>
+
+            <div class="card-footer" style="display: flex; justify-content: flex-end; align-items: center;">
+                <span class="material-symbols-outlined c-pointer" matTooltip="Excluir"
+                    (click)="excluir(item)">delete</span>
+            </div>
+        </div>
+    </div>
+</div>

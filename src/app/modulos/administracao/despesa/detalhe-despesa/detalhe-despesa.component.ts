@@ -16,7 +16,6 @@ export class DetalheDespesaComponent extends BaseComponent implements AfterViewI
     super(router, store, dialog);
   }
   ngAfterViewInit(): void {
-    console.log(this.inputData);
   }
 
 }

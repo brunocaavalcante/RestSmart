@@ -26,6 +26,7 @@ import { FuncionarioService } from './core/services/funcionario.service';
 import { PedidoService } from './core/services/pedido.service';
 import { DespesaService } from './core/services/despesa.service';
 import { PrintService } from './core/services/print.service';
+import { NotificacaoService } from './core/services/notificacoes.service';
 
 @NgModule({
   declarations: [
@@ -48,7 +49,7 @@ import { PrintService } from './core/services/print.service';
     NgxSpinnerModule,
   ],
   providers: [
-    UsuarioGuard, FuncionarioService, PedidoService, DespesaService,
+    UsuarioGuard, FuncionarioService, PedidoService, DespesaService, NotificacaoService,
     EnderecoService, UsuarioService, LocalStore, ClienteService, PrintService,
     ProdutoService, provideEnvironmentNgxMask()
   ],

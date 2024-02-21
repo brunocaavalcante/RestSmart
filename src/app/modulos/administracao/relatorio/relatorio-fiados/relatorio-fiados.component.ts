@@ -71,7 +71,6 @@ export class RelatorioFiadosComponent extends BaseComponent implements OnInit {
         this.pedidosPendentes = this.pedidoService.getPedidosAgrupadosPorCliente(x);
         this.filterPedidosPendentes = this.pedidosPendentes;
       } else {
-        console.log('consultou serviço');
         this.pedidoService.obterPedidosPendentes().subscribe(x => this.store.setData('pedidos-pendentes', x));
       }
     })

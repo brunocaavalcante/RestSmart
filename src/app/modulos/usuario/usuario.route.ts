@@ -6,6 +6,7 @@ import { LoginComponent } from "./login/login.component";
 import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
 import { ListaUsuariosComponent } from "./lista-usuarios/lista-usuarios.component";
 import { MeuPerfilComponent } from "./meu-perfil/meu-perfil.component";
+import { NotificacoesComponent } from "./notificacoes/notificacoes.component";
 
 const router: Routes = [
     {
@@ -21,6 +22,10 @@ const router: Routes = [
             },
             {
                 path: 'meu-perfil', component: MeuPerfilComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
+            {
+                path: 'notificacoes', component: NotificacoesComponent,
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
             { path: 'login', component: LoginComponent }

@@ -8,6 +8,7 @@ import { CadastroUsuarioComponent } from './cadastro-usuario/cadastro-usuario.co
 import { ListaUsuariosComponent } from './lista-usuarios/lista-usuarios.component';
 import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { MeuPerfilComponent } from './meu-perfil/meu-perfil.component';
+import { NotificacoesComponent } from './notificacoes/notificacoes.component';
 
 @NgModule({
   declarations: [
@@ -15,7 +16,8 @@ import { MeuPerfilComponent } from './meu-perfil/meu-perfil.component';
     CadastroUsuarioComponent,
     LoginComponent,
     ListaUsuariosComponent,
-    MeuPerfilComponent
+    MeuPerfilComponent,
+    NotificacoesComponent
   ],
   imports: [
     UsuarioRoutingModule,
