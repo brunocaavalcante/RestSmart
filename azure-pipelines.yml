@@ -1,0 +1,17 @@
+trigger: # Indica a branch gatilho para disparar a pipeline
+- develop
+
+pool: # Referência ao agente/ambiente onde a pipeline será executada
+  vmImage: ubuntu-latest
+
+steps:
+- task: NodeTool@0 # Etapa para configurar o Node.js
+  inputs:
+    versionSpec: '10.x' # Especificação da versão do Node.js a ser instalada
+  displayName: 'Install Node.js'
+
+- script: |  # Etapa de execução de comandos
+    npm install -g @angular/cli  # Instalação global do Angular CLI
+    npm install  # Instalação de dependências do projeto
+    ng build --prod  # Compilação do projeto Angular para produção
+  displayName: 'npm install and build'  # Nome da etapa exibido no registro de execução
