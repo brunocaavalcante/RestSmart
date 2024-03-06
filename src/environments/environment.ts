@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
+  urlPrintService: 'http://localhost:5000/',
   firebase: {
     projectId: 'restsmartt',
     appId: '1:282221002699:web:d7d875fb59bbb947a3004e',

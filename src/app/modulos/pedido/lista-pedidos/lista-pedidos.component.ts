@@ -24,7 +24,6 @@ import { PrintService } from 'src/app/core/services/print.service';
 export class ListaPedidosComponent extends BaseComponent implements OnInit, AfterViewInit {
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
-  @ViewChild('pedidoPrint', { static: false }) pedidoPrint!: ElementRef;
 
   form!: FormGroup;
   pedido!: PedidoModel;
@@ -182,6 +181,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
         .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
     }
   }
+
   aplicarMascaraTelefone(numero: string): string {
     if (numero.length === 11) {
       return `(${numero.slice(0, 2)}) ${numero.slice(2, 7)}-${numero.slice(7)}`;
@@ -192,10 +192,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   imprimir(pedido: any) {
     this.inputData = pedido;
     setTimeout(() => {
-      const contentToPrint = this.pedidoPrint.nativeElement.innerHTML;
-      this.print.setContent(contentToPrint);
-      this.print.print();
-      this.inputData = null;
+      this.print.imprimir(pedido).subscribe(x => { console.log("sucesso no envio") });
     }, 1000);
   }
 
