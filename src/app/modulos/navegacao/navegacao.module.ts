@@ -5,7 +5,7 @@ import { RouterModule } from '@angular/router';
 import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { MenuSideResumeComponent } from './menu-side-resume/menu-side-resume.component';
 import { HomeComponent } from './home/home.component';
-import { NgxSpinnerModule } from 'ngx-spinner';
+import { BaseModule } from 'src/app/core/modulos/base.module';
 
 
 
@@ -19,7 +19,7 @@ import { NgxSpinnerModule } from 'ngx-spinner';
     CommonModule,
     RouterModule,
     AngularMaterialModule,
-    NgxSpinnerModule
+    BaseModule
   ],
   exports: [
     MenuComponent,

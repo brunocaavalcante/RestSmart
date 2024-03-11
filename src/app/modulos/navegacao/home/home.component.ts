@@ -17,6 +17,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
   listaCategorias: any[] = [];
   listaTipoPagemento: any[] = [];
   lista: any[] = [];
+  listaPratosMaisVendido: any[] = [];
 
   constructor(private serviceCategoria: ProdutoService, private pedidoService: PedidoService, route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService) {
     super(route, store, dialog);
@@ -40,11 +41,33 @@ export class HomeComponent extends BaseComponent implements OnInit {
 
   carregarPedidos() {
     this.pedidoService.obterPedidosPorData(new Date(), new Date())
-      .subscribe(x => { this.lista = x; });
+      .subscribe(x => { this.lista = x; this.carregaPratosMaisVendidos(); });
   }
 
   carregarTipoPagamento() {
     this.pedidoService.obterTiposPagamento().subscribe(x => this.listaTipoPagemento = x);
+  }
+
+  carregaPratosMaisVendidos() {
+    this.listaPratosMaisVendido = [];
+
+    this.lista.forEach(x => {
+      x.produtos.forEach((p: any) => {
+        var index = this.listaPratosMaisVendido.findIndex(x => x.id == p.id);
+
+        if (index != -1) {
+          this.listaPratosMaisVendido[index].qtd += p.qtd;
+          this.listaPratosMaisVendido[index].valor += p.valorVenda * p.qtd;
+        } else {
+          this.listaPratosMaisVendido.push({
+            id: p.id,
+            nome: p.nome,
+            qtd: p.qtd,
+            valor: p.valorVenda
+          });
+        }
+      });
+    });
   }
 
   retornaQtdCategoria(id: any) {

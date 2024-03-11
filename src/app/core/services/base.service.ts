@@ -3,7 +3,7 @@ import { throwError } from "rxjs";
 
 export abstract class BaseService {
 
-    serviceError = (error: any) => {
+    public serviceError = (error: any) => {
         console.error(error);
         return throwError(error);
     };

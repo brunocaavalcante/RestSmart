@@ -21,7 +21,7 @@ export class PedidoService extends BaseService {
                         throw new Error('Pedido não encontrado');
                     }
                 }),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -42,22 +42,25 @@ export class PedidoService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
     obterPedidosPendentes(): Observable<PedidoModel[]> {
-        return this.afs.collection<PedidoModel>('pedidos', (ref) =>
-            ref.where('status', '==', "Pendente").orderBy('dataCadastro', 'desc'))
-            .snapshotChanges()
+        return this.afs
+            .collection<PedidoModel>('pedidos', (ref) =>
+                ref.where("status", "==", "Pendente").limit(Number.MAX_SAFE_INTEGER) // Aumenta o limite para 200
+            )
+            .get()
             .pipe(
-                map((actions) =>
-                    actions.map((a) => {
-                        const data = a.payload.doc.data() as PedidoModel;
-                        data.id = a.payload.doc.id;
+                map((snapshot) =>
+                    snapshot.docs.map((doc) => {
+                        const data = doc.data() as PedidoModel;
+                        data.id = doc.id;
                         return data;
-                    })),
-                catchError(super.serviceError)
+                    })
+                ),
+                catchError(this.serviceError)
             );
     }
 
@@ -82,7 +85,7 @@ export class PedidoService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
