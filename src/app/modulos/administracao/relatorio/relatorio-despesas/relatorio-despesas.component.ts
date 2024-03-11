@@ -21,6 +21,11 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
     valor: 0
   }));
 
+  vendasPagas: any[] = Array.from({ length: 13 }, (_, index) => ({
+    mes: this.meses[index],
+    valor: 0
+  }));
+
   despesas: any[] = Array.from({ length: 13 }, (_, index) => ({
     mes: this.meses[index],
     valor: 0
@@ -41,7 +46,7 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
   legendTitle: string = '';
 
   colorScheme: Color = {
-    domain: ['#7a2a2a', '#5AA454', '#AAAAAA'],
+    domain: ['#7a2a2a', '#5AA454', '#03a9f4'],
     name: '',
     selectable: false,
     group: ScaleType.Linear
@@ -71,6 +76,7 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
     this.store.getData('pedidos-ano-' + this.ano).subscribe(x => {
       if (x) {
         this.carregaVendas(x);
+        this.carregaVendasPagas(x);
       } else {
         this.service.obterPedidosPorData(new Date(this.ano, 0, 1), new Date(this.ano, 11, 31))
           .subscribe(x => this.store.setData('pedidos-ano-' + this.ano, x));
@@ -106,6 +112,30 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
         case '10': { this.vendas[10].mes = this.meses[10]; this.vendas[10].valor += x.valorTotal; break; }
         case '11': { this.vendas[11].mes = this.meses[11]; this.vendas[11].valor += x.valorTotal; break; }
         case '12': { this.vendas[12].mes = this.meses[12]; this.vendas[12].valor += x.valorTotal; break; }
+      }
+    });
+    this.carregarGrafico();
+  }
+
+  carregaVendasPagas(lista: any) {
+    lista = lista.filter((x: any) => x.status == "Pago");
+
+    lista.forEach((x: any) => {
+      var mes = timeStampToDate(x.dataCadastro).split('-');
+
+      switch (mes[1]) {
+        case '01': { this.vendasPagas[1].mes = this.meses[1]; this.vendasPagas[1].valor += x.valorTotal; break; }
+        case '02': { this.vendasPagas[2].mes = this.meses[2]; this.vendasPagas[2].valor += x.valorTotal; break; }
+        case '03': { this.vendasPagas[3].mes = this.meses[3]; this.vendasPagas[3].valor += x.valorTotal; break; }
+        case '04': { this.vendasPagas[4].mes = this.meses[4]; this.vendasPagas[4].valor += x.valorTotal; break; }
+        case '05': { this.vendasPagas[5].mes = this.meses[5]; this.vendasPagas[5].valor += x.valorTotal; break; }
+        case '06': { this.vendasPagas[6].mes = this.meses[6]; this.vendasPagas[6].valor += x.valorTotal; break; }
+        case '07': { this.vendasPagas[7].mes = this.meses[7]; this.vendasPagas[7].valor += x.valorTotal; break; }
+        case '08': { this.vendasPagas[8].mes = this.meses[8]; this.vendasPagas[8].valor += x.valorTotal; break; }
+        case '09': { this.vendasPagas[9].mes = this.meses[9]; this.vendasPagas[9].valor += x.valorTotal; break; }
+        case '10': { this.vendasPagas[10].mes = this.meses[10]; this.vendasPagas[10].valor += x.valorTotal; break; }
+        case '11': { this.vendasPagas[11].mes = this.meses[11]; this.vendasPagas[11].valor += x.valorTotal; break; }
+        case '12': { this.vendasPagas[12].mes = this.meses[12]; this.vendasPagas[12].valor += x.valorTotal; break; }
       }
     });
     this.carregarGrafico();
@@ -148,6 +178,10 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
               "name": "Venda",
               "value": this.vendas[i].valor || 0
             },
+            {
+              "name": "Vendas Pagas",
+              "value": this.vendasPagas[i].valor || 0
+            },
           ]
         };
 
@@ -159,6 +193,11 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
   changeAno(event: any) {
     this.ano = event.target.value;
     this.vendas = Array.from({ length: 13 }, (_, index) => ({
+      mes: this.meses[index],
+      valor: 0
+    }));
+
+    this.vendasPagas = Array.from({ length: 13 }, (_, index) => ({
       mes: this.meses[index],
       valor: 0
     }));
