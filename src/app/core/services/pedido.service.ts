@@ -49,19 +49,16 @@ export class PedidoService extends BaseService {
     obterPedidosPendentes(): Observable<PedidoModel[]> {
         return this.afs
             .collection<PedidoModel>('pedidos', (ref) =>
-                ref.where("status", "==", "Pendente").limit(Number.MAX_SAFE_INTEGER) // Aumenta o limite para 200
-            )
-            .get()
+                ref.where("status", "==", "Pendente").orderBy('dataCadastro', 'desc'))
+            .snapshotChanges()
             .pipe(
-                map((snapshot) =>
-                    snapshot.docs.map((doc) => {
-                        const data = doc.data() as PedidoModel;
-                        data.id = doc.id;
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as PedidoModel;
+                        data.id = a.payload.doc.id;
                         return data;
-                    })
-                ),
-                catchError(this.serviceError)
-            );
+                    })),
+                catchError(this.serviceError));
     }
 
     atualizarPedido(item: PedidoModel) {
@@ -106,5 +103,4 @@ export class PedidoService extends BaseService {
         pedidosArray.sort((a, b) => b.valorTotal - a.valorTotal);
         return pedidosArray;
     }
-
 }
