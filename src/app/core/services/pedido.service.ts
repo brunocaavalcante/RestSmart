@@ -7,6 +7,8 @@ import { Timestamp } from 'firebase/firestore';
 
 @Injectable({ providedIn: 'root' })
 export class PedidoService extends BaseService {
+
+    totalFiado = 0;
     constructor(public afs: AngularFirestore) {
         super()
     }
@@ -65,6 +67,10 @@ export class PedidoService extends BaseService {
         return this.afs.collection('pedidos').doc(item.id).update(item);
     }
 
+    atualizarStatusPedido(pedidoId: string, novoStatus: string) {
+        return this.afs.collection('pedidos').doc(pedidoId).update({ status: novoStatus });
+    }
+
     criarPedido(item: PedidoModel) {
         return this.afs.collection(`pedidos`).add(item);
     }
@@ -94,8 +100,10 @@ export class PedidoService extends BaseService {
             const clienteNome = pedido.cliente.nome;
             if (pedidosAgrupados[clienteNome]) {
                 pedidosAgrupados[clienteNome] += pedido.valorTotal;
+                this.totalFiado += pedido.valorTotal;
             } else {
                 pedidosAgrupados[clienteNome] = pedido.valorTotal;
+                this.totalFiado += pedido.valorTotal;
             }
         });
 

@@ -26,7 +26,7 @@ export class RelatorioFiadosComponent extends BaseComponent implements OnInit {
     store: LocalStore,
     dialog: MatDialog,
     private clienteService: ClienteService,
-    private pedidoService: PedidoService,
+    public pedidoService: PedidoService,
     private spinner: NgxSpinnerService
   ) {
     super(route, store, dialog);

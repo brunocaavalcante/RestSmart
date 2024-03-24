@@ -79,133 +79,108 @@
             <span>{{calculaTotais('Total')}}</span>
         </div>
     </div>
-    <form [formGroup]="form">
-        <div class="row mt-3 mb-5 tabela">
-            <div class="my-table">
-                <div class="head row">
 
-                    <div class="col align-center" style="width: 5%;"><span>Data</span></div>
-                    <div class="col align-center" style="width: 15%;">
-                        <div style="display: flex; flex-direction: column;width: 100%;">
-                            <span>Cliente</span>
-                            <input type="text" class="form-control text-center" id="cliente" formControlName="cliente"
-                                [typeahead]="listaClientesBar" [ngClass]="{ 'is-invalid': displayMessage['cliente'] }">
-                        </div>
-                    </div>
-                    <div class="col align-center" style="width: 5%;">
-                        <div style="display: flex; flex-direction: column; width: 100%;">
-                            <span>Valor</span>
-                            <input type="text" class="form-control text-center" formControlName="valorTotal"
-                                id="valorTotal" mask="separator.2" [thousandSeparator]="'.'" prefix="R$ " decimal=","
-                                [ngClass]="{ 'is-invalid': displayMessage['valorTotal'] }">
-                        </div>
-                    </div>
+    <div class="row mt-3 mb-5 tabela">
+        <div class="my-table">
+            <div class="head row">
 
-                    <div class="col align-center" style="width: 20%;">
-                        <div style="display: flex; flex-direction: column;width: 100%;">
-                            <span>Tipo pagamento</span>
-                            <select class="form-select text-center" formControlName="tipoPagamento" id="tipoPagamento"
-                                name="tipoPagamento" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }">
-                                <option *ngFor="let item of listaTipoPagamento" value="{{item?.id}}">
-                                    {{item?.nome}}
-                                </option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="col align-center" style="width: 20%;">
-                        <div style="display: flex; flex-direction: column;width: 100%;">
-                            <span>Status</span>
-                            <select class="form-select text-center" formControlName="status" id="status" name="status"
-                                [ngClass]="{ 'is-invalid': displayMessage['status'] }" required>
-                                <option *ngFor="let item of listaStatus" value="{{item}}">
-                                    {{item}}
-                                </option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="col align-center" style="width: 30%;">
-                        <div style="display: flex; flex-direction: column;width: 100%;">
-                            <span>Observação</span>
-                            <input type="text" class="form-control text-center" formControlName="observacao"
-                                id="observacao" [ngClass]="{ 'is-invalid': displayMessage['observacao'] }">
-                        </div>
-                    </div>
-                    <div class="col-1 align-center" style=" width: 4%;">
-                        <button class="btn material-symbols-outlined mt-3" [disabled]="!form.valid"
-                            matTooltip="Adicionar pedido resumido" (click)="novoPedidoResumido()">
-                            add_circle
-                        </button>
+                <div class="col align-center" style="width: 5%;"><span>Data</span></div>
+                <div class="col align-center" style="width: 15%;">
+                    <div style="display: flex; flex-direction: column;width: 100%;">
+                        <span>Cliente</span>
                     </div>
                 </div>
-            </div>
-
-            <div class="body">
-                <div class="row" [ngClass]="{ 'pre-cad': item.produtos.length == 0 }"
-                    *ngFor="let item of lista| slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize) ;let i = index; ">
-
-                    <div class="align-center col" style="width: 5%;"><span>{{item.dataCadastro |
-                            timestampToDate}}</span>
-                    </div>
-                    <div class="align-center col" style="width: 15%;"><span>{{item.cliente?.nome}}</span></div>
-
-                    <div class="align-center col" style="width: 5%;"><span>{{formataValor(item?.valorTotal)}}</span>
-                    </div>
-                    <div class="align-center col" style="width: 20%;"><span>{{item?.tipoPagamento.nome}}</span></div>
-
-                    <div class="align-center col" style="width: 20%;">
-                        <select class="form-select" [ngClass]="item.status" (change)="alterarStatus(item , $event)">
-                            <option [selected]="(item.status == status)" value="{{status}}"
-                                *ngFor="let status of listaStatus">
-                                {{status}}
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="align-center col" style="width: 30%;">
-                        <select class="form-select" (change)="alterarEntregador(item , $event)">
-                            <option value="">Selecione</option>
-                            <option [selected]="(item?.entregador?.id == entregador?.id)" value="{{entregador?.id}}"
-                                *ngFor="let entregador of listaEntregadores">
-                                {{entregador?.nome}}
-                            </option>
-                        </select>
-                    </div>
-
-                    <div class="align-center col-1" style="width: 5%;">
-                        <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
-                            <span class="material-symbols-outlined"> more_vert </span>
-                        </button>
-                        <mat-menu #menu="matMenu" xPosition="after">
-                            <button mat-menu-item (click)="imprimir(item)">
-                                <span class="material-symbols-outlined icon">print</span>
-                                <span>Imprimir</span>
-                            </button>
-                            <button mat-menu-item (click)="detalhes(item)">
-                                <span class="material-symbols-outlined icon"> visibility</span>
-                                <span>Detalhes</span>
-                            </button>
-                            <button mat-menu-item (click)="editar(item)">
-                                <span class="material-symbols-outlined icon">edit</span>
-                                <span>Editar</span>
-                            </button>
-                            <button mat-menu-item (click)="excluir(item)">
-                                <span class="material-symbols-outlined icon">delete_forever</span>
-                                <span>Excluir</span>
-                            </button>
-                        </mat-menu>
+                <div class="col align-center" style="width: 5%;">
+                    <div style="display: flex; flex-direction: column; width: 100%;">
+                        <span>Valor</span>
                     </div>
                 </div>
-                <div class="row" *ngIf="lista.length == 0">
-                    <div class="col text-center">
-                        <h3>Nenhum pedido encontrado para os filtros selecionados! <b class="ms-2">:(</b></h3>
+
+                <div class="col align-center" style="width: 20%;">
+                    <div style="display: flex; flex-direction: column;width: 100%;">
+                        <span>Tipo pagamento</span>
                     </div>
                 </div>
-                <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
-                    (page)="onPageChange($event)">
-                </mat-paginator>
+
+                <div class="col align-center" style="width: 20%;">
+                    <div style="display: flex; flex-direction: column;width: 100%;">
+                        <span>Status</span>
+                    </div>
+                </div>
+
+                <div class="col align-center" style="width: 30%;">
+                    <div style="display: flex; flex-direction: column;width: 100%;">
+                        <span>Observação</span>
+                    </div>
+                </div>
+                <div class="col-1 align-center" style=" width: 4%;"> </div>
             </div>
         </div>
-    </form>
+
+        <div class="body">
+            <div class="row" [ngClass]="{ 'pre-cad': item.produtos.length == 0 }"
+                *ngFor="let item of lista| slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize) ;let i = index; ">
+
+                <div class="align-center col" style="width: 5%;"><span>{{item.dataCadastro |
+                        timestampToDate}}</span>
+                </div>
+                <div class="align-center col" style="width: 15%;"><span>{{item.cliente?.nome}}</span></div>
+
+                <div class="align-center col" style="width: 5%;"><span>{{formataValor(item?.valorTotal)}}</span>
+                </div>
+                <div class="align-center col" style="width: 20%;"><span>{{item?.tipoPagamento.nome}}</span></div>
+
+                <div class="align-center col" style="width: 20%;">
+                    <select class="form-select" [ngClass]="item.status" (change)="alterarStatus(item , $event)">
+                        <option [selected]="(item.status == status)" value="{{status}}"
+                            *ngFor="let status of listaStatus">
+                            {{status}}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="align-center col" style="width: 30%;">
+                    <select class="form-select" (change)="alterarEntregador(item , $event)">
+                        <option value="">Selecione</option>
+                        <option [selected]="(item?.entregador?.id == entregador?.id)" value="{{entregador?.id}}"
+                            *ngFor="let entregador of listaEntregadores">
+                            {{entregador?.nome}}
+                        </option>
+                    </select>
+                </div>
+
+                <div class="align-center col-1" style="width: 5%;">
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <span class="material-symbols-outlined"> more_vert </span>
+                    </button>
+                    <mat-menu #menu="matMenu" xPosition="after">
+                        <button mat-menu-item (click)="imprimir(item)">
+                            <span class="material-symbols-outlined icon">print</span>
+                            <span>Imprimir</span>
+                        </button>
+                        <button mat-menu-item (click)="detalhes(item)">
+                            <span class="material-symbols-outlined icon"> visibility</span>
+                            <span>Detalhes</span>
+                        </button>
+                        <button mat-menu-item (click)="editar(item)">
+                            <span class="material-symbols-outlined icon">edit</span>
+                            <span>Editar</span>
+                        </button>
+                        <button mat-menu-item (click)="excluir(item)">
+                            <span class="material-symbols-outlined icon">delete_forever</span>
+                            <span>Excluir</span>
+                        </button>
+                    </mat-menu>
+                </div>
+            </div>
+            <div class="row" *ngIf="lista.length == 0">
+                <div class="col text-center">
+                    <h3>Nenhum pedido encontrado para os filtros selecionados! <b class="ms-2">:(</b></h3>
+                </div>
+            </div>
+            <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+                (page)="onPageChange($event)">
+            </mat-paginator>
+        </div>
+    </div>
 </div>

@@ -11,9 +11,9 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 import { DetalhePedidoComponent } from '../detalhe-pedido/detalhe-pedido.component';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
-import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControlName } from '@angular/forms';
 import { PedidoModel } from 'src/app/core/models/pedido.model';
-import { obterData, incluirHoraDate } from 'src/app/core/ultils/ultils';
+import { obterData } from 'src/app/core/ultils/ultils';
 import { PrintService } from 'src/app/core/services/print.service';
 
 @Component({
@@ -25,7 +25,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
 
-  form!: FormGroup;
   pedido!: PedidoModel;
   pageSize: number = 10;
   pageSizeOptions: number[] = [5, 10, 15];
@@ -72,13 +71,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   ngOnInit(): void {
     this.spinner.show();
     this.carregarClientes();
-    this.form = this.fb.group({
-      observacao: ['', [Validators.required]],
-      cliente: ['', [Validators.required]],
-      valorTotal: ['', [Validators.required]],
-      tipoPagamento: ['', [Validators.required]],
-      status: ['', [Validators.required]]
-    });
     setTimeout(() => {
       this.dtInicio = obterData();
       this.dtFim = obterData();
@@ -95,7 +87,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     this.paginator._intl.nextPageLabel = 'Próxima página';
     this.paginator._intl.previousPageLabel = 'Página anterior';
     this.paginator._intl.itemsPerPageLabel = 'Itens por página';
-    super.configurarValidacaoFormularioBase(this.formInputElements, this.form);
   }
 
   onPageChange(event: any): void {
@@ -152,36 +143,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     if (item) this.openDialogConfirmarExclusao(item);
   }
 
-  novoPedidoResumido() {
-    if (this.form.valid) {
-      var model = Object.assign({}, this.pedido, this.form.value);
-      this.pedido = Object.assign({}, this.pedido);
-      this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == model.tipoPagamento);
-      this.pedido.cliente = this.listaClientes.find(x => x.nome == model.cliente);
-      this.pedido.valorTotal = super.stringToDecimal(model.valorTotal) ?? 0;
-      this.pedido.desconto = 0;
-      this.pedido.acrescimo = 0;
-      this.pedido.status = model.status;
-      this.pedido.dataCadastro = incluirHoraDate(obterData());
-      this.pedido.usuario = this.usuario!;
-      this.pedido.observacao = model.observacao;
-      this.pedido.produtos = [];
-
-      this.service.criarPedido(this.pedido)
-        .then(x => {
-          this.openDialog('Atenção', "Operação realizada com sucesso!", DialogType.Sucesso);
-          this.form.patchValue({
-            observacao: "",
-            cliente: "",
-            valorTotal: "",
-            tipoPagamento: "",
-            status: ""
-          });
-        })
-        .catch(erro => this.openDialog('Atenção', "Ocorreu um erro ao processar os dados, tente novamente", DialogType.Erro));
-    }
-  }
-
   aplicarMascaraTelefone(numero: string): string {
     if (numero.length === 11) {
       return `(${numero.slice(0, 2)}) ${numero.slice(2, 7)}-${numero.slice(7)}`;
@@ -231,7 +192,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   alterarStatus(item: any, event: any) {
     if (item && event.target.value) {
       item.status = event.target.value;
-      this.service.atualizarPedido(item).then()
+      this.service.atualizarStatusPedido(item.id, item.status).then()
         .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
     }
   }
