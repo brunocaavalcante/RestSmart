@@ -9,6 +9,7 @@ import { NgxSpinnerModule } from 'ngx-spinner';
 import { TimestampToDatePipe } from '../pipes/timestamp-to-date.pipe';
 import { OrderByPipe } from '../pipes/orderby.pipe';
 import { NumberOnlyDirective } from '../diretivas/number-only';
+import { CustomDatePipe } from '../pipes/customDate.pipe';
 
 
 const COMPONENTS = [
@@ -17,7 +18,8 @@ const COMPONENTS = [
 
 const PIPES = [
   TimestampToDatePipe,
-  OrderByPipe
+  OrderByPipe,
+  CustomDatePipe
 ]
 
 const DIRETIVAS = [

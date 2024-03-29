@@ -15,21 +15,23 @@ import { incluirHoraDate, obterData } from 'src/app/core/ultils/ultils';
 export class NotificacoesComponent extends BaseComponent implements OnInit {
   msg: string = "";
   lista: any = [];
+  data: any;
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: NotificacaoService) {
     super(route, store, dialog);
   }
 
   ngOnInit(): void {
-    this.listarNotificacoesHoje();
+    this.data = obterData();
+    this.listarNotificacoes();
   }
 
-  listarNotificacoesHoje() {
+  listarNotificacoes() {
     this.store.getData('notificacoes').subscribe(x => {
       if (x) {
         this.lista = x;
       } else {
-        this.service.obterPorData(new Date()).subscribe(x => {
+        this.service.obterPorData(new Date(this.data.replace("-", ","))).subscribe(x => {
           this.lista = x;
         },
           erro => {
@@ -43,7 +45,7 @@ export class NotificacoesComponent extends BaseComponent implements OnInit {
   adicionar() {
     if (this.msg) {
       var notificacao: any = {
-        data: incluirHoraDate(obterData()),
+        data: incluirHoraDate(this.data),
         usuario: this.usuario,
         msg: this.msg
       }
