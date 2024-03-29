@@ -63,6 +63,22 @@ export class PedidoService extends BaseService {
                 catchError(this.serviceError));
     }
 
+    obterPedidosPendentesPorCliente(clienteId: any): Observable<PedidoModel[]> {
+        return this.afs
+            .collection<PedidoModel>('pedidos', (ref) =>
+                ref.where("status", "==", "Pendente")
+                    .where("cliente.id", "==", clienteId).orderBy('dataCadastro', 'desc'))
+            .snapshotChanges()
+            .pipe(
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as PedidoModel;
+                        data.id = a.payload.doc.id;
+                        return data;
+                    })),
+                catchError(this.serviceError));
+    }
+
     atualizarPedido(item: PedidoModel) {
         return this.afs.collection('pedidos').doc(item.id).update(item);
     }
@@ -94,7 +110,7 @@ export class PedidoService extends BaseService {
 
     getPedidosAgrupadosPorCliente(pedidos: any[]): { cliente: string, valorTotal: number }[] {
         const pedidosAgrupados: { [cliente: string]: number } = {};
-
+        this.totalFiado = 0;
         // Agrupa os pedidos pelo cliente
         pedidos.forEach((pedido) => {
             const clienteNome = pedido.cliente.nome;

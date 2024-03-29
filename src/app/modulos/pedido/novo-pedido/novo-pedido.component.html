@@ -73,6 +73,15 @@
                                     matTooltip="Abrir no google maps">travel_explore</span>
                             </div>
                         </div>
+                        <div *ngIf="pedidosPendentesCliente.length > 0" class="mt-5">
+                            <h3 class="align-center">Pedidos pendentes do cliente:</h3>
+                            <hr>
+                            <div class="row mb-2" *ngFor="let p of pedidosPendentesCliente">
+                                <div class="col-5">{{ p.dataCadastro | timestampToDate }}</div>
+                                <div class="col">{{ formataValor(p.valorTotal)}}</div>
+                                <div class="col">{{ p.status }}</div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </mat-step>

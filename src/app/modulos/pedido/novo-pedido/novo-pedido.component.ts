@@ -30,6 +30,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   listaEntregadores: any[] = [];
   listaEntregadoresBar: any[] = [];
   listaTipoPagamento: any[] = [];
+  pedidosPendentesCliente: any[] = [];
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog, private clientService: ClienteService, private funcionarioService: FuncionarioService,
     private service: PedidoService, private fb: FormBuilder) {
@@ -137,6 +138,9 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   adicionarCliente(nome: any) {
     if (nome) {
       this.pedido.cliente = this.listaClientes.find(x => x.nome == nome);
+      this.service.obterPedidosPendentesPorCliente(this.pedido.cliente.id).subscribe(x => {
+        this.pedidosPendentesCliente = x;
+      });
     }
   }
 
