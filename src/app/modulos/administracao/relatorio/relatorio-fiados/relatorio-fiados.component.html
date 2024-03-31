@@ -37,18 +37,16 @@
                             (input)="filterFiados($event.target)">
                     </div>
 
-                    <div style="height: 250px; overflow-y: scroll; margin-bottom: 5px;">
-                        <ul class="list-group">
-                            <li class="list-group-item mb-2 me-2 d-flex justify-content-between align-items-center"
-                                *ngFor="let pedido of filterPedidosPendentes">
-                                <span>{{ pedido.cliente }}</span>
-                                <span>{{formataValor( pedido.valorTotal)}}</span>
-                            </li>
-                        </ul>
+                    <div style="  height: 250px;overflow-y: scroll;margin-bottom: 5px;">
+                        <div class="grid mb-2" *ngFor="let pedido of filterPedidosPendentes">
+                            <span>{{ pedido.cliente }}</span>
+                            <span>{{formataValor(pedido.valorTotal)}}</span>
+                            <span class="material-symbols-outlined icon" (click)="openDetails(pedido)"
+                                matTooltip="Detalhes">visibility</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
 </div>

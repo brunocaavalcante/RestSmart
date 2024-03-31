@@ -1,0 +1,21 @@
+<div class="body">
+    <h2 class="h2-c1 align-center">{{inputData?.cliente}}</h2>
+    <h2 class="h2-c1 align-center"> Total: {{formataValor(inputData?.valorTotal)}}</h2>
+    <hr>
+    <div class="grid mb-2" *ngFor="let p of inputData?.pedidos; let i = index;">
+        <div class="align-center">{{p.dataCadastro | timestampToDate}}</div>
+        <div class="align-center">{{formataValor(p.valorTotal)}}</div>
+
+        <div class="align-center ps-2">
+            <select class="form-select" [ngClass]="p.status" (change)="changeStatus(i, $event)">
+                <option [selected]="(p.status == status)" value="{{status}}" *ngFor="let status of listaStatus">
+                    {{status}}
+                </option>
+            </select>
+        </div>
+    </div>
+    <div class="row justify-content-end mt-3">
+        <button type="button" class="btn col btn-danger m-3">Cancelar</button>
+        <button type="button" (click)="salvar()" class="btn col d-azul m-3" style="color:white">Salvar</button>
+    </div>
+</div>

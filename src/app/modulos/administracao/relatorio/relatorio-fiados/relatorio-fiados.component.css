@@ -1,0 +1,10 @@
+.grid {
+    display: grid;
+    grid-template-columns: 75% 16% 7%;
+    gap: 1%;
+}
+
+.icon {
+    cursor: pointer;
+    font-size: medium;
+}

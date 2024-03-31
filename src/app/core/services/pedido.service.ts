@@ -108,22 +108,27 @@ export class PedidoService extends BaseService {
             );
     }
 
-    getPedidosAgrupadosPorCliente(pedidos: any[]): { cliente: string, valorTotal: number }[] {
-        const pedidosAgrupados: { [cliente: string]: number } = {};
+    getPedidosAgrupadosPorCliente(pedidos: any[]): { cliente: string, valorTotal: number, pedidos: any[] }[] {
+        const pedidosAgrupados: { [cliente: string]: { total: number, pedidos: any[] } } = {};
         this.totalFiado = 0;
-        // Agrupa os pedidos pelo cliente
+
         pedidos.forEach((pedido) => {
             const clienteNome = pedido.cliente.nome;
             if (pedidosAgrupados[clienteNome]) {
-                pedidosAgrupados[clienteNome] += pedido.valorTotal;
+                pedidosAgrupados[clienteNome].total += pedido.valorTotal;
+                pedidosAgrupados[clienteNome].pedidos.push(pedido);
                 this.totalFiado += pedido.valorTotal;
             } else {
-                pedidosAgrupados[clienteNome] = pedido.valorTotal;
+                pedidosAgrupados[clienteNome] = { total: pedido.valorTotal, pedidos: [pedido] };
                 this.totalFiado += pedido.valorTotal;
             }
         });
 
-        const pedidosArray = Object.keys(pedidosAgrupados).map(cliente => ({ cliente, valorTotal: pedidosAgrupados[cliente] }));
+        const pedidosArray = Object.keys(pedidosAgrupados).map(cliente => ({
+            cliente,
+            valorTotal: pedidosAgrupados[cliente].total,
+            pedidos: pedidosAgrupados[cliente].pedidos
+        }));
         pedidosArray.sort((a, b) => b.valorTotal - a.valorTotal);
         return pedidosArray;
     }

@@ -6,6 +6,7 @@ import { BaseComponent } from 'src/app/core/components/base.component';
 import { ClienteService } from 'src/app/core/services/cliente.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
+import { PedidosPendentesClienteComponent } from 'src/app/modulos/pedido/pedidos-pendentes-cliente/pedidos-pendentes-cliente.component';
 
 @Component({
   selector: 'app-relatorio-fiados',
@@ -86,5 +87,13 @@ export class RelatorioFiadosComponent extends BaseComponent implements OnInit {
     const month = date.getMonth() + 1;
     const year = date.getFullYear();
     return `${month}/${year}`;
+  }
+
+  openDetails(item: any) {
+    if (item) {
+      const componentType = PedidosPendentesClienteComponent;
+      const inputData = item;
+      this.openCustomDialog({ componentType, inputData });
+    }
   }
 }
