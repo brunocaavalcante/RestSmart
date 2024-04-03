@@ -1,9 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { forkJoin } from 'rxjs';
+import { forkJoin, of } from 'rxjs';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -21,6 +22,7 @@ export class PedidosPendentesClienteComponent extends BaseComponent {
   constructor(route: Router,
     dialog: MatDialog,
     store: LocalStore,
+    private dialogRef: MatDialogRef<DialogCustomComponent>,
     private spinner: NgxSpinnerService,
     private service: PedidoService) {
     super(route, store, dialog);
@@ -36,19 +38,24 @@ export class PedidosPendentesClienteComponent extends BaseComponent {
   salvar() {
     try {
       this.spinner.show();
-      const requests = this.inputData.pedidos
+      const requests: Promise<any>[] = this.inputData.pedidos
         .filter((p: any) => p.alterado)
         .map((p: any) => {
-          debugger;
-          if (p.status == 'Pago') this.service.atualizarStatusPedido(p.id, p.status);
-          if (p.status == 'Excluido') this.service.excluirPedido(p);
+          if (p.status == 'Pago') return this.service.atualizarStatusPedido(p.id, p.status);
+          if (p.status == 'Excluido') return this.service.excluirPedido(p);
+          return of(null);
         });
 
-      if (requests.length === 0) return;
+      if (requests.length === 0) {
+        this.spinner.hide();
+        return;
+      }
 
       forkJoin(requests).subscribe(
         () => {
-          this.openDialog("Operação efetuada com sucesso!", "", DialogType.Sucesso);
+          this.openDialog("Operação efetuada com sucesso!", "", DialogType.Sucesso).afterClosed().subscribe(x => {
+            this.close();
+          });
           this.spinner.hide();
         },
         (error: any) => {
@@ -62,5 +69,9 @@ export class PedidosPendentesClienteComponent extends BaseComponent {
       this.openDialog("Atenção", "Erro ao excluir, tente novamente!", DialogType.Erro);
       this.spinner.hide();
     }
+  }
+
+  close() {
+    this.dialogRef.close();
   }
 }

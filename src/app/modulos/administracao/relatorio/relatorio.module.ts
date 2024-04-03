@@ -7,6 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { RelatorioDespesasComponent } from './relatorio-despesas/relatorio-despesas.component';
 import { RelatorioFiadosComponent } from './relatorio-fiados/relatorio-fiados.component';
 import { BaseModule } from 'src/app/core/modulos/base.module';
+import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 
 
 
@@ -21,6 +22,7 @@ import { BaseModule } from 'src/app/core/modulos/base.module';
     RelatorioRoutingModule,
     FormsModule,
     NgxChartsModule,
+    AngularMaterialModule,
     BaseModule
   ]
 })
