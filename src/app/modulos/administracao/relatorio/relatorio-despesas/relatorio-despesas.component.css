@@ -1,0 +1,12 @@
+.grid-container {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    gap: 3px;
+    align-items: center;
+}
+
+.grid-item {
+    text-align: center;
+    font-size: 20px;
+    cursor: pointer;
+}

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { Color, ScaleType } from '@swimlane/ngx-charts';
+import { NgxSpinnerService } from 'ngx-spinner';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DespesaService } from 'src/app/core/services/despesa.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
@@ -44,6 +45,9 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
   showYAxisLabel: boolean = true;
   yAxisLabel: string = 'Valor';
   legendTitle: string = '';
+  mesRtp: number = new Date().getMonth() + 1;
+  tiposDespesas: any[] = [];
+  despesaAno: any[] = [];
 
   colorScheme: Color = {
     domain: ['#7a2a2a', '#5AA454', '#03a9f4'],
@@ -52,7 +56,10 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
     group: ScaleType.Linear
   };
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: PedidoService, private despesaService: DespesaService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog,
+    private service: PedidoService,
+    private spinner: NgxSpinnerService,
+    private despesaService: DespesaService) {
     super(route, store, dialog);
     Object.assign(this, this.multi);
   }
@@ -61,6 +68,7 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
     this.ano = new Date().getFullYear();
     this.multi = [];
     this.obterVendasAno();
+    this.obterTipoDespesa();
     this.obterDespesasAno();
     this.preencherSelectAno();
   }
@@ -78,8 +86,9 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
         this.carregaVendas(x);
         this.carregaVendasPagas(x);
       } else {
+        this.spinner.show();
         this.service.obterPedidosPorData(new Date(this.ano, 0, 1), new Date(this.ano, 11, 31))
-          .subscribe(x => this.store.setData('pedidos-ano-' + this.ano, x));
+          .subscribe(x => { this.store.setData('pedidos-ano-' + this.ano, x); this.spinner.hide(); });
       }
     })
   }
@@ -87,12 +96,19 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
   obterDespesasAno() {
     this.store.getData('despesas-ano-' + this.ano).subscribe(x => {
       if (x) {
+        this.despesaAno = x;
+        this.carregarGraficoTipoDespesa();
         this.carregaDespesas(x);
       } else {
+        this.spinner.show();
         this.despesaService.obterDespesasPorData(new Date(this.ano, 0, 1), new Date(this.ano, 11, 31))
-          .subscribe(x => this.store.setData('despesas-ano-' + this.ano, x));
+          .subscribe(x => { this.store.setData('despesas-ano-' + this.ano, x); this.spinner.hide(); });
       }
     })
+  }
+
+  obterTipoDespesa() {
+    this.despesaService.obterTodosTipoDespesas().subscribe(x => this.tiposDespesas = x);
   }
 
   carregaVendas(lista: any) {
@@ -161,6 +177,32 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
       }
     });
     this.carregarGrafico();
+  }
+
+  carregarGraficoTipoDespesa() {
+
+    var despesasMes = this.despesaAno.filter((x: any) => {
+      const dataCadastro = timeStampToDate(x.dataCadastro);
+      const mesCadastro = parseInt(dataCadastro.split('-')[1]);
+      return mesCadastro === this.mesRtp;
+    });
+
+    this.tiposDespesas.forEach((tipoDespesa: any) => {
+      const despesasDoTipo = despesasMes.filter((despesa: any) => despesa.tipoDespesa.id === tipoDespesa.id);
+
+      tipoDespesa.valorTotal = despesasDoTipo
+        .reduce((total: number, despesa: any) => total + despesa.valorTotal, 0);
+    });
+
+    this.tiposDespesas.sort((a: any, b: any) => b.valorTotal - a.valorTotal);
+  }
+
+  changeMesTipoDespesa(op: any) {
+    if (op == "ant" && this.mesRtp > 1) this.mesRtp--;
+
+    if (op == "prox" && this.mesRtp < 12) this.mesRtp++;
+
+    this.carregarGraficoTipoDespesa();
   }
 
   carregarGrafico() {
