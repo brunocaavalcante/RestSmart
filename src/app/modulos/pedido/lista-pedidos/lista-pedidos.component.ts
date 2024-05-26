@@ -33,7 +33,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   listaAux: any[] = [];
   listaClientesBar: string[] = [];
   listaClientes: any[] = [];
-  listaEntregadores: any[] = [];
   listaTipoPagamento: any[] = [];
   listaStatus: any[] = ["Novo", "Pendente", "Pago", "Cancelado"];
   itens: any[] = [];
@@ -76,7 +75,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
       this.dtFim = obterData();
       this.carregarPedidos();
       this.carregarTipoPagamento();
-      this.carregarFuncionarios();
       this.spinner.hide();
     });
   }
@@ -130,16 +128,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     this.service.obterTiposPagamento().subscribe(x => { this.listaTipoPagamento = x; });
   }
 
-  carregarFuncionarios() {
-    this.store.getData('funcionarios').subscribe((value: any) => {
-      if (value) {
-        this.listaEntregadores = value.filter((x: any) => x.cargo.nome == 'Entregador');
-      } else {
-        this.funcionarioService.obterTodosFuncionarios().subscribe(x => { this.store.setData('funcionarios', x); });
-      }
-    });
-  }
-
   detalhes(item: any) {
     if (item) {
       const componentType = DetalhePedidoComponent;
@@ -172,9 +160,10 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     if (pedido.status == 'Novo') {
       this.service.atualizarStatusPedido(pedido.id, 'Pedente');
     }
-
     setTimeout(() => {
-      this.print.imprimir(pedido).subscribe(x => { console.log("sucesso no envio") });
+      this.print.imprimir(pedido).subscribe(x => {
+        this.service.atualizarImpressoPedido(pedido.id, true);
+      });
     }, 1000);
   }
 
@@ -214,14 +203,6 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     if (item && event.target.value) {
       item.status = event.target.value;
       this.service.atualizarStatusPedido(item.id, item.status).then()
-        .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
-    }
-  }
-
-  alterarEntregador(item: any, event: any) {
-    if (item && event.target.value) {
-      item.entregador = this.listaEntregadores.find(x => x.id == event.target.value);
-      this.service.atualizarPedido(item).then()
         .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
     }
   }

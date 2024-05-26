@@ -14,7 +14,6 @@ export class PrintService {
     constructor(private http: HttpClient) { }
 
     imprimir(model: any) {
-        console.log(model);
         const url = `${this.urlService}Printer/Print`;
         return this.http.post<any>(url, model, { headers: this.headers }).pipe(catchError(this.serviceError));
     }

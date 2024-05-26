@@ -139,14 +139,8 @@
                     </select>
                 </div>
 
-                <div class="align-center col" style="width: 30%;">
-                    <select class="form-select" (change)="alterarEntregador(item , $event)">
-                        <option value="">Selecione</option>
-                        <option [selected]="(item?.entregador?.id == entregador?.id)" value="{{entregador?.id}}"
-                            *ngFor="let entregador of listaEntregadores">
-                            {{entregador?.nome}}
-                        </option>
-                    </select>
+                <div class="align-center col text-center" style="width: 30%;">
+                    <span>{{(item.impresso ? "Foi impresso":"Não foi impresso")}}</span>
                 </div>
 
                 <div class="align-center col-1" style="width: 5%;">
