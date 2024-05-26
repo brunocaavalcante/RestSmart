@@ -4,27 +4,28 @@
     </div>
     <div class="card-body">
         <div class="row">
-            <div class="col">
+            <div class="col-12 col-sm">
 
                 <!-- Informações do Cliente -->
                 <div class="mb-4">
                     <h4 class="mb-3 title">Informações do Cliente</h4>
 
                     <div class="row mb-2">
-                        <div class="col">
+                        <div class="col-12 col-sm">
                             <span>Nome: {{inputData.cliente.nome}}</span>
                         </div>
                     </div>
                     <div class="row mb-2">
-                        <div class="col">
+                        <div class="col-12 col-sm">
                             <span>Telefone: {{inputData.cliente.telefone | mask: '(00) 00000-0000'}}</span>
                         </div>
                     </div>
                     <div class="row mb-2">
-                        <div class="col"><span>Endereço: {{inputData?.cliente?.endereco.logradouro}}</span></div>
+                        <div class="col-12 col-sm"><span>Endereço: {{inputData?.cliente?.endereco.logradouro}}</span>
+                        </div>
                     </div>
                     <div class="row mb-2">
-                        <div class="col"><span>Observação: {{inputData.observacao}}</span></div>
+                        <div class="col-12 col-sm"><span>Observação: {{inputData.observacao}}</span></div>
                     </div>
                 </div>
 
@@ -63,6 +64,12 @@
                         <div class="col"><span>{{inputData.tipoPagamento.nome}}</span></div>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12 col text-center">
+                <button class="btn d-azul" style="color: aliceblue;" (click)="ImprimirPedido()">Imprimir</button>
             </div>
         </div>
     </div>

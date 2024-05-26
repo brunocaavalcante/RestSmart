@@ -1,6 +1,7 @@
 img {
     height: 100px;
     width: 100px;
+    margin-bottom: 10px;
 }
 
 .scrollable-list {
@@ -11,4 +12,20 @@ img {
 
 .icon-qtd {
     padding: 5px;
+}
+
+h1 {
+    font-size: 2.5em;
+}
+
+@media (max-width: 992px) {
+    h1 {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5em;
+    }
 }

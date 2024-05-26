@@ -19,3 +19,11 @@ img {
     height: 100px;
     width: 100px;
 }
+
+.card-title {
+    margin-bottom: 5px;
+}
+
+hr {
+    margin: 5px 0px;
+}

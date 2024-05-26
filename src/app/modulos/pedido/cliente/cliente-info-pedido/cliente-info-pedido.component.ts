@@ -77,7 +77,7 @@ export class ClienteInfoPedidoComponent extends BaseComponent implements OnInit,
 
   obterTipoPagamento() {
     this.pedidoService.obterTiposPagamento().subscribe(x => {
-      this.tipoPagamentos = x.filter((x: any) => x.nome != 'Fiado');
+      this.tipoPagamentos = x.filter((x: any) => x.nome != 'Fiado' && x.nome != 'Ifood');
     });
   }
 

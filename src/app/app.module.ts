@@ -27,6 +27,7 @@ import { PedidoService } from './core/services/pedido.service';
 import { DespesaService } from './core/services/despesa.service';
 import { PrintService } from './core/services/print.service';
 import { NotificacaoService } from './core/services/notificacoes.service';
+import { GeocodingService } from './core/services/geocoding.service';
 
 @NgModule({
   declarations: [
@@ -50,7 +51,7 @@ import { NotificacaoService } from './core/services/notificacoes.service';
   ],
   providers: [
     UsuarioGuard, FuncionarioService, PedidoService, DespesaService, NotificacaoService,
-    EnderecoService, UsuarioService, LocalStore, ClienteService, PrintService,
+    EnderecoService, UsuarioService, LocalStore, ClienteService, PrintService, GeocodingService,
     ProdutoService, provideEnvironmentNgxMask()
   ],
   bootstrap: [AppComponent],

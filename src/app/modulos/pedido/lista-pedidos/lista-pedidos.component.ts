@@ -35,7 +35,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   listaClientes: any[] = [];
   listaEntregadores: any[] = [];
   listaTipoPagamento: any[] = [];
-  listaStatus: any[] = ["Pendente", "Pago", "Cancelado"];
+  listaStatus: any[] = ["Novo", "Pendente", "Pago", "Cancelado"];
   itens: any[] = [];
   dtInicio!: string;
   dtFim!: string;
@@ -106,8 +106,24 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   }
 
   carregarPedidos() {
+
     this.service.obterPedidosPorData(new Date(this.dtInicio.replace("-", ",")), new Date(this.dtFim.replace("-", ",")))
-      .subscribe(x => { this.listaAux = x; this.filtraPesquisa(); });
+      .subscribe(x => {
+        this.listaAux = x;
+        this.filtraPesquisa();
+        this.playNotificationSound();
+      });
+  }
+
+  playNotificationSound(): void {
+    const firstItem = this.listaAux[0];
+    if (firstItem && firstItem.status == 'Novo') {
+      const audio = new Audio();
+      audio.src = 'assets/sounds/notification.mp3';
+      audio.load();
+      audio.play();
+      this.detalhes(firstItem);
+    }
   }
 
   carregarTipoPagamento() {
@@ -152,6 +168,11 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
 
   imprimir(pedido: any) {
     this.inputData = pedido;
+
+    if (pedido.status == 'Novo') {
+      this.service.atualizarStatusPedido(pedido.id, 'Pedente');
+    }
+
     setTimeout(() => {
       this.print.imprimir(pedido).subscribe(x => { console.log("sucesso no envio") });
     }, 1000);

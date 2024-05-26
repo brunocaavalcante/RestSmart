@@ -23,7 +23,8 @@ export enum StatusPedidoModel {
     fiado = "Fiado",
     enviado = "Enviado",
     pago = "Pago",
-    cancelado = "Cancelado"
+    cancelado = "Cancelado",
+    novo = "Novo"
 }
 
 export interface TipoPagamentoModel {

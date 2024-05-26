@@ -88,14 +88,14 @@ export abstract class BaseComponent {
         return null;
     }
 
-    protected openDialog(title: string, descricao: string, tipo: DialogType) {
+    protected openDialog(title: string, descricao: string, tipo: DialogType, disableClose: boolean = false) {
         const data: DialogData = {
             title: title,
             okButton: 'OK',
             description: descricao,
             type: tipo
         };
-        return this.dialog.open(DialogAvisoComponent, { width: '500px', data: data });
+        return this.dialog.open(DialogAvisoComponent, { width: '500px', data: data, disableClose: disableClose });
     }
 
     protected openCustomDialog(data: any, width?: string): void {

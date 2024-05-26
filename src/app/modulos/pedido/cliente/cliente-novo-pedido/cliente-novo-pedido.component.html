@@ -14,8 +14,9 @@
                         <div class="col">
                             <div class="card-body">
                                 <h3 class="card-title">{{ product.nome }}</h3>
-                                <p class="card-text">{{ product.descricao }}</p>
-                                <p class="card-text">Valor: {{ formataValor(product.valorVenda) }}</p>
+                                <span class="card-text">{{ product.descricao }}</span>
+                                <hr>
+                                <p class="card-text"><b>Valor: {{ formataValor(product.valorVenda) }}</b></p>
                             </div>
                         </div>
                     </div>
