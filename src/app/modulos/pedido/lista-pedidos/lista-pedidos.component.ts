@@ -161,9 +161,8 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
       this.service.atualizarStatusPedido(pedido.id, 'Pedente');
     }
     setTimeout(() => {
-      this.print.imprimir(pedido).subscribe(x => {
-        this.service.atualizarImpressoPedido(pedido.id, true);
-      });
+      this.service.atualizarImpressoPedido(pedido.id, true);
+      this.print.imprimir(pedido).subscribe(x => { });
     }, 1000);
   }
 
