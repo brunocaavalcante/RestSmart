@@ -16,6 +16,7 @@ export abstract class BaseComponent {
     genericValidator!: ValidadorGenerico;
     validationMessages!: ValidationMessages;
     protected usuario?: UsuarioModel;
+    protected qtdOpenDialog: number = 0;
 
     constructor(protected router: Router, protected store: LocalStore, protected dialog: MatDialog) {
         store.getData('user').subscribe(value => this.usuario = value);
@@ -99,9 +100,14 @@ export abstract class BaseComponent {
     }
 
     protected openCustomDialog(data: any, width?: string): void {
+        this.qtdOpenDialog++;
+        if (this.qtdOpenDialog > 1) return;
+
         this.dialog.open(DialogCustomComponent, {
             width: width ?? "550px",
             data: data
+        }).afterClosed().subscribe(() => {
+            this.qtdOpenDialog = 0;
         });
     }
 }
