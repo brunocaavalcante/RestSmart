@@ -7,7 +7,7 @@ import { Timestamp } from 'firebase/firestore';
 
 @Injectable({ providedIn: 'root' })
 export class PedidoService extends BaseService {
-
+    soundPlayedForOrder: { [orderId: string]: boolean } = {};
     totalFiado = 0;
     constructor(public afs: AngularFirestore) {
         super()

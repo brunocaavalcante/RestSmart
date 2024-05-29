@@ -3,6 +3,7 @@ import { MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogCustomComponent } from 'src/app/core/components/dialogs/dialog-custom/dialog-custom.component';
+import { StatusPedidoModel } from 'src/app/core/models/pedido.model';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { PrintService } from 'src/app/core/services/print.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -32,13 +33,12 @@ export class DetalhePedidoComponent extends BaseComponent {
   ImprimirPedido() {
     setTimeout(() => {
       if (this.inputData.status == 'Novo') {
-        this.pedidoService.atualizarStatusPedido(this.inputData.id, 'Pedente');
+        this.pedidoService.atualizarStatusPedido(this.inputData.id, StatusPedidoModel.pendente);
       }
-
       this.print.imprimir(this.inputData).subscribe(x => {
         this.pedidoService.atualizarImpressoPedido(this.inputData.id, true);
-        this.dialogRef.close();
       });
+      this.dialogRef.close();
     }, 1000);
   }
 

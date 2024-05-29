@@ -115,12 +115,13 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
 
   playNotificationSound(): void {
     const firstItem = this.listaAux[0];
-    if (firstItem && firstItem.status == 'Novo') {
+    if (firstItem && firstItem.status == 'Novo' && !this.service.soundPlayedForOrder[firstItem.id]) {
       const audio = new Audio();
       audio.src = 'assets/sounds/notification.mp3';
       audio.load();
       audio.play();
       this.detalhes(firstItem);
+      this.service.soundPlayedForOrder[firstItem.id] = true;
     }
   }
 
@@ -158,7 +159,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     this.inputData = pedido;
 
     if (pedido.status == 'Novo') {
-      this.service.atualizarStatusPedido(pedido.id, 'Pedente');
+      this.service.atualizarStatusPedido(pedido.id, 'Pendente');
     }
     setTimeout(() => {
       this.service.atualizarImpressoPedido(pedido.id, true);

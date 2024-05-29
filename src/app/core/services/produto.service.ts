@@ -20,7 +20,7 @@ export class ProdutoService extends BaseService {
                         throw new Error('Produto não encontrado');
                     }
                 }),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -33,7 +33,7 @@ export class ProdutoService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -59,7 +59,7 @@ export class ProdutoService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -77,7 +77,7 @@ export class ProdutoService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 

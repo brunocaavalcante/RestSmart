@@ -15,6 +15,7 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 })
 export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit {
   products: ProdutoModel[] = [];
+  categories: any[] = [];
   filteredProducts: ProdutoModel[] = [];
   cartItems: number[] = [];
   pedido!: PedidoModel;
@@ -41,7 +42,16 @@ export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit 
     this.produtoService.obterProdutosCardapioDia().subscribe(x => {
       this.products = x;
       this.filteredProducts = this.products;
+      this.categories = [...new Set(x.map(product => product.categoriaProduto.nome))];
+
+      this.filteredProducts.sort((a, b) => {
+        return this.categories.indexOf(a.categoriaProduto.nome) - this.categories.indexOf(b.categoriaProduto.nome);
+      });
     });
+  }
+
+  getProductsByCategory(category: string) {
+    return this.products.filter(product => product.categoriaProduto.nome === category);
   }
 
   adicionarItemPedido(item: any) {
