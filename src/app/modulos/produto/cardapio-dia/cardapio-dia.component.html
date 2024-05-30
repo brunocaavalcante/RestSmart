@@ -7,30 +7,33 @@
         </div>
     </div>
 
-    <div class="row overflow-auto">
-        <div class="col-2 mb-3" *ngFor="let item of lista">
-            <div class="card shadow" style="width: 14em; height: 100%;">
-                <img *ngIf="item.urlImagem" src="{{item.urlImagem}}" class="card-img-top" style="height: 12em;">
+    <mat-tab-group mat-stretch-tabs>
+        <mat-tab *ngFor="let category of categories" label="{{ category }}">
+            <div class="row mt-4">
+                <div class="col-2 mb-3" *ngFor="let item of getProductsByCategory(category)">
+                    <div class="card shadow" style="width: 14em; height: 100%;">
+                        <img *ngIf="item.urlImagem" src="{{item.urlImagem}}" class="card-img-top" style="height: 12em;">
+                        <span *ngIf="!item.urlImagem" class="material-symbols-outlined icon" style="font-size: 12em;">
+                            restaurant_menu
+                        </span>
+                        <div class="card-body">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item">
+                                    <p class="card-text titulo">{{item.nome}}</p>
+                                </li>
+                                <li class="list-group-item">
+                                    <p class="card-text preco">{{formataValor(item.valorVenda)}}</p>
+                                </li>
+                                <div class="row justify-content-end mt-4">
 
-                <span *ngIf="!item.urlImagem" class="material-symbols-outlined icon" style="font-size: 12em;">
-                    restaurant_menu </span>
-
-                <div class="card-body">
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item">
-                            <p class="card-text titulo">{{item.nome}}</p>
-                        </li>
-                        <li class="list-group-item">
-                            <p class="card-text preco">{{formataValor(item.valorVenda)}}</p>
-                        </li>
-                        <div class="row justify-content-end mt-4">
-
-                            <span class="col-1 me-4 material-symbols-outlined icon-active" (click)="excluir(item)"
-                                matTooltip="Remover item">delete</span>
+                                    <span class="col-1 me-4 material-symbols-outlined icon-active"
+                                        (click)="excluir(item)" matTooltip="Remover item">delete</span>
+                                </div>
+                            </ul>
                         </div>
-                    </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </mat-tab>
+    </mat-tab-group>
 </div>

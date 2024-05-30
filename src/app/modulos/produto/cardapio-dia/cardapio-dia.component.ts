@@ -15,6 +15,7 @@ export class CardapioDiaComponent extends BaseComponent implements OnInit {
   listaBar: string[] = [];
   lista: any[] = [];
   listaProdutos: any[] = [];
+  categories: any[] = [];
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog, private service: ProdutoService) {
     super(route, store, dialog);
@@ -25,6 +26,7 @@ export class CardapioDiaComponent extends BaseComponent implements OnInit {
 
     this.service.obterProdutosCardapioDia().subscribe(x => {
       this.lista = x;
+      this.categories = [...new Set(x.map((p: any) => p.categoriaProduto.nome))];
     });
   }
 
@@ -39,6 +41,10 @@ export class CardapioDiaComponent extends BaseComponent implements OnInit {
         });
       }
     });
+  }
+
+  getProductsByCategory(category: any) {
+    return this.lista.filter(product => product.categoriaProduto.nome === category);
   }
 
   incluirItemCardapio(produto: string) {

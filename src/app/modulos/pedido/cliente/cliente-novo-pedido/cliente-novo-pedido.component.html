@@ -5,12 +5,16 @@
                 <div *ngFor="let product of getProductsByCategory(category)" class="col-md-4 mb-3">
                     <div class="card p-2">
                         <div class="row no-gutters">
-                            <div class="col-4">
-                                <img class="card-img align-center" [src]="product.urlImagem" alt="Imagem do Produto">
+                            <div class="col-3">
+                                <img *ngIf="product.urlImagem; else noImage" class="card-img align-center"
+                                    [src]="product.urlImagem" alt="Imagem do Produto">
+                                <ng-template #noImage>
+                                    <mat-icon>broken_image</mat-icon>
+                                </ng-template>
                             </div>
                             <div class="col">
                                 <div class="card-body">
-                                    <h3 class="card-title">{{ product.nome }}</h3>
+                                    <h3 class="card-title">{{ product.nome.toUpperCase() }}</h3>
                                     <span class="card-text">{{ product.descricao }}</span>
                                     <hr>
                                     <p class="card-text"><b>Valor: {{ formataValor(product.valorVenda) }}</b></p>
