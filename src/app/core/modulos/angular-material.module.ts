@@ -18,7 +18,6 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatTabsModule } from '@angular/material/tabs';
 
-
 const MODULES = [
     MatCheckboxModule,
     MatTooltipModule,

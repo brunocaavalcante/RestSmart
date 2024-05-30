@@ -1,13 +1,7 @@
 <div class="container">
-
-    <app-barra-pesquisa (keyPressPesquisa)="applyFilter($event)" [showBtn]="false"
-        [placeholder]="'Pesquisar nome do produto'"></app-barra-pesquisa>
-
-    <div class="scrollable-list">
-        <div *ngFor="let category of categories">
-            <h2 class="category-title">{{ category }}:</h2>
-            <hr>
-            <div class="row">
+    <mat-tab-group mat-stretch-tabs class="mt-5">
+        <mat-tab class="mt-2" *ngFor="let category of categories" label="{{ category }}">
+            <div class="row scrollable-list">
                 <div *ngFor="let product of getProductsByCategory(category)" class="col-md-4 mb-3">
                     <div class="card p-2">
                         <div class="row no-gutters">
@@ -28,8 +22,8 @@
                     </div>
                 </div>
             </div>
-        </div>
-    </div>
+        </mat-tab>
+    </mat-tab-group>
 
     <div class="fab-container">
         <button (click)="irParaInfoCliente()" mat-fab [matBadge]="(pedido.produtos.length)" matTooltip="Ver Pedido"
