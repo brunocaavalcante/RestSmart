@@ -23,7 +23,7 @@ export class ResumoPedidoComponent extends BaseComponent implements OnInit {
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog,
     private service: PedidoService,
-    private geocodingService: GeocodingService,
+    private geoService: GeocodingService,
     private clienteService: ClienteService) {
     super(route, store, dialog);
   }
@@ -45,24 +45,14 @@ export class ResumoPedidoComponent extends BaseComponent implements OnInit {
   }
   calcularDistancia(endereco: string): void {
     console.log(endereco, this.enderecoRestaurante);
-    forkJoin({
-      origem: this.geocodingService.getLatLng(this.enderecoRestaurante),
-      destino: this.geocodingService.getLatLng(endereco)
-    }).subscribe(({ origem, destino }) => {
-      const distancia = this.calcularDistanciaEntreEnderecos(origem, destino);
-      console.log(`A distância entre os endereços é ${distancia} km`);
+    this.geoService.geocodeAddress(endereco).subscribe((coord1: any) => {
+      this.geoService.geocodeAddress(this.enderecoRestaurante).subscribe((coord2) => {
+        this.geoService.calculateDistance(coord1, coord2).subscribe((dist) => {
+          console.log(dist);
+        });
+      });
     });
   }
-
-  calcularDistanciaEntreEnderecos(origem: { lat: number, lng: number }, destino: { lat: number, lng: number }): number {
-    return Math.sqrt(Math.pow(destino.lat - origem.lat, 2) + Math.pow(destino.lng - origem.lng, 2));
-  }
-
-  calcularFrete(distancia: number): number {
-    // Substitua esta função pelo seu método real de cálculo de frete
-    return distancia * 0.5; // Exemplo: frete é 0.5 por km
-  }
-
 
   calulaTotalPedido() {
     this.pedido.valorTotal = 0;

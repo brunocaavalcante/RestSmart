@@ -4,6 +4,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { PedidoService } from 'src/app/core/services/pedido.service';
+import { TipoPagamento } from 'src/app/core/models/enums';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { telefoneValidator } from 'src/app/core/validations/ultils.validation';
 
@@ -16,6 +17,7 @@ export class ClienteInfoPedidoComponent extends BaseComponent implements OnInit,
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   form!: FormGroup;
   pedido!: any;
+  TipoPagamento = TipoPagamento;
   tipoPagamentos: any[] = [];
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog, private fb: FormBuilder, private pedidoService: PedidoService) {
@@ -46,11 +48,19 @@ export class ClienteInfoPedidoComponent extends BaseComponent implements OnInit,
       telefone: ['', [Validators.required, telefoneValidator]],
       rua: ['', [Validators.required]],
       observacao: [''],
-      tipoPagamento: ['', [Validators.required]]
+      tipoPagamento: ['', [Validators.required]],
+      troco: [false],
+      trocoPara: ['']
     });
 
     this.obterPedido();
     this.obterTipoPagamento();
+
+    this.form?.get('troco')?.valueChanges.subscribe(value => {
+      if (!value) {
+        this.form?.get('trocoPara')?.reset();
+      }
+    });
   }
 
   ngAfterViewInit(): void {
@@ -66,6 +76,8 @@ export class ClienteInfoPedidoComponent extends BaseComponent implements OnInit,
           telefone: x.cliente?.telefone ?? "",
           rua: x.cliente?.endereco?.logradouro ?? "",
           tipoPagamento: x.tipoPagamento?.id ?? "",
+          troco: x.troco ?? false,
+          trocoPara: x.trocoPara ?? ""
         });
         this.pedido = x;
       }
@@ -86,6 +98,8 @@ export class ClienteInfoPedidoComponent extends BaseComponent implements OnInit,
       var item = this.form.value;
       this.pedido.tipoPagamento = this.tipoPagamentos.find(x => x.id == item.tipoPagamento);
       this.pedido.observacao = item.observacao;
+      this.pedido.troco = item.troco;
+      this.pedido.trocoPara = item.trocoPara;
       this.pedido.cliente = {
         nome: item.nome,
         telefone: item.telefone,

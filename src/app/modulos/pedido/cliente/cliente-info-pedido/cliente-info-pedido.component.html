@@ -29,7 +29,7 @@
             </span>
         </div>
 
-        <div class="form-group mb-4">
+        <div class="form-group mb-2">
             <label for="formaPagamento" class="font-weight-bold mb-1 ms-1">Forma de Pagamento:</label>
             <select class="form-control" id="formaPagamento" style="font-size: 16px;" formControlName="tipoPagamento"
                 [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }">
@@ -41,7 +41,19 @@
             </span>
         </div>
 
-        <div class="form-group mb-2">
+        <div class="form-group mb-2" *ngIf="form.get('tipoPagamento')?.value === TipoPagamento.Dinheiro">
+            <mat-checkbox class="font-weight-bold mb-1 ms-1" formControlName="troco" labelPosition="before">
+                Precisa de troco?
+            </mat-checkbox>
+        </div>
+
+        <div class="form-group mb-2" *ngIf="form.get('troco')?.value">
+            <label for="trocoPara" class="font-weight-bold mb-1 ms-1">Troco para:</label>
+            <input type="number" class="form-control" id="trocoPara" formControlName="trocoPara"
+                style="font-size: 16px;">
+        </div>
+
+        <div class="form-group mb-2 mt-2">
             <label for="observacoes" class="font-weight-bold mb-1 ms-1">Observações:</label>
             <textarea class="form-control" id="observacoes" rows="3" placeholder="Digite suas observações"
                 formControlName="observacao" style="font-size: 16px;"></textarea>

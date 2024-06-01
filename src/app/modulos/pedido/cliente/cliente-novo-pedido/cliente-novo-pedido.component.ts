@@ -15,7 +15,7 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 })
 export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit {
   products: ProdutoModel[] = [];
-  categories: any[] = [];
+  categories: any[] = ["Refeições", "Porções", "Bebidas", "Sobremesas"];
   cartItems: number[] = [];
   pedido!: PedidoModel;
 
@@ -40,11 +40,6 @@ export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit 
   obterProdutos() {
     this.produtoService.obterProdutosCardapioDia().subscribe(x => {
       this.products = x;
-      this.categories = [...new Set(x.map(product => product.categoriaProduto.nome))];
-
-      this.products.sort((a, b) => {
-        return this.categories.indexOf(a.categoriaProduto.nome) - this.categories.indexOf(b.categoriaProduto.nome);
-      });
     });
   }
 
