@@ -27,7 +27,6 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   pedido: any = { produtos: [] = [] };
   listaClientes: any[] = [];
   clientesFiltrados: any[] = [];
-  listaClientesBar = [];
   listaEntregadores: any[] = [];
   listaEntregadoresBar: any[] = [];
   listaTipoPagamento: any[] = [];
@@ -93,14 +92,15 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   carregarClientes() {
     this.store.getData('clientes').subscribe(value => {
       if (value) {
-        this.listaClientes = value;
-        this.listaClientesBar = value.map((x: { nome: any; }) => x.nome);
+        this.listaClientes = value.sort((a: any, b: any) => a.nome.localeCompare(b.nome));
       } else {
-        this.clientService.obterTodosClientes().subscribe(x => { this.store.setData('clientes', x); });
+        this.clientService.obterTodosClientes().subscribe(x => {
+          this.store.setData('clientes', x);
+          this.listaClientes = x.sort((a, b) => a.nome.localeCompare(b.nome));
+        });
       }
     });
   }
-
   carregarFuncionarios() {
     this.store.getData('funcionarios').subscribe((value: any) => {
       if (value) {
@@ -200,10 +200,12 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   selecionarCliente(cliente: any) {
     if (cliente.selecionado) {
       this.pedido.cliente = cliente;
-      this.clientesFiltrados.forEach(c => c.selecionado = false);
       cliente.selecionado = true;
+      this.listaClientes.filter(c => c.selecionado == true && c.id != cliente.id).forEach(c => c.selecionado = false);
+      this.service.obterPedidosPendentesPorCliente(this.pedido.cliente.id).subscribe(x => this.pedidosPendentesCliente = x);
     } else {
       this.pedido.cliente = null;
+      this.pedidosPendentesCliente = [];
       cliente.selecionado = false;
     }
   }
