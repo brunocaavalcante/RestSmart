@@ -26,6 +26,7 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
   form!: FormGroup;
   pedido: any = { produtos: [] = [] };
   listaClientes: any[] = [];
+  clientesFiltrados: any[] = [];
   listaClientesBar = [];
   listaEntregadores: any[] = [];
   listaEntregadoresBar: any[] = [];
@@ -135,15 +136,6 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
     }
   }
 
-  adicionarCliente(nome: any) {
-    if (nome) {
-      this.pedido.cliente = this.listaClientes.find(x => x.nome == nome);
-      this.service.obterPedidosPendentesPorCliente(this.pedido.cliente.id).subscribe(x => {
-        this.pedidosPendentesCliente = x;
-      });
-    }
-  }
-
   novoCliente() {
     const componentType = NovoClienteComponent;
     const inputData = true;
@@ -196,6 +188,24 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit, AfterV
 
   decrementarQuantidade(item: any) {
     if (item.qtd > 1) item.qtd--;
+  }
+
+  filtrarClientes(event: any) {
+    const query = event.toLowerCase();
+    this.clientesFiltrados = this.listaClientes.filter((cliente: any) =>
+      cliente.nome.toLowerCase().includes(query) || cliente.telefone.includes(query)
+    );
+  }
+
+  selecionarCliente(cliente: any) {
+    if (cliente.selecionado) {
+      this.pedido.cliente = cliente;
+      this.clientesFiltrados.forEach(c => c.selecionado = false);
+      cliente.selecionado = true;
+    } else {
+      this.pedido.cliente = null;
+      cliente.selecionado = false;
+    }
   }
 
   salvar() {

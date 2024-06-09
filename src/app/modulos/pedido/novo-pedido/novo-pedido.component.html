@@ -46,14 +46,33 @@
                     <h1> Adicione um cliente</h1><br>
                     <div class="row">
                         <div class="col">
-                            <app-barra-pesquisa [placeholder]="'Pesquisar nome do cliente'" [itens]="listaClientesBar"
-                                [showBtn]="false" (pesquisaRealizada)="adicionarCliente($event)"></app-barra-pesquisa>
+                            <app-barra-pesquisa [placeholder]="'Pesquisar nome ou telefone do cliente'"
+                                [showBtn]="false" (pesquisaRealizada)="filtrarClientes($event)"></app-barra-pesquisa>
                         </div>
                         <div class="col-1">
                             <button mat-fab class="btn-pesquisa-icon" matTooltip="Novo Cliente"
                                 (click)="novoCliente()"><mat-icon>add</mat-icon>
                             </button>
                         </div>
+                    </div>
+                    <div class="table-container">
+                        <table *ngIf="clientesFiltrados.length > 0" class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th class="custom-cell"></th>
+                                    <th class="custom-cell" style="width: 30%;">Telefone</th>
+                                    <th class="custom-cell">Nome</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let cliente of clientesFiltrados">
+                                    <td class="custom-cell"><input type="checkbox" [(ngModel)]="cliente.selecionado"
+                                            (change)="selecionarCliente(cliente)"></td>
+                                    <td class="custom-cell">{{cliente.telefone | mask: '(00) 00000-0000'}}</td>
+                                    <td class="custom-cell">{{cliente.nome}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
 
                     <div *ngIf="pedido.cliente">

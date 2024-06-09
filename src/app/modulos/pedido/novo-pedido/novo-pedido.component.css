@@ -50,3 +50,20 @@
 .cursor-p {
     cursor: pointer;
 }
+
+.table-container {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 25px;
+}
+
+.custom-table {
+    border: 1px solid lightgray;
+    width: 100%;
+    table-layout: auto;
+}
+
+.custom-cell {
+    padding: 3px;
+    border: 1px solid lightgray;
+}

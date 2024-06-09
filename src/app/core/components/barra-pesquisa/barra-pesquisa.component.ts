@@ -29,7 +29,6 @@ export class BarraPesquisaComponent {
 
   pesquisar() {
     this.pesquisaRealizada.emit(this.selectedItem);
-    this.selectedItem = '';
   }
 
   keyPress(event: any) {

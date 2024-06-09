@@ -157,6 +157,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
 
   imprimir(pedido: any) {
     this.inputData = pedido;
+    pedido.trocoPara = pedido.trocoPara == '' ? 0 : pedido.trocoPara;
 
     if (pedido.status == 'Novo') {
       this.service.atualizarStatusPedido(pedido.id, 'Pendente');
@@ -190,7 +191,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     }
 
     if (this.nome) {
-      this.lista = this.lista.filter(x => x.cliente.nome == this.nome);
+      this.lista = this.lista.filter(x => x.cliente.nome.toUpperCase().includes(this.nome.toUpperCase()));
     }
 
     if (this.tipoPagamento) {

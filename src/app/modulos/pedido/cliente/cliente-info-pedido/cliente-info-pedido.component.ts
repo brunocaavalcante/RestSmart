@@ -77,7 +77,7 @@ export class ClienteInfoPedidoComponent extends BaseComponent implements OnInit,
           rua: x.cliente?.endereco?.logradouro ?? "",
           tipoPagamento: x.tipoPagamento?.id ?? "",
           troco: x.troco ?? false,
-          trocoPara: x.trocoPara ?? ""
+          trocoPara: x.trocoPara ?? 0
         });
         this.pedido = x;
       }

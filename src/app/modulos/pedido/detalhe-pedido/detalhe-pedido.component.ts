@@ -35,9 +35,11 @@ export class DetalhePedidoComponent extends BaseComponent {
       if (this.inputData.status == 'Novo') {
         this.pedidoService.atualizarStatusPedido(this.inputData.id, StatusPedidoModel.pendente);
       }
-      this.print.imprimir(this.inputData).subscribe(x => {
-        this.pedidoService.atualizarImpressoPedido(this.inputData.id, true);
-      });
+
+      this.inputData.trocoPara = this.inputData.trocoPara == '' ? 0 : this.inputData.trocoPara;
+
+      this.pedidoService.atualizarImpressoPedido(this.inputData.id, true);
+      this.print.imprimir(this.inputData).subscribe(x => { });
       this.dialogRef.close();
     }, 1000);
   }
