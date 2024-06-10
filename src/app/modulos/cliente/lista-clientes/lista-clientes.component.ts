@@ -23,7 +23,6 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
   pageIndex: number = 0;
   lista: any[] = [];
   listaAux: any[] = [];
-  itens: any[] = [];
 
   constructor(router: Router, store: LocalStore, private service: ClienteService,
     dialog: MatDialog, private spinner: NgxSpinnerService,) {
@@ -35,7 +34,6 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
       this.spinner.show();
       if (value) {
         this.lista = value; this.listaAux = value;
-        this.itens = value.map((x: { nome: any; }) => x.nome);
       }
       else this.obterClientes();
       this.spinner.hide();
@@ -45,8 +43,8 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
 
   obterClientes() {
     this.service.obterTodosClientes().subscribe(value => {
-      this.lista = value; this.listaAux = value;
-      this.itens = value.map(x => x.nome);
+      this.lista = value.sort((a: any, b: any) => a.nome.localeCompare(b.nome));
+      this.listaAux = value.sort((a: any, b: any) => a.nome.localeCompare(b.nome));
       this.store.setData('clientes', value);
     });
   }
@@ -66,7 +64,7 @@ export class ListaClientesComponent extends BaseComponent implements OnInit {
 
   pesquisar(value: any) {
     if (value && value != '') {
-      this.lista = this.listaAux.filter(x => x.nome.includes(value));
+      this.lista = this.listaAux.filter(x => x.nome.toUpperCase().includes(value.toUpperCase()) || x.telefone.includes(value));
     } else {
       this.lista = this.listaAux;
     }

@@ -20,7 +20,7 @@ export class ClienteService extends BaseService {
                         throw new Error('Usuário não encontrado');
                     }
                 }),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -33,7 +33,7 @@ export class ClienteService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -48,7 +48,7 @@ export class ClienteService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 

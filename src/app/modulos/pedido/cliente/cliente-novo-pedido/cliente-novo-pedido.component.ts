@@ -5,6 +5,7 @@ import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { PedidoModel } from 'src/app/core/models/pedido.model';
 import { ProdutoModel } from 'src/app/core/models/produto.model';
+import { AdmService } from 'src/app/core/services/adm.service';
 import { ProdutoService } from 'src/app/core/services/produto.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 
@@ -18,8 +19,11 @@ export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit 
   categories: any[] = ["Refeições", "Porções", "Bebidas", "Sobremesas"];
   cartItems: number[] = [];
   pedido!: PedidoModel;
+  lojaOpen: boolean = true;
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private produtoService: ProdutoService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private produtoService: ProdutoService,
+    private admService: AdmService
+  ) {
     super(route, store, dialog);
     this.pedido = Object.assign({}, this.pedido);
   }
@@ -29,6 +33,11 @@ export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit 
     this.pedido.produtos = [];
     this.obterProdutos();
     this.obterPedido();
+    this.carregarLoja();
+  }
+
+  carregarLoja() {
+    this.admService.obterLojas().subscribe((x: any) => { this.lojaOpen = x[0].status; });
   }
 
   obterPedido() {

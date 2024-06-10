@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { NgxSpinnerService } from 'ngx-spinner';
 import { BaseComponent } from 'src/app/core/components/base.component';
+import { AdmService } from 'src/app/core/services/adm.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { ProdutoService } from 'src/app/core/services/produto.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
@@ -18,19 +19,26 @@ export class HomeComponent extends BaseComponent implements OnInit {
   listaTipoPagemento: any[] = [];
   lista: any[] = [];
   listaPratosMaisVendido: any[] = [];
+  lojaOpen: boolean = false;
 
-  constructor(private serviceCategoria: ProdutoService, private pedidoService: PedidoService, route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService) {
+  constructor(private serviceCategoria: ProdutoService, private pedidoService: PedidoService, route: Router,
+    store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private admService: AdmService) {
     super(route, store, dialog);
   }
 
   ngOnInit(): void {
     this.spinner.show();
     setTimeout(() => {
+      this.carregarLoja();
       this.carregaCategoriasProduto();
       this.carregarTipoPagamento();
       this.carregarPedidos();
       this.spinner.hide();
     });
+  }
+
+  carregarLoja() {
+    this.admService.obterLojas().subscribe((x: any) => { this.lojaOpen = x[0].status; console.log(this.lojaOpen); });
   }
 
   carregaCategoriasProduto() {
@@ -46,6 +54,10 @@ export class HomeComponent extends BaseComponent implements OnInit {
 
   carregarTipoPagamento() {
     this.pedidoService.obterTiposPagamento().subscribe(x => this.listaTipoPagemento = x);
+  }
+
+  updateStatusLoja() {
+    this.admService.alterarStatusLoja(this.lojaOpen);
   }
 
   carregaPratosMaisVendidos() {

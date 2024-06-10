@@ -33,3 +33,12 @@ hr {
     color: #333;
     margin-top: 1em;
 }
+
+.background {
+    background-image: url('../../../../../assets/imagens/loja-fechada.png');
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    height: 100%;
+    margin: 0;
+}

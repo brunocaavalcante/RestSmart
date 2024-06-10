@@ -28,6 +28,7 @@ import { DespesaService } from './core/services/despesa.service';
 import { PrintService } from './core/services/print.service';
 import { NotificacaoService } from './core/services/notificacoes.service';
 import { GeocodingService } from './core/services/geocoding.service';
+import { AdmService } from './core/services/adm.service';
 
 @NgModule({
   declarations: [
@@ -50,7 +51,7 @@ import { GeocodingService } from './core/services/geocoding.service';
     NgxSpinnerModule,
   ],
   providers: [
-    UsuarioGuard, FuncionarioService, PedidoService, DespesaService, NotificacaoService,
+    UsuarioGuard, FuncionarioService, PedidoService, DespesaService, NotificacaoService, AdmService,
     EnderecoService, UsuarioService, LocalStore, ClienteService, PrintService, GeocodingService,
     ProdutoService, provideEnvironmentNgxMask()
   ],

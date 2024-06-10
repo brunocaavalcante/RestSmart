@@ -1,4 +1,7 @@
-<div class="container">
+<div *ngIf="!lojaOpen" class="background">
+</div>
+
+<div class="container" *ngIf="lojaOpen">
     <mat-tab-group mat-stretch-tabs class="mt-5">
         <mat-tab class="mt-2" *ngFor="let category of categories" label="{{ category }}">
             <div class="row scrollable-list">
