@@ -71,6 +71,7 @@ export class ResumoPedidoComponent extends BaseComponent implements OnInit {
     if (this.pedido) {
       this.pedido.dataCadastro = incluirHoraDate(obterData());
       this.pedido.status = StatusPedidoModel.novo;
+      this.pedido.pedidoApp = true;
 
       this.clienteService.obterClientePorTelefone(this.pedido.cliente.telefone).subscribe(x => {
         if (!x || x.length == 0) {

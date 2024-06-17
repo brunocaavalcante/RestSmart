@@ -16,7 +16,7 @@ import { LocalStore } from 'src/app/core/stores/local.store';
 })
 export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit {
   products: ProdutoModel[] = [];
-  categories: any[] = ["Refeições", "Porções", "Bebidas", "Sobremesas"];
+  categories: any[] = [];
   cartItems: number[] = [];
   pedido!: PedidoModel;
   lojaOpen: boolean = true;
@@ -31,9 +31,16 @@ export class ClienteNovoPedidoComponent extends BaseComponent implements OnInit 
   ngOnInit(): void {
     this.pedido = this.pedido ?? Object.assign({}, this.pedido);
     this.pedido.produtos = [];
+    this.carregarCategorias();
     this.obterProdutos();
     this.obterPedido();
     this.carregarLoja();
+  }
+
+  carregarCategorias() {
+    this.produtoService.obterCategorias().subscribe(x => {
+      this.categories = x.sort((a: any, b: any) => a.order - b.order).map(x => x.nome);
+    });
   }
 
   carregarLoja() {
