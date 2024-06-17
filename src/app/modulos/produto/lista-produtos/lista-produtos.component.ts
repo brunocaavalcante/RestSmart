@@ -84,7 +84,7 @@ export class ListaProdutosComponent extends BaseComponent implements OnInit {
       if (item == "") {
         this.listaFiltrada$.next(produtos);
       } else {
-        const listaFiltrada = produtos.filter(produto => produto.nome == item);
+        const listaFiltrada = produtos.filter(produto => produto.nome.toLocaleUpperCase().includes(item.toLocaleUpperCase()));
         this.listaFiltrada$.next(listaFiltrada);
       }
     });
