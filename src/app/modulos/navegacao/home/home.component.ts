@@ -20,6 +20,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
   lista: any[] = [];
   listaPratosMaisVendido: any[] = [];
   lojaOpen: boolean = false;
+  qtdPedidoApp = 0;
 
   constructor(private serviceCategoria: ProdutoService, private pedidoService: PedidoService, route: Router,
     store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private admService: AdmService) {
@@ -49,7 +50,10 @@ export class HomeComponent extends BaseComponent implements OnInit {
 
   carregarPedidos() {
     this.pedidoService.obterPedidosPorData(new Date(), new Date())
-      .subscribe(x => { this.lista = x; this.carregaPratosMaisVendidos(); });
+      .subscribe(x => {
+        this.lista = x; this.carregaPratosMaisVendidos();
+        this.qtdPedidoApp = this.lista.filter((x: any) => x.pedidoApp).length;
+      });
   }
 
   carregarTipoPagamento() {
