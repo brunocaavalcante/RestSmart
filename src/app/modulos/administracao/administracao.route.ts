@@ -5,6 +5,7 @@ import { MenuAdmComponent } from "./menu-adm/menu-adm.component";
 import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
 import { ListaFuncionariosComponent } from "./funcionario/lista-funcionarios/lista-funcionarios.component";
 import { NovoFuncionarioComponent } from "./funcionario/novo-funcionario/novo-funcionario.component";
+import { WhatsAppComponent } from "./whats-app/whats-app.component";
 
 const router: Routes = [
     {
@@ -21,6 +22,9 @@ const router: Routes = [
             {
                 path: 'funcionario/cadastro', component: NovoFuncionarioComponent,
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            },
+            {
+                path: 'disparar-whatsapp', component: WhatsAppComponent
             },
         ]
     }

@@ -1,0 +1,13 @@
+.product-image {
+    width: 100%;
+    height: auto;
+    border-radius: 6%;
+    cursor: pointer;
+    display: block;
+}
+
+.add-img {
+    font-size: 10em;
+    cursor: pointer;
+    color: #c7c6d5;
+}

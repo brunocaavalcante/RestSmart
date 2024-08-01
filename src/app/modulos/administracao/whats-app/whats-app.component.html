@@ -1,0 +1,55 @@
+<ngx-spinner type="ball-scale-multiple" size="large" [fullScreen]="true">
+    <p style="color: white"> Carregando... </p>
+</ngx-spinner>
+
+<div class="container pt-5">
+    <h1>Disparar WhatsApp </h1>
+    <button class="btn btn-primary" (click)="checkConnection()">Verifica Conexão</button>
+    <button class="btn btn-primary" *ngIf="showBtnQrCode" (click)="gerarQRCode()">Gerar QR-Code</button>
+
+    <div class="mt-5" *ngIf="authenticated">
+
+        <form novalidate (ngSubmit)="enviarMenssagem()" [formGroup]="form">
+            <div class="row mb-3">
+                <div class="col">
+                    <div class="mb-3 form-floating form-group h-100">
+                        <input type="text" class="form-control" formControlName="message" id="message" name="message"
+                            style="height: 100%" [ngClass]="{ 'is-invalid': displayMessage['message'] }" />
+                        <label class="control-label" class="control-label" for="message">Mensagem</label>
+                        <span class="text-danger" *ngIf="displayMessage['message']">
+                            <p [innerHTML]="displayMessage['message']"></p>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-3">
+                    <div class="card align-items-center h-100">
+                        <div class="card-body p-0">
+                            <label class="file-upload-button">
+                                <span *ngIf="!downloadURL" class="material-symbols-outlined add-img"
+                                    matTooltip="Adicionar imagem à mensagem">
+                                    add_photo_alternate
+                                </span>
+                                <input type="file" (change)="onFileSelected($event)" style="display: none;">
+                            </label>
+                            <label class="file-upload-button">
+                                <div *ngIf="downloadURL as url" class="text-center">
+                                    <img [src]="url" alt="Imagem" matTooltip="Alterar imagem" class="product-image">
+                                </div>
+                                <input type="file" (change)="onFileSelected($event)" style="display: none;">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Enviar Mensagem</button>
+        </form>
+    </div>
+
+    <div *ngIf="!authenticated && qrCodeText">
+        <h2>Escaneie o QR code para autenticar:</h2>
+        <qrcode [qrdata]="qrCodeText" [width]="256" [errorCorrectionLevel]="'M'"></qrcode>
+        <p>Após a conexão, clique no botão Verificar Conexão para sincronizar:</p>
+    </div>
+</div>

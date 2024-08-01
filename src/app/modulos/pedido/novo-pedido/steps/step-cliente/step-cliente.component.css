@@ -1,0 +1,27 @@
+.table-container {
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 25px;
+}
+
+.custom-table {
+    border: 1px solid lightgray;
+    width: 100%;
+    table-layout: auto;
+}
+
+.custom-cell {
+    padding: 3px;
+    border: 1px solid lightgray;
+}
+
+.btn-pesquisa-icon {
+    color: white;
+    background-color: var(--d-azul);
+}
+
+.row-custom {
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    padding: 5px;
+}

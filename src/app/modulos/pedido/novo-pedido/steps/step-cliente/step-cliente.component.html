@@ -1,0 +1,82 @@
+<div class="me-4 mb-5">
+    <h1> Adicione um cliente</h1><br>
+    <div class="row">
+        <div class="col">
+            <app-barra-pesquisa [placeholder]="'Pesquisar nome ou telefone do cliente'" [showBtn]="false"
+                (pesquisaRealizada)="filtrarClientes($event)"></app-barra-pesquisa>
+        </div>
+        <div class="col-1">
+            <button mat-fab class="btn-pesquisa-icon" matTooltip="Novo Cliente"
+                (click)="novoCliente()"><mat-icon>add</mat-icon>
+            </button>
+        </div>
+    </div>
+    <div class="table-container">
+        <table *ngIf="clientesFiltrados.length > 0" class="custom-table">
+            <thead>
+                <tr>
+                    <th class="custom-cell"></th>
+                    <th class="custom-cell" style="width: 30%;">Telefone</th>
+                    <th class="custom-cell">Nome</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let cliente of clientesFiltrados">
+                    <td class="custom-cell"><input type="checkbox" [(ngModel)]="cliente.selecionado"
+                            (change)="selecionarCliente(cliente)"></td>
+                    <td class="custom-cell">{{cliente.telefone | mask: '(00) 00000-0000'}}</td>
+                    <td class="custom-cell">{{cliente.nome}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="pedido.cliente">
+        <form [formGroup]="clienteForm" (ngSubmit)="openDialogConfirmarSalvar()">
+            <div class="row row-custom mb-2 p-3">
+                <div class="col">
+                    <label><b>Nome:</b></label>
+                    <input formControlName="nome" class="form-control" [disabled]="!isEditing" /><br>
+
+                    <label><b>Telefone:</b></label>
+                    <input formControlName="telefone" class="form-control" [disabled]="!isEditing" /><br>
+
+                    <div formGroupName="endereco">
+                        <label><b>CEP:</b></label>
+                        <input formControlName="cep" class="form-control" [disabled]="!isEditing" /><br>
+
+                        <label><b>Bairro:</b></label>
+                        <input formControlName="bairro" class="form-control" [disabled]="!isEditing" /><br>
+
+                        <label><b>Rua:</b></label>
+                        <input formControlName="logradouro" class="form-control" [disabled]="!isEditing" /><br>
+
+                        <label><b>Nº:</b></label>
+                        <input formControlName="numero" class="form-control" [disabled]="!isEditing" /><br>
+
+                        <label><b>Complemento:</b></label>
+                        <input formControlName="complemento" class="form-control" [disabled]="!isEditing" /><br>
+                    </div>
+                </div>
+                <div class="col-2">
+                    <button mat-icon-button type="button" (click)="toggleEdit()">
+                        <mat-icon>{{ isEditing ? 'check' : 'edit' }}</mat-icon>
+                    </button>
+                    <span class="material-symbols-outlined icon-map align-center"
+                        (click)="abrirGoogleMaps(pedido.cliente.endereco.logradouro, pedido.cliente.endereco.numero);"
+                        matTooltip="Abrir no google maps">travel_explore</span>
+                </div>
+            </div>
+            <div *ngIf="pedidosPendentesCliente.length > 0" class="mt-5">
+                <h3 class="align-center">Pedidos pendentes do cliente:</h3>
+                <hr>
+                <div class="row mb-2" *ngFor="let p of pedidosPendentesCliente">
+                    <div class="col-5">{{ p.dataCadastro | timestampToDate }}</div>
+                    <div class="col">{{ formataValor(p.valorTotal)}}</div>
+                    <div class="col">{{ p.status }}</div>
+                </div>
+            </div>
+            <button type="submit" *ngIf="isEditing" class="btn btn-primary">Salvar</button>
+        </form>
+    </div>
+</div>

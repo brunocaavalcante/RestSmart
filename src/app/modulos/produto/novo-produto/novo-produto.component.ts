@@ -34,7 +34,6 @@ export class NovoProdutoComponent extends BaseComponent implements OnInit, After
     private fb: FormBuilder, private storage: AngularFireStorage, private spinner: NgxSpinnerService) {
     super(router, store, dialog);
 
-
     this.validationMessages = {
       nome: {
         required: 'Campo obrigatório!',

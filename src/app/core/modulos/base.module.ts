@@ -10,6 +10,7 @@ import { TimestampToDatePipe } from '../pipes/timestamp-to-date.pipe';
 import { OrderByPipe } from '../pipes/orderby.pipe';
 import { NumberOnlyDirective } from '../diretivas/number-only';
 import { CustomDatePipe } from '../pipes/customDate.pipe';
+import { QRCodeModule } from 'angularx-qrcode';
 
 
 const COMPONENTS = [
@@ -33,7 +34,8 @@ const MODULES = [
   TypeaheadModule.forRoot(),
   MatIconModule,
   MatButtonModule,
-  NgxSpinnerModule
+  NgxSpinnerModule,
+  QRCodeModule
 ]
 
 @NgModule({

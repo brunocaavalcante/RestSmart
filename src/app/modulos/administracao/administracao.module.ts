@@ -10,9 +10,10 @@ import { DetalheFuncionarioComponent } from './funcionario/detalhe-funcionario/d
 import { BaseModule } from 'src/app/core/modulos/base.module';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 import { GerenciaCargoComponent } from './funcionario/gerencia-cargo/gerencia-cargo.component';
+import { WhatsAppComponent } from './whats-app/whats-app.component';
 
 @NgModule({
-  declarations: [AdministracaoAppComponent, MenuAdmComponent, ListaFuncionariosComponent, NovoFuncionarioComponent, DetalheFuncionarioComponent, GerenciaCargoComponent],
+  declarations: [AdministracaoAppComponent, MenuAdmComponent, ListaFuncionariosComponent, NovoFuncionarioComponent, DetalheFuncionarioComponent, GerenciaCargoComponent, WhatsAppComponent],
   imports: [
     CommonModule,
     AdministracaoRoutingModule,
