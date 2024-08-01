@@ -37,7 +37,6 @@ export class DetalhePedidoComponent extends BaseComponent {
       }
 
       this.inputData.trocoPara = this.inputData.trocoPara == '' ? 0 : this.inputData.trocoPara;
-
       this.pedidoService.atualizarImpressoPedido(this.inputData.id, true);
       this.print.imprimir(this.inputData).subscribe(x => { });
       this.dialogRef.close();

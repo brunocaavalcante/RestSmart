@@ -28,6 +28,7 @@
                         <div class="col-12 col-sm"><span>Observação: {{inputData.observacao}}</span></div>
                     </div>
                 </div>
+                <hr>
 
                 <!-- Detalhes do Pedido -->
                 <div class="mb-4">
@@ -55,6 +56,7 @@
                         <div class="col">Taxa de Entrega:</div>
                         <div class="col-4">{{formataValor(inputData?.taxaEntrega)}}</div>
                     </div>
+
                     <div class="row mt-2">
                         <div class="col"><span>Total</span></div>
                         <div class="col-4"><span>{{formataValor(inputData.valorTotal)}}</span></div>
@@ -62,10 +64,22 @@
                 </div>
 
                 <!-- Detalhes do Pedido -->
+                <hr>
                 <div class="mb-2">
-                    <h4 class="mb-2 title">Forma de pagamento</h4>
                     <div class="row">
-                        <div class="col"><span>{{inputData.tipoPagamento.nome}}</span></div>
+                        <div class="col">
+                            <span class="title me-4">Forma de pagamento</span>
+                            <span>{{inputData.tipoPagamento.nome}}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-2" *ngIf="inputData.troco">
+                    <div class="row">
+                        <div class="col">
+                            <span class="title me-4">Troco</span>
+                            <span>{{formataValor(inputData.trocoPara - inputData.valorTotal)}}</span>
+                        </div>
                     </div>
                 </div>
             </div>
