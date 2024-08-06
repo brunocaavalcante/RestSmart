@@ -26,6 +26,9 @@ export class HomeComponent extends BaseComponent implements OnInit {
     store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private admService: AdmService) {
     super(route, store, dialog);
   }
+  totalGeral: string = "";
+  totalStatus: { [key: string]: string } = {};
+  totalTipoPagamento: { [id: number]: string } = {};
 
   ngOnInit(): void {
     this.spinner.show();
@@ -51,8 +54,12 @@ export class HomeComponent extends BaseComponent implements OnInit {
   carregarPedidos() {
     this.pedidoService.obterPedidosPorData(new Date(), new Date())
       .subscribe(x => {
-        this.lista = x; this.carregaPratosMaisVendidos();
+        this.lista = x;
         this.qtdPedidoApp = this.lista.filter((x: any) => x.pedidoApp).length;
+        this.carregaPratosMaisVendidos();
+        this.calculaTotalPorStatus();
+        this.calculaTotalPorTipoPagamento();
+        this.retornaTotalPagamento();
       });
   }
 
@@ -103,32 +110,37 @@ export class HomeComponent extends BaseComponent implements OnInit {
     return qtdProdutos;
   }
 
-  retornaTotalPorTipoPagamento(id: any) {
-    const listaAux = this.lista.filter(pedido => pedido.tipoPagamento.id == id);
-
-    const valor = listaAux.reduce((total, item) => {
-      total += item.valorTotal;
-      return total;
-    }, 0);
-
-    return valor;
-  }
-
   retornaTotalPagamento() {
-    return this.lista.reduce((total, item) => {
-      total += item.valorTotal;
-      return total;
-    }, 0);
+    let total = 0;
+
+    this.lista.forEach(item => {
+      if (item.valorTotal > 0) total += item.valorTotal;
+    });
+
+    this.totalGeral = this.formataValor(total);
   }
 
-  retornaTotalPorStatus(status: any) {
-    const listaAux = this.lista.filter(pedido => pedido.status == status);
+  retornaTotalPorStatus(status: string) {
+    const total = this.lista
+      .filter(pedido => pedido.status === status)
+      .reduce((sum, pedido) => sum + (pedido.valorTotal > 0 ? pedido.valorTotal : 0), 0);
+    this.totalStatus[status] = this.formataValor(total);
+  }
 
-    const valor = listaAux.reduce((total, item) => {
-      total += item.valorTotal;
-      return total;
-    }, 0);
+  retornaTotalPorTipoPagamento(id: number) {
+    const total = this.lista
+      .filter(pedido => pedido.tipoPagamento.id === id)
+      .reduce((sum, pedido) => sum + (pedido.valorTotal > 0 ? pedido.valorTotal : 0), 0);
+    this.totalTipoPagamento[id] = this.formataValor(total ?? 0);
+  }
 
-    return valor;
+  calculaTotalPorStatus() {
+    const statuses = new Set(this.lista.map(pedido => pedido.status));
+    statuses.forEach(status => this.retornaTotalPorStatus(status));
+  }
+
+  calculaTotalPorTipoPagamento() {
+    const tiposPagamento = new Set(this.lista.map(pedido => pedido.tipoPagamento.id));
+    tiposPagamento.forEach(tipoPagamento => this.retornaTotalPorTipoPagamento(tipoPagamento));
   }
 }

@@ -137,6 +137,7 @@ export class StepResumoComponent extends BaseComponent implements OnInit {
       this.pedido.tipoPagamento = this.listaTipoPagamento.find(x => x.id == this.pedido.tipoPagamento);
       this.pedido.desconto = super.stringToDecimal(this.pedido.desconto) ?? 0;
       this.pedido.acrescimo = super.stringToDecimal(this.pedido.acrescimo) ?? 0;
+      this.pedido.taxaEntrega = super.stringToDecimal(this.pedido.taxaEntrega) ?? 0;
       this.pedido.dataCadastro = incluirHoraDate(this.pedido.dataCadastro);
       this.pedido.usuario = this.usuario;
 

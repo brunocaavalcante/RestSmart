@@ -42,6 +42,12 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   tipoPagamento: string = "";
   nome: string = "";
   inputData: any;
+  totalDebito: string = '';
+  totalCredito: string = '';
+  totalDinheiro: string = '';
+  totalPix: string = '';
+  totalFiado: string = '';
+  totalGeral: string = '';
 
   constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: PedidoService, private clienteService: ClienteService, private funcionarioService: FuncionarioService, private fb: FormBuilder, private print: PrintService) {
     super(route, store, dialog);
@@ -110,6 +116,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
         this.listaAux = x;
         this.filtraPesquisa();
         this.playNotificationSound();
+        this.calculaTotais();
       });
   }
 
@@ -164,7 +171,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     }
     setTimeout(() => {
       this.service.atualizarImpressoPedido(pedido.id, true);
-      this.print.imprimir(pedido).subscribe(x => { });
+      this.print.imprimir(pedido).subscribe(x => { console.log(x); });
     }, 1000);
   }
 
@@ -231,15 +238,33 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     });
   }
 
-  calculaTotais(tipo: string) {
-    var valor = 0;
-    this.lista.forEach(x => {
-      if (x.tipoPagamento.nome == tipo) {
-        valor += x.valorTotal;
-      }
+  calculaTotais() {
+    let totalDebito = 0;
+    let totalCredito = 0;
+    let totalDinheiro = 0;
+    let totalPix = 0;
+    let totalFiado = 0;
+    let totalGeral = 0;
 
-      if (tipo == 'Total') valor += x.valorTotal;
+    this.lista.forEach(x => {
+      if (x.valorTotal > 0) {
+        totalGeral += x.valorTotal;
+
+        switch (x.tipoPagamento.nome) {
+          case 'Cartão de Debito': totalDebito += x.valorTotal; break;
+          case 'Cartão de Crédito': totalCredito += x.valorTotal; break;
+          case 'Dinheiro': totalDinheiro += x.valorTotal; break;
+          case 'Pix': totalPix += x.valorTotal; break;
+          case 'Fiado': totalFiado += x.valorTotal; break;
+        }
+      }
     });
-    return this.formataValor(valor);
+
+    this.totalDebito = this.formataValor(totalDebito);
+    this.totalCredito = this.formataValor(totalCredito);
+    this.totalDinheiro = this.formataValor(totalDinheiro);
+    this.totalPix = this.formataValor(totalPix);
+    this.totalFiado = this.formataValor(totalFiado);
+    this.totalGeral = this.formataValor(totalGeral);
   }
 }
