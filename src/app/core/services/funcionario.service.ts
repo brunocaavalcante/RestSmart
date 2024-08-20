@@ -20,7 +20,7 @@ export class FuncionarioService extends BaseService {
                         throw new Error('Funcionario não encontrado');
                     }
                 }),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -33,7 +33,7 @@ export class FuncionarioService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -58,7 +58,7 @@ export class FuncionarioService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 

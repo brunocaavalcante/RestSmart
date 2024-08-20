@@ -22,7 +22,7 @@ export class DespesaService extends BaseService {
                         throw new Error('despesa não encontrada');
                     }
                 }),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -43,7 +43,7 @@ export class DespesaService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -69,7 +69,7 @@ export class DespesaService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 
@@ -94,7 +94,7 @@ export class DespesaService extends BaseService {
                         data.id = a.payload.doc.id;
                         return data;
                     })),
-                catchError(super.serviceError)
+                catchError(this.serviceError)
             );
     }
 }
