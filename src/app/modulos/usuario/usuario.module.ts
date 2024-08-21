@@ -6,7 +6,6 @@ import { NgxMaskDirective, NgxMaskPipe, provideNgxMask } from 'ngx-mask';
 import { BaseModule } from 'src/app/core/modulos/base.module';
 import { CadastroUsuarioComponent } from './cadastro-usuario/cadastro-usuario.component';
 import { ListaUsuariosComponent } from './lista-usuarios/lista-usuarios.component';
-import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { MeuPerfilComponent } from './meu-perfil/meu-perfil.component';
 import { NotificacoesComponent } from './notificacoes/notificacoes.component';
 
@@ -23,8 +22,7 @@ import { NotificacoesComponent } from './notificacoes/notificacoes.component';
     UsuarioRoutingModule,
     NgxMaskDirective,
     NgxMaskPipe,
-    BaseModule,
-    AngularMaterialModule
+    BaseModule
   ],
   providers: [provideNgxMask()]
 })

@@ -1,0 +1,8 @@
+<div class="chip-container">
+    <div class="chips-wrapper">
+        <mat-chip *ngFor="let tab of tabs; let i = index" class="chip" [ngClass]="{ 'active': selectedTab === i }"
+            (click)="change(tab, i)">
+            <span class="txt">{{ tab }}</span>
+        </mat-chip>
+    </div>
+</div>

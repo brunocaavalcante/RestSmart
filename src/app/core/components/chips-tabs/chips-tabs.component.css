@@ -1,0 +1,36 @@
+.chip-container {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    overflow-x: hidden;
+    width: 100%;
+    margin: 20px 0px;
+}
+
+.chips-wrapper {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding-bottom: 10px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.chips-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.chip {
+    margin: 0 4px;
+    cursor: pointer;
+}
+
+.chip.active {
+    background-color: #f45d0a;
+    border-color: #c04808;
+}
+
+.chip.active span {
+    color: white;
+    font-weight: bolder;
+}

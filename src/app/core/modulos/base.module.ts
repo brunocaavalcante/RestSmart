@@ -11,10 +11,13 @@ import { OrderByPipe } from '../pipes/orderby.pipe';
 import { NumberOnlyDirective } from '../diretivas/number-only';
 import { CustomDatePipe } from '../pipes/customDate.pipe';
 import { QRCodeModule } from 'angularx-qrcode';
+import { ChipsTabsComponent } from '../components/chips-tabs/chips-tabs.component';
+import { AngularMaterialModule } from './angular-material.module';
 
 
 const COMPONENTS = [
-  BarraPesquisaComponent
+  BarraPesquisaComponent,
+  ChipsTabsComponent
 ]
 
 const PIPES = [
@@ -32,8 +35,7 @@ const MODULES = [
   FormsModule,
   ReactiveFormsModule,
   TypeaheadModule.forRoot(),
-  MatIconModule,
-  MatButtonModule,
+  AngularMaterialModule,
   NgxSpinnerModule,
   QRCodeModule
 ]

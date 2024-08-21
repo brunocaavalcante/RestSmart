@@ -4,7 +4,6 @@ import { ProdutoAppComponent } from './produto.app.component';
 import { ProdutoRoutingModule } from './produto.route';
 import { NovoProdutoComponent } from './novo-produto/novo-produto.component';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
-import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { NovaCategoriaProdutoComponent } from './nova-categoria-produto/nova-categoria-produto.component';
 import { ListaProdutosComponent } from './lista-produtos/lista-produtos.component';
 import { BaseModule } from 'src/app/core/modulos/base.module';
@@ -18,7 +17,6 @@ import { CardapioDiaComponent } from './cardapio-dia/cardapio-dia.component';
     ProdutoRoutingModule,
     NgxMaskDirective,
     NgxMaskPipe,
-    AngularMaterialModule,
     BaseModule
   ],
   exports: [ListaProdutosComponent]

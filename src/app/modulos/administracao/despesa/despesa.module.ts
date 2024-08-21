@@ -1,6 +1,4 @@
 import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { AngularMaterialModule } from 'src/app/core/modulos/angular-material.module';
 import { BaseModule } from 'src/app/core/modulos/base.module';
 import { NgxMaskDirective, NgxMaskPipe } from 'ngx-mask';
 import { DespesaRoutingModule } from './despesa.route';
@@ -21,7 +19,6 @@ import { DetalheDespesaComponent } from './detalhe-despesa/detalhe-despesa.compo
     DetalheDespesaComponent
   ],
   imports: [
-    AngularMaterialModule,
     NgxMaskDirective,
     NgxMaskPipe,
     DespesaRoutingModule,
