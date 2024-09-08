@@ -6,4 +6,5 @@ export interface EnderecoModel {
     logradouro: string;
     complemento: string;
     numero: string;
+    taxaEntrega: number;
 }

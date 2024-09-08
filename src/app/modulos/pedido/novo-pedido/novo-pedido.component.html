@@ -11,7 +11,7 @@
     <mat-drawer [opened]="showFiller" #drawer class="example-sidenav" style="max-width: 30%;" mode="side"
         position="end">
 
-        <mat-stepper [linear]="true" #stepper>
+        <mat-stepper [linear]="true" #stepper (selectionChange)="onStepChange($event)">
 
             <mat-step [completed]="pedido?.produtos?.length > 0">
                 <ng-template matStepLabel>Itens</ng-template>
@@ -46,7 +46,7 @@
             </mat-step>
 
             <mat-step label="Resumo">
-                <app-step-resumo [pedido]="pedido"></app-step-resumo>
+                <app-step-resumo #stepResumo [pedido]="pedido"></app-step-resumo>
             </mat-step>
         </mat-stepper>
     </mat-drawer>

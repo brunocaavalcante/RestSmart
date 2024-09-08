@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { FuncionarioService } from 'src/app/core/services/funcionario.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
+import { StepResumoComponent } from './steps/step-resumo/step-resumo.component';
 
 @Component({
   selector: 'app-novo-pedido',
@@ -12,6 +13,7 @@ import { LocalStore } from 'src/app/core/stores/local.store';
   styleUrls: ['./novo-pedido.component.css']
 })
 export class NovoPedidoComponent extends BaseComponent implements OnInit {
+  @ViewChild('stepResumo') stepResumo!: StepResumoComponent;
   pedido: any = { produtos: [] = [] };
   listaEntregadores: any[] = [];
   listaEntregadoresBar: any[] = [];
@@ -77,5 +79,12 @@ export class NovoPedidoComponent extends BaseComponent implements OnInit {
 
   decrementarQuantidade(item: any) {
     if (item.qtd > 1) item.qtd--;
+  }
+
+  onStepChange(event: any) {
+    const stepIndex = event.selectedIndex;
+    if (stepIndex === 2 && this.stepResumo) {
+      this.stepResumo.inicializarTaxaEntrega();
+    }
   }
 }

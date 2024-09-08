@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
 import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { EnderecoService } from 'src/app/core/services/endereco.service';
 import { PedidoService } from 'src/app/core/services/pedido.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
 import { incluirHoraDate, obterData, timeStampToDate } from 'src/app/core/ultils/ultils';
@@ -27,6 +28,7 @@ export class StepResumoComponent extends BaseComponent implements OnInit {
     store: LocalStore,
     dialog: MatDialog,
     private service: PedidoService,
+    private enderecoService: EnderecoService,
     private fb: FormBuilder
   ) {
     super(route, store, dialog);
@@ -73,7 +75,7 @@ export class StepResumoComponent extends BaseComponent implements OnInit {
         tipoPagamento: this.pedido.tipoPagamento?.id || '',
         desconto: this.pedido.desconto ?? 0,
         acrescimo: this.pedido.acrescimo ?? 0,
-        taxaEntrega: this.pedido.taxaEntrega ?? 0,
+        taxaEntrega: this.pedido.taxaEntrega ?? this.pedido.cliente.endereco.taxaEntrega ?? 0,
         dataCadastro: this.retornaData()
       });
     } else {
@@ -99,6 +101,26 @@ export class StepResumoComponent extends BaseComponent implements OnInit {
 
   incluirTaxaEntrega(event: any) {
     this.pedido.taxaEntrega = super.stringToDecimal(event.target.value);
+
+    if (!this.pedido.cliente.endereco.taxaEntrega) {
+      this.pedido.cliente.endereco.taxaEntrega = this.pedido.taxaEntrega;
+      this.enderecoService.atualizarTaxaEntregaEndereco(this.pedido.cliente);
+    }
+  }
+
+  inicializarTaxaEntrega() {
+    this.pedido.taxaEntrega = this.pedido.taxaEntrega ?? this.pedido.cliente.endereco.taxaEntrega ?? 0
+    this.form.controls["taxaEntrega"].setValue(this.pedido.taxaEntrega);
+  }
+
+  changePagamento(event: any) {
+    const tipoSelecionado = this.listaTipoPagamento.find(tipo => tipo.id === event.target.value);
+
+    if (tipoSelecionado?.nome === "Vale Refeição") {
+      this.pedido.acrescimo = (this.pedido.acrescimo ?? 0) + 2.00;
+    }
+
+    this.form.controls["acrescimo"].setValue(this.pedido.acrescimo);
   }
 
   calulaTotalPedido() {

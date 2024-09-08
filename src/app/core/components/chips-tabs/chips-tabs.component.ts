@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 interface Tab {
   label: string;
@@ -8,7 +8,7 @@ interface Tab {
 @Component({
   selector: 'app-chips-tabs',
   templateUrl: './chips-tabs.component.html',
-  styleUrls: ['./chips-tabs.component.css'] // Corrigido o typo 'styleUrls'
+  styleUrls: ['./chips-tabs.component.css']
 })
 export class ChipsTabsComponent {
   @Input()
