@@ -56,7 +56,8 @@
     <div class="row">
         <div class="form-floating col mb-3">
             <select class="form-select" formControlName="tipoPagamento" id="tipoPagamento" name="tipoPagamento"
-                [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }" required>
+                (change)="changePagamento($event)" [ngClass]="{ 'is-invalid': displayMessage['tipoPagamento'] }"
+                required>
                 <option *ngFor="let item of listaTipoPagamento" value="{{item?.id}}">
                     {{item?.nome}}
                 </option>

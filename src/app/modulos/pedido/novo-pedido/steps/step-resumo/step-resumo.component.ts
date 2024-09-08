@@ -58,7 +58,7 @@ export class StepResumoComponent extends BaseComponent implements OnInit {
     super.configurarValidacaoFormularioBase(this.formInputElements, this.form);
   }
 
-  private inicializarFormulario() {
+  inicializarFormulario() {
     this.form = this.fb.group({
       observacao: ['', [Validators.minLength(3)]],
       tipoPagamento: ['', [Validators.required]],

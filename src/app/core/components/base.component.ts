@@ -75,6 +75,8 @@ export abstract class BaseComponent {
     }
 
     protected stringToDecimal(moeda: string): number | null {
+
+        if (moeda == undefined) moeda = '';
         // Remove o "R$" e quaisquer espaços em branco da string
         const valorLimpo = moeda.toString().replace(/[^\d,.-]/g, '');
         const valorComPonto = valorLimpo.replace(',', '.');
