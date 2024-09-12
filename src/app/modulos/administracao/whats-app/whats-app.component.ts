@@ -9,6 +9,7 @@ import { BaseComponent } from 'src/app/core/components/base.component';
 import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
 import { WhatsappAuthService } from 'src/app/core/services/whatsapp.service';
 import { LocalStore } from 'src/app/core/stores/local.store';
+import { minValueValidator } from 'src/app/core/validations/ultils.validation';
 
 @Component({
   selector: 'app-whats-app',
@@ -25,6 +26,11 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
   downloadURL: string = "";
   filePath: string = "";
   alterouImg: boolean = false;
+  contatosPendentes: any[] = [];
+  contatosEnviados: any[] = [];
+  contatosSelecionados: any[] = [];
+  progress: number = 0;
+  enviarEmProgresso: boolean = false;
 
   constructor(router: Router, store: LocalStore, dialog: MatDialog, private authService: WhatsappAuthService, private fb: FormBuilder,
     private spinner: NgxSpinnerService, private storage: AngularFireStorage) {
@@ -34,6 +40,10 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
       message: {
         required: 'Informe a mensagem',
       },
+      delay: {
+        required: 'Informe o tempo de envio',
+        minValue: 'O tempo de intervalo minímo é de 10 segundos'
+      }
     };
 
     super.configurarMensagensValidacaoBase(this.validationMessages);
@@ -41,12 +51,33 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
 
   ngOnInit(): void {
     this.form = this.fb.group({
-      message: ['', [Validators.required]]
+      message: ['', [Validators.required]],
+      delay: ['', [Validators.required, minValueValidator(10)]],
+      selectAll: [false]
     });
+
+    this.carregarContatosPendentes();
   }
 
   ngAfterViewInit(): void {
     super.configurarValidacaoFormularioBase(this.formInputElements, this.form);
+  }
+
+  carregarContatosPendentes() {
+    if (this.authenticated) {
+      this.spinner.show();
+      this.authService.obterContatos().subscribe({
+        next: (contatos) => {
+          console.log(contatos);
+          this.contatosPendentes = contatos;
+          this.spinner.hide();
+        },
+        error: (error) => {
+          this.openDialog('Atenção', 'Ocorreu um erro ao carregar os contatos, tente novamente.', DialogType.Erro);
+          this.spinner.hide();
+        }
+      });
+    }
   }
 
   gerarQRCode(): void {
@@ -72,6 +103,7 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
         this.showBtnQrCode = !x.authenticated;
         if (x.authenticated) {
           this.openDialog('Conexão estabelecida com sucesso!', '', DialogType.Sucesso);
+          this.carregarContatosPendentes();
         } else {
           this.openDialog('Conexão não estabelecida!',
             'Gere um novo Qr-Code para se autenticar', DialogType.Erro);
@@ -85,25 +117,53 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
   }
 
   enviarMenssagem() {
-    console.log(this.displayMessage);
-    if (this.form.invalid) return;
+    this.validarFormulario(this.form);
+    if (this.form.invalid || this.contatosSelecionados.length === 0) return;
 
     const message = this.form.get('message')?.value;
+    const delay = this.form.get('delay')?.value;
     const imageUrl = this.downloadURL;
+    this.enviarEmProgresso = true;
 
-    console.log('Enviando mensagem...');
-    this.spinner.show();
-    this.authService.sendMessage('+55 11 96261-5937', message, imageUrl).subscribe(
-      x => {
-        this.openDialog('Mensagem enviada com sucesso!', '', DialogType.Sucesso);
-        this.spinner.hide();
-      },
-      error => {
-        console.error('Error sending message:', error);
-        this.openDialog('Atenção', 'Ocorreu um erro ao enviar a mensagem!.', DialogType.Erro);
-        this.spinner.hide();
-      }
-    );
+    // Progresso será calculado conforme os contatos são processados
+    let totalContatos = this.contatosSelecionados.length;
+    this.progress = 0;
+
+    this.contatosSelecionados.forEach((contato, index) => {
+      setTimeout(() => {
+        this.authService.sendMessage(contato.numero, message, imageUrl).subscribe(
+          () => {
+            this.contatosEnviados.push(contato);
+            this.contatosPendentes = this.contatosPendentes.filter(c => c.numero !== contato.numero);
+            this.progress = ((index + 1) / totalContatos) * 100;
+            if (this.progress === 100) {
+              this.enviarEmProgresso = false;
+              this.openDialog('Sucesso', 'Mensagens enviadas com sucesso!', DialogType.Sucesso);
+            }
+          },
+          error => {
+            console.error('Erro ao enviar mensagem:', error);
+            this.openDialog('Erro', 'Erro ao enviar mensagem para ' + contato.nome, DialogType.Erro);
+          }
+        );
+      }, delay * 1000 * (index + 1));
+    });
+  }
+
+  onSelectAll(event: any) {
+    if (event.target.checked) {
+      this.contatosSelecionados = [...this.contatosPendentes];
+    } else {
+      this.contatosSelecionados = [];
+    }
+  }
+
+  onSelectContato(event: any, contato: any) {
+    if (event.target.checked) {
+      this.contatosSelecionados.push(contato);
+    } else {
+      this.contatosSelecionados = this.contatosSelecionados.filter(c => c.numero !== contato.numero);
+    }
   }
 
   onFileSelected(event: any) {

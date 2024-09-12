@@ -68,3 +68,11 @@ export function confirmarSenhaValidator(senhaControle: string, confirmarSenhaCon
   };
 }
 
+export function minValueValidator(min: number): ValidatorFn {
+  return (control: any) => {
+    const value = Number(control.value);
+    return value >= min ? null : { minValue: true };
+  };
+}
+
+

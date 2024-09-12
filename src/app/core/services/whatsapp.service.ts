@@ -13,6 +13,10 @@ export class WhatsappAuthService {
         return this.http.get<any>('http://localhost:3000/qr-code');
     }
 
+    public obterContatos() {
+        return this.http.get<any>('http://localhost:3000/contatos');
+    }
+
     public checkAuthentication() {
         return this.http.get<any>('http://localhost:3000/verifica-conexao');
     }

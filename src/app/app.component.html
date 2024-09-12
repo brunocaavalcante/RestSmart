@@ -1,11 +1,14 @@
-<div style="height: auto;">
-    <app-menu></app-menu>
-</div>
-<div class="row m-0 p-0" style="height: 95%;">
-    <div class="col div-menu p-0 m-0 h-100" *ngIf="(usuario$ | async )">
-        <app-menu-side-resume></app-menu-side-resume>
+<div style="display: flex; flex-direction: column; height: 100vh;">
+    <div style="height: auto;">
+        <app-menu></app-menu>
     </div>
-    <div class="col p-0 m-0 body">
-        <router-outlet></router-outlet>
+
+    <div class="row m-0 p-0" style="flex-grow: 1;">
+        <div class="col div-menu p-0 m-0 h-100" *ngIf="(usuario$ | async )">
+            <app-menu-side-resume></app-menu-side-resume>
+        </div>
+        <div class="col p-0 m-0 body">
+            <router-outlet></router-outlet>
+        </div>
     </div>
 </div>
