@@ -9,6 +9,7 @@ export interface ProdutoModel {
     valorCusto: number;
     valorVenda: number;
     status: string;
+    qtd?: number;
 }
 
 export interface CategoriaProdutoModel {

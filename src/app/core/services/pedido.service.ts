@@ -86,6 +86,7 @@ export class PedidoService extends BaseService {
     atualizarStatusPedido(pedidoId: string, novoStatus: string) {
         return this.afs.collection('pedidos').doc(pedidoId).update({ status: novoStatus });
     }
+
     atualizarImpressoPedido(pedidoId: string, impresso: boolean) {
         return this.afs.collection('pedidos').doc(pedidoId).update({ impresso: impresso });
     }

@@ -1,0 +1,55 @@
+.tabela {
+    margin: 20px;
+}
+
+.tabela th {
+    background-color: var(--d-azul) !important;
+    color: #FCFCFC;
+}
+
+.col-1 {
+    width: 5% !important;
+}
+
+.mat-form-field-outline {
+    border-radius: 10px;
+}
+
+.head {
+    padding: 16px;
+    background-color: var(--d-azul);
+    align-items: center;
+}
+
+.head span {
+    color: white;
+    font-weight: 500;
+    background-color: var(--d-azul);
+}
+
+.cell {
+    padding: 0 16px 0 16px;
+    vertical-align: middle !important;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+}
+
+.icon {
+    color: var(--d-azul);
+    margin-right: 16px;
+    font-size: 20px;
+}
+
+.user-photo {
+    width: 100%;
+    border-radius: 100%;
+    vertical-align: middle !important;
+}
+
+.row-custom {
+    border: 1px solid lightgray;
+    border-radius: 5px;
+    padding: 5px;
+}

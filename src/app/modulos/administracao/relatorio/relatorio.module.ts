@@ -7,13 +7,15 @@ import { FormsModule } from '@angular/forms';
 import { RelatorioDespesasComponent } from './relatorio-despesas/relatorio-despesas.component';
 import { RelatorioFiadosComponent } from './relatorio-fiados/relatorio-fiados.component';
 import { BaseModule } from 'src/app/core/modulos/base.module';
+import { RelatorioProdutoComponent } from './relatorio-produto/relatorio-produto.component';
 
 @NgModule({
   declarations: [
     RelatorioAppComponent,
     HomeRelatorioComponent,
     RelatorioDespesasComponent,
-    RelatorioFiadosComponent
+    RelatorioFiadosComponent,
+    RelatorioProdutoComponent
   ],
   imports: [
     RelatorioRoutingModule,
