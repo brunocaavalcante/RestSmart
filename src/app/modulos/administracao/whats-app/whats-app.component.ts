@@ -42,7 +42,7 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
       },
       delay: {
         required: 'Informe o tempo de envio',
-        minValue: 'O tempo de intervalo minímo é de 10 segundos'
+        minValue: 'O tempo de intervalo minímo é de 3 segundos'
       }
     };
 
@@ -52,7 +52,7 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
   ngOnInit(): void {
     this.form = this.fb.group({
       message: ['', [Validators.required]],
-      delay: ['', [Validators.required, minValueValidator(10)]],
+      delay: ['', [Validators.required, minValueValidator(3)]],
       selectAll: [false]
     });
 
@@ -138,7 +138,6 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
             this.progress = ((index + 1) / totalContatos) * 100;
             if (this.progress === 100) {
               this.enviarEmProgresso = false;
-              this.openDialog('Sucesso', 'Mensagens enviadas com sucesso!', DialogType.Sucesso);
             }
           },
           error => {

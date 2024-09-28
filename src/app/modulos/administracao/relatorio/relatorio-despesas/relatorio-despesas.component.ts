@@ -117,7 +117,6 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
     }
   }
 
-
   carregarGrafico() {
     this.multi = [];
     this.meses.forEach((mes, index) => {
