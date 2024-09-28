@@ -47,6 +47,29 @@ export class DespesaService extends BaseService {
             );
     }
 
+    obterDespesaPorMes(ano: number, mes: number): Observable<DespesaModel[]> {
+        const dataInicio = new Date(ano, mes - 1, 1);
+        dataInicio.setHours(0, 0, 0, 0);
+
+        const dataFim = new Date(ano, mes, 0);
+        dataFim.setHours(23, 59, 59, 999);
+
+        const dtInicio = Timestamp.fromDate(dataInicio);
+        const dtFim = Timestamp.fromDate(dataFim);
+
+        return this.afs.collection<DespesaModel>('despesas', (ref) =>
+            ref.where('dataCadastro', '>=', dtInicio).where('dataCadastro', '<=', dtFim).orderBy('dataCadastro', 'desc'))
+            .snapshotChanges()
+            .pipe(
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as DespesaModel;
+                        data.id = a.payload.doc.id;
+                        return data;
+                    })),
+                catchError(this.serviceError));
+    }
+
     atualizarDespesa(item: DespesaModel) {
         return this.afs.collection('despesas').doc(item.id).update(item);
     }

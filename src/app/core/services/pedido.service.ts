@@ -48,6 +48,32 @@ export class PedidoService extends BaseService {
             );
     }
 
+    obterPedidosPorMes(ano: number, mes: number): Observable<PedidoModel[]> {
+        const dataInicio = new Date(ano, mes - 1, 1);
+        dataInicio.setHours(0, 0, 0, 0);
+
+        const dataFim = new Date(ano, mes, 0);
+        dataFim.setHours(23, 59, 59, 999);
+
+        const dtInicio = Timestamp.fromDate(dataInicio);
+        const dtFim = Timestamp.fromDate(dataFim);
+
+        return this.afs.collection<PedidoModel>('pedidos', (ref) =>
+            ref.where('dataCadastro', '>=', dtInicio)
+                .where('dataCadastro', '<=', dtFim)
+                .orderBy('dataCadastro', 'desc'))
+            .snapshotChanges()
+            .pipe(
+                map((actions) =>
+                    actions.map((a) => {
+                        const data = a.payload.doc.data() as PedidoModel;
+                        data.id = a.payload.doc.id;
+                        return data;
+                    })),
+                catchError(this.serviceError)
+            );
+    }
+
     obterPedidosPendentes(): Observable<PedidoModel[]> {
         return this.afs
             .collection<PedidoModel>('pedidos', (ref) =>
