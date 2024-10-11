@@ -22,9 +22,14 @@ export class AdmService extends BaseService {
     }
 
     inserirRelatorioDespesaReceita(item: RelatorioDespesaModel) {
-        return this.afs.collection('relatorios')
-            .doc('relatorio-despesa-receita')
-            .collection(`${item.ano}`).add(item);
+
+        if (item.valorDespesa! > 0 && item.valorVenda! > 0 && item.valorVendaPaga > 0 && item.ano! > 0 && item.mes! > 0) {
+            return this.afs.collection('relatorios')
+                .doc('relatorio-despesa-receita')
+                .collection(`${item.ano}`).add(item);
+        }
+
+        return new Promise((resolve, reject) => { resolve(false); });
     }
 
     obterDadosRelatorioDespesaReceita(ano: number): Promise<RelatorioDespesaModel[]> {

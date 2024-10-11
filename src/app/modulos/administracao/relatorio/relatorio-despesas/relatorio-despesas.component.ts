@@ -59,7 +59,7 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
     this.obterTipoDespesa();
     this.preencherSelectAno();
 
-    this.store.getData('report1').subscribe(x => {
+    this.store.getData(`report1-${this.ano}`).subscribe(x => {
       if (x) {
         this.listaReport1 = x;
         this.carregarGrafico();
@@ -102,13 +102,13 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
       }
 
       for (let item of itensParaInserir) {
-        if (!(item.mes! === mesAtual || item.mes! + 1 === mesAtual) && !existe) {
+        if (!existe && !(item.mes! === mesAtual || item.mes! + 1 === mesAtual)) {
           await this.relatorioService.inserirRelatorioDespesaReceita(item);
         }
       }
 
       this.listaReport1 = [...x, ...itensParaInserir];
-      this.store.setData('report1', this.listaReport1);
+      this.store.setData(`report1-${this.ano}`, this.listaReport1);
       this.carregarGrafico();
     } catch (error) {
       console.error('Erro ao carregar o relatório:', error);
