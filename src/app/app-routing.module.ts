@@ -40,6 +40,11 @@ const routes: Routes = [
       .then(m => m.PedidoModule)
   },
   {
+    path: 'pedido-sob-demanda',
+    loadChildren: () => import('./modulos/pedido-sob-demanda/pedido-sob-demanda.module')
+      .then(m => m.PedidoSobDemandaModule)
+  },
+  {
     path: 'despesa',
     loadChildren: () => import('./modulos/administracao/despesa/despesa.module')
       .then(m => m.DespesaModule)

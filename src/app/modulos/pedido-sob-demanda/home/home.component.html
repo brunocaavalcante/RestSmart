@@ -1,0 +1,152 @@
+<div class="container">
+    <form novalidate [formGroup]="form" (submit)="pesquisar()">
+        <div class="row mt-5">
+            <div class="col mb-3 form-floating form-group">
+                <input type="text" class="form-control" formControlName="nomeCliente" [typeahead]="clientesTypeHead"
+                    autocomplete="off" id="nomeCliente" name="nomeCliente"
+                    [ngClass]="{ 'is-invalid': displayMessage['nomeCliente'] }" />
+                <label class="control-label ms-2" for="nomeCliente">Nome do cliente:</label>
+                <span class="text-danger" *ngIf="displayMessage['nomeCliente']">
+                    <p [innerHTML]="displayMessage['nomeCliente']"></p>
+                </span>
+            </div>
+            <div class="col mb-3 form-floating form-group">
+                <input type="text" class="form-control" formControlName="nomeProduto" [typeahead]="produtosTypeHead"
+                    autocomplete="off" id="nomeProduto" name="nomeProduto" />
+                <label class="control-label ms-2" for="nomeProduto">Nome do Produto:</label>
+            </div>
+            <div class="col-auto">
+                <button type="submit" mat-fab class="btn-pesquisa-icon">
+                    <mat-icon>search</mat-icon>
+                </button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="mb-3  col form-floating form-group">
+                <input type="date" class="form-control" id="dataInicio" name="dataInicio" formControlName="dataInicio"
+                    [ngClass]="{ 'is-invalid': displayMessage['dataInicio'] }">
+                <label class="control-label ms-2" for="dataInicio">Data Início</label>
+                <span class="text-danger" *ngIf="displayMessage['dataInicio']">
+                    <p [innerHTML]="displayMessage['dataInicio']"></p>
+                </span>
+            </div>
+
+            <div class="mb-3  col form-floating form-group">
+                <input type="date" class="form-control" id="dataFim" name="dataFim"
+                    [ngClass]="{ 'is-invalid': displayMessage['dataFim'] }" formControlName="dataFim">
+                <label class="control-label ms-2" for="dataFim">Data Fim</label>
+                <span class="text-danger" *ngIf="displayMessage['dataFim']">
+                    <p [innerHTML]="displayMessage['dataFim']"></p>
+                </span>
+            </div>
+
+            <div class="form-floating mb-3 col">
+                <select class="form-select" id="categoria" name="categoria" formControlName="categoria">
+                    <option value="" selected>Todos</option>
+                    <option value="{{item.nome}}" *ngFor="let item of listaCategorias">{{item.nome}}</option>
+                </select>
+                <label class="control-label ms-2" for="categoria">Categoria</label>
+            </div>
+
+            <div class="form-floating mb-3 col">
+                <select class="form-select" id="status" name="status" formControlName="status">
+                    <option value="" selected>Todos</option>
+                    <option value="Pendente" selected>Pendente</option>
+                    <option value="Pago" selected>Pago</option>
+                </select>
+                <label class="control-label ms-2" for="status">Status</label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="alert alert-success" role="alert">
+                    TOTAL PAGO: {{this.formataValor(this.totalPago)}}
+                </div>
+
+            </div>
+            <div class="col">
+                <div class="alert alert-danger" role="alert">
+                    TOTAL PENDENTE: {{this.formataValor(this.totalPendente)}}
+                </div>
+            </div>
+            <div class="col">
+                <div class="alert alert-primary" role="alert">
+                    TOTAL VENDIDO: {{this.formataValor(this.totalVenda)}}
+                </div>
+            </div>
+            <div class="col">
+                <button type="button" class="btn p-3 w-100 d-azul " style="color:white"
+                    (click)="openDialogCadastro()">Novo</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="row mt-3 mb-5 tabela">
+        <div class="my-table">
+            <div class="head row">
+                <div class="col align-center" style="width: 10%;"><span>Data</span></div>
+                <div class="col align-center" style="width: 40%;"><span>Produto</span></div>
+                <div class="col align-center" style="width: 15%;"><span>Qtd Entrada</span></div>
+                <div class="col align-center" style="width: 15%;"><span>Qtd Saída</span></div>
+                <div class="col align-center" style="width: 15%;"><span>Qtd Perdida</span></div>
+                <div class="col align-center" style="width: 10%;"><span>Status</span></div>
+                <div class="col-1 align-center" style=" width: 5%;"></div>
+            </div>
+        </div>
+
+        <div class="body">
+            <div class="row"
+                *ngFor="let item of lista| slice: (pageIndex * pageSize): ((pageIndex + 1) * pageSize) ;let i = index; ">
+
+                <div class="align-center col" style="width: 10%;">
+                    <span>{{item.dataCadastro | timestampToDate}}</span>
+                </div>
+                <div class="align-center col" style="width: 40%;">
+                    <span>{{item.produto.nome}}</span>
+                </div>
+
+                <div class="align-center col" style="width: 15%;">
+                    <span>{{item.qtdEntrada}}</span>
+                </div>
+                <div class="align-center col" style="width: 15%;">
+                    <span>{{item.qtdVenda}}</span>
+                </div>
+                <div class="align-center col" style="width: 15%;">
+                    <span>{{item.qtdPerdida}}</span>
+                </div>
+                <div class="align-center col" style="width: 10%;">
+                    <span [class]="item.status">{{item.status}}</span>
+                </div>
+
+                <div class="align-center col-1" style="width: 5%;">
+                    <button mat-icon-button [matMenuTriggerFor]="menu" aria-label="Example icon-button with a menu">
+                        <span class="material-symbols-outlined"> more_vert </span>
+                    </button>
+                    <mat-menu #menu="matMenu" xPosition="after">
+                        <button mat-menu-item>
+                            <span class="material-symbols-outlined icon">history</span>
+                            <span>Histórico</span>
+                        </button>
+                        <button mat-menu-item (click)="editar(item)">
+                            <span class="material-symbols-outlined icon">edit</span>
+                            <span>Editar</span>
+                        </button>
+                        <button mat-menu-item>
+                            <span class="material-symbols-outlined icon">delete_forever</span>
+                            <span>Excluir</span>
+                        </button>
+                    </mat-menu>
+                </div>
+            </div>
+            <div class="row" *ngIf="lista.length == 0">
+                <div class="col text-center">
+                    <h3>Nenhum pedido encontrado para os filtros selecionados! <b class="ms-2">:(</b></h3>
+                </div>
+            </div>
+            <mat-paginator [length]="lista.length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+                (page)="onPageChange($event)">
+            </mat-paginator>
+        </div>
+    </div>
+</div>

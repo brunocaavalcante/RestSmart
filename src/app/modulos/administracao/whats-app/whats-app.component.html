@@ -15,7 +15,7 @@
                 <div class="col">
                     <div class="mb-3 form-floating form-group">
                         <input type="text" class="form-control" formControlName="delay" id="delay" name="delay"
-                            mask="00" [ngClass]="{ 'is-invalid': displayMessage['delay'] }" />
+                            mask="99" [ngClass]="{ 'is-invalid': displayMessage['delay'] }" />
                         <label class="control-label" for="delay">Intervalo entre envio de mensagens em segundos:</label>
                         <span class="text-danger" *ngIf="displayMessage['delay']">
                             <p [innerHTML]="displayMessage['delay']"></p>

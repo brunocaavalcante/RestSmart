@@ -90,13 +90,13 @@ export class RelatorioDespesasComponent extends BaseComponent implements OnInit 
         if (!existe && mes + 1 < mesAtual) {
           const listaVenda = await firstValueFrom(this.service.obterPedidosPorMes(this.ano, mes));
           const listaDespesa = await firstValueFrom(this.despesaService.obterDespesaPorMes(this.ano, mes));
-          const itemMes = this.relatorioService.carregaDespesaReceitaMes(listaVenda, listaDespesa, mes);
+          const itemMes = this.relatorioService.carregaDespesaReceitaMes(listaVenda, listaDespesa, mes, this.ano);
           itensParaInserir.push(itemMes);
         }
         else if (mes === mesAtual || mes + 1 === mesAtual) {
           const listaVenda = await firstValueFrom(this.service.obterPedidosPorMes(this.ano, mes));
           const listaDespesa = await firstValueFrom(this.despesaService.obterDespesaPorMes(this.ano, mes));
-          const itemMes = this.relatorioService.carregaDespesaReceitaMes(listaVenda, listaDespesa, mes);
+          const itemMes = this.relatorioService.carregaDespesaReceitaMes(listaVenda, listaDespesa, mes, this.ano);
           itensParaInserir.push(itemMes);
         }
       }

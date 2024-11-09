@@ -49,7 +49,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
   totalFiado: string = '';
   totalGeral: string = '';
 
-  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: PedidoService, private clienteService: ClienteService, private funcionarioService: FuncionarioService, private fb: FormBuilder, private print: PrintService) {
+  constructor(route: Router, store: LocalStore, dialog: MatDialog, private spinner: NgxSpinnerService, private service: PedidoService, private clienteService: ClienteService, private print: PrintService) {
     super(route, store, dialog);
 
     this.validationMessages = {
@@ -211,7 +211,7 @@ export class ListaPedidosComponent extends BaseComponent implements OnInit, Afte
     if (item && event.target.value) {
       item.status = event.target.value;
       this.service.atualizarStatusPedido(item.id, item.status).then()
-        .catch(error => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
+        .catch(() => this.openDialog('Atenção', 'Erro ao processar dados tente novamente!', DialogType.Erro));
     }
   }
 

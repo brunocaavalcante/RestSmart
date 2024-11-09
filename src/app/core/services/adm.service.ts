@@ -49,23 +49,19 @@ export class AdmService extends BaseService {
                     catchError(this.serviceError)));
     }
 
-    carregaDespesaReceitaMes(listaVenda: PedidoModel[], listaDespesa: DespesaModel[], mes: number): RelatorioDespesaModel {
+    carregaDespesaReceitaMes(listaVenda: PedidoModel[], listaDespesa: DespesaModel[], mes: number, ano: number): RelatorioDespesaModel {
 
-        const vendasDoMes = listaVenda.filter((x: any) => parseInt(timeStampToDate(x.dataCadastro).split('-')[1]) === mes);
+        const vendasPagasDoMes = listaVenda.filter(x => x.status === "Pago");
 
-        const vendasPagasDoMes = vendasDoMes.filter(x => x.status === "Pago");
-
-        const despesasDoMes = listaDespesa.filter((x: any) => parseInt(timeStampToDate(x.dataCadastro).split('-')[1]) === mes);
-
-        const totalVendas = vendasDoMes.reduce((acc, x) => acc + x.valorTotal, 0);
+        const totalVendas = listaVenda.reduce((acc, x) => acc + x.valorTotal, 0);
 
         const totalVendasPagas = vendasPagasDoMes.reduce((acc, x) => acc + x.valorTotal, 0);
 
-        const totalDespesas = despesasDoMes.reduce((acc, x) => acc + x.valorTotal, 0);
+        const totalDespesas = listaDespesa.reduce((acc, x) => acc + x.valorTotal, 0);
 
         let item: RelatorioDespesaModel = {
             mes: mes,
-            ano: new Date().getFullYear(),
+            ano: ano,
             valorVenda: totalVendas,
             valorDespesa: totalDespesas,
             valorVendaPaga: totalVendasPagas

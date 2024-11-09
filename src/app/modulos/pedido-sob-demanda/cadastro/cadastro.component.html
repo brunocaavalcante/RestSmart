@@ -1,0 +1,116 @@
+<ngx-spinner type="ball-scale-multiple" size="large" [fullScreen]="true">
+    <p style="color: white"> Carregando... </p>
+</ngx-spinner>
+
+<div class="p-4">
+    <form novalidate [formGroup]="form" (submit)="salvar()">
+        <h2 class="text-center">{{alteracao?'EDITAR':'CADASTRAR'}} DEMANDA</h2>
+        <hr>
+        <div class="row">
+            <div class="mb-3 form-floating form-group">
+                <input type="text" class="form-control" formControlName="nomeCliente" id="nomeCliente"
+                    [typeahead]="clientesTypeHead" name="nomeCliente" autocomplete="off"
+                    [ngClass]="{ 'is-invalid': displayMessage['nomeCliente'] }" required>
+                <label class="control-label mx-2" for="nomeCliente">Cliente</label>
+                <span class="text-danger" *ngIf="displayMessage['nomeCliente']">
+                    <p [innerHTML]="displayMessage['nomeCliente']"></p>
+                </span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="mb-3 col form-floating form-group">
+                <input type="text" class="form-control" formControlName="nomeProduto" id="nomeProduto"
+                    [typeahead]="produtosTypeHead" name="nomeProduto" autocomplete="off"
+                    [ngClass]="{ 'is-invalid': displayMessage['nomeProduto'] }" required>
+                <label class="control-label mx-2" for="nomeProduto">Produto:</label>
+                <span class="text-danger" *ngIf="displayMessage['nomeProduto']">
+                    <p [innerHTML]="displayMessage['nomeProduto']"></p>
+                </span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col">
+                <div class="mb-3 form-floating form-group">
+                    <input type="text" class="form-control" mask="999" formControlName="qtdEntrada" id="qtdEntrada"
+                        name="qtdEntrada" [ngClass]="{ 'is-invalid': displayMessage['qtdEntrada'] }" required>
+                    <label class="control-label" for="qtdEntrada">Quantidade Entrada:</label>
+                    <span class="text-danger" *ngIf="displayMessage['qtdEntrada']">
+                        <p [innerHTML]="displayMessage['qtdEntrada']"></p>
+                    </span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="mb-3 form-floating form-group">
+                    <input type="text" class="form-control" mask="999" formControlName="qtdSaida" id="qtdSaida"
+                        name="qtdSaida" [ngClass]="{ 'is-invalid': displayMessage['qtdSaida'] }" required>
+                    <label class="control-label" for="qtdSaida">Quantidade Saida:</label>
+                    <span class="text-danger" *ngIf="displayMessage['qtdSaida']">
+                        <p [innerHTML]="displayMessage['qtdSaida']"></p>
+                    </span>
+                </div>
+            </div>
+            <div class="col">
+                <div class="mb-3 form-floating form-group">
+                    <input type="text" class="form-control" mask="999" formControlName="qtdPerdida" id="qtdPerdida"
+                        name="qtdPerdida" [ngClass]="{ 'is-invalid': displayMessage['qtdPerdida'] }" required>
+                    <label class="control-label" for="qtdPerdida">Quantidade Perdida:</label>
+                    <span class="text-danger" *ngIf="displayMessage['qtdPerdida']">
+                        <p [innerHTML]="displayMessage['qtdPerdida']"></p>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col mb-3  form-floating form-group">
+                <input type="text" class="form-control" formControlName="valorCusto" id="valorCusto" mask="separator.2"
+                    [thousandSeparator]="'.'" prefix="R$ " decimal=","
+                    [ngClass]="{ 'is-invalid': displayMessage['valorCusto'] }" required>
+                <label class="control-label ms-2" for="valorCusto">Valor Custo:</label>
+                <span class="text-danger" *ngIf="displayMessage['valorCusto']">
+                    <p [innerHTML]="displayMessage['valorCusto']"></p>
+                </span>
+            </div>
+
+            <div class="col mb-3  form-floating form-group">
+                <input type="text" class="form-control" formControlName="valorVenda" id="valorVenda" mask="separator.2"
+                    [thousandSeparator]="'.'" prefix="R$ " decimal=","
+                    [ngClass]="{ 'is-invalid': displayMessage['valorVenda'] }" required>
+                <label class="control-label ms-2" for="valorVenda">Valor Venda:</label>
+                <span class="text-danger" *ngIf="displayMessage['valorVenda']">
+                    <p [innerHTML]="displayMessage['valorVenda']"></p>
+                </span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col form-floating form-group">
+                <input type="date" class="form-control" id="dataCadastro" name="dataCadastro"
+                    formControlName="dataCadastro" [ngClass]="{ 'is-invalid': displayMessage['dataCadastro'] }">
+                <label class="control-label ms-2" for="dataCadastro">Data</label>
+
+                <span class="text-danger" *ngIf="displayMessage['dataCadastro']">
+                    <p [innerHTML]="displayMessage['dataCadastro']"></p>
+                </span>
+            </div>
+            <div class="form-floating mb-3 col">
+                <select class="form-select" formControlName="status" id="status" name="status"
+                    [ngClass]="{ 'is-invalid': displayMessage['status'] }">
+                    <option value="{{status}}" *ngFor="let status of listaStatus">
+                        {{status}}
+                    </option>
+                </select>
+                <label class="control-label ms-2" for="status">Status</label>
+                <span class="text-danger" *ngIf="displayMessage['status']">
+                    <p [innerHTML]="displayMessage['status']"></p>
+                </span>
+            </div>
+        </div>
+        <div class="row justify-content-end mb-4">
+            <button type="submit" class="btn col-2 d-azul m-3" style="color:white"
+                [disabled]="!form.valid">Salvar</button>
+        </div>
+    </form>
+</div>

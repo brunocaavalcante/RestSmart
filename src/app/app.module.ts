@@ -29,6 +29,7 @@ import { NotificacaoService } from './core/services/notificacoes.service';
 import { GeocodingService } from './core/services/geocoding.service';
 import { AdmService } from './core/services/adm.service';
 import { WhatsappAuthService } from './core/services/whatsapp.service';
+import { PedidoDemandaService } from './core/services/pedido-demanda.service';
 
 @NgModule({
   declarations: [
@@ -52,7 +53,7 @@ import { WhatsappAuthService } from './core/services/whatsapp.service';
   providers: [
     UsuarioGuard, FuncionarioService, PedidoService, DespesaService, NotificacaoService, AdmService,
     EnderecoService, UsuarioService, LocalStore, ClienteService, PrintService, GeocodingService,
-    WhatsappAuthService, ProdutoService, provideEnvironmentNgxMask()
+    WhatsappAuthService, ProdutoService, provideEnvironmentNgxMask(), PedidoDemandaService
   ],
   bootstrap: [AppComponent],
   schemas: [CUSTOM_ELEMENTS_SCHEMA]

@@ -1,0 +1,29 @@
+.head {
+    padding: 12px;
+    background-color: #323f4e;
+}
+
+.head span {
+    color: white;
+    font-weight: 500;
+    background-color: #323f4e;
+    margin-bottom: 5px;
+}
+
+.icon {
+    color: #323F4E;
+    position: relative;
+    right: 8px;
+    top: 4px;
+    font-size: 20px;
+}
+
+.Pendente {
+    font-weight: bold;
+    color: darkred;
+}
+
+.Pago {
+    font-weight: bold;
+    color: green;
+}
