@@ -54,11 +54,7 @@ export class PedidoDemandaService extends BaseService {
         });
     }
 
-    deleteDemanda(id: string): Observable<void> {
-        return new Observable((observer) => {
-            this.afs.collection<PedidoDemandaModel>(this.collectionPath).doc(id).delete()
-                .then(() => observer.next())
-                .catch(err => observer.error(this.serviceError(err)));
-        });
+    deleteDemanda(id: string) {
+        return this.afs.collection<PedidoDemandaModel>(this.collectionPath).doc(id).delete();
     }
 }

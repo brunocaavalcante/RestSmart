@@ -15,7 +15,8 @@ import { CategoriaProdutoModel, ProdutoModel } from 'src/app/core/models/produto
 import { FormBuilder, FormControlName, FormGroup, Validators } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
 import { NgxSpinnerService } from 'ngx-spinner';
-import { DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { DialogData, DialogType } from 'src/app/core/components/dialogs/dialog.model';
+import { DialogConfirmComponent } from 'src/app/core/components/dialogs/dialog-confirm/dialog-confirm.component';
 
 @Component({
   selector: 'app-home',
@@ -210,5 +211,28 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
     const componentType = CadastroComponent;
     const inputData = undefined;
     this.openCustomDialog({ componentType, inputData }, '700px');
+  }
+
+  excluir(item: PedidoDemandaModel): void {
+
+    const data: DialogData = {
+      title: 'Deseja excluir o registro? A exclusão sera permanente.',
+      okButton: 'EXCLUIR',
+      cancelButton: 'CANCELAR',
+    };
+
+    const dialogRef = this.dialog.open(DialogConfirmComponent, { width: '500px', data: data });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.service.deleteDemanda(item.id ?? "").then(() => {
+          this.openDialog("Operação efetuada com sucesso!", "", DialogType.Sucesso);
+        })
+          .catch((error) => {
+            console.error(error);
+            this.openDialog("Atenção", "Error ao exluir, tente novamente!", DialogType.Erro);
+          });
+      }
+    });
   }
 }
