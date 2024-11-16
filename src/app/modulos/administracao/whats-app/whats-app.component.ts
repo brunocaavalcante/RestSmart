@@ -31,6 +31,8 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
   contatosSelecionados: any[] = [];
   progress: number = 0;
   enviarEmProgresso: boolean = false;
+  de: number | null = null;
+  ate: number | null = null;
 
   constructor(router: Router, store: LocalStore, dialog: MatDialog, private authService: WhatsappAuthService, private fb: FormBuilder,
     private spinner: NgxSpinnerService, private storage: AngularFireStorage) {
@@ -68,8 +70,7 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
       this.spinner.show();
       this.authService.obterContatos().subscribe({
         next: (contatos) => {
-          console.log(contatos);
-          this.contatosPendentes = contatos;
+          this.contatosPendentes = contatos.sort((a: any, b: any) => a.nome.localeCompare(b.nome));
           this.spinner.hide();
         },
         error: (error) => {
@@ -124,6 +125,7 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
     const delay = this.form.get('delay')?.value;
     const imageUrl = this.downloadURL;
     this.enviarEmProgresso = true;
+    let erro = false;
 
     // Progresso será calculado conforme os contatos são processados
     let totalContatos = this.contatosSelecionados.length;
@@ -131,10 +133,14 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
 
     this.contatosSelecionados.forEach((contato, index) => {
       setTimeout(() => {
+
+        if (this.contatosEnviados.find(x => x.numero === contato.numero)) return;
+
         this.authService.sendMessage(contato.numero, message, imageUrl).subscribe(
           () => {
+            console.log(`${contato.nome} - ${contato.numero}`);
             this.contatosEnviados.push(contato);
-            this.contatosPendentes = this.contatosPendentes.filter(c => c.numero !== contato.numero);
+            this.contatosPendentes = this.contatosPendentes.filter((c: any) => c.numero !== contato.numero);
             this.progress = ((index + 1) / totalContatos) * 100;
             if (this.progress === 100) {
               this.enviarEmProgresso = false;
@@ -143,14 +149,27 @@ export class WhatsAppComponent extends BaseComponent implements OnInit, AfterVie
           error => {
             console.error('Erro ao enviar mensagem:', error);
             this.openDialog('Erro', 'Erro ao enviar mensagem para ' + contato.nome, DialogType.Erro);
+            erro = true;
           }
         );
       }, delay * 1000 * (index + 1));
     });
   }
 
+  onDeChange(event: any) {
+    this.de = event.target.value ? parseInt(event.target.value, 10) : null;
+  }
+
+  onAteChange(event: any) {
+    this.ate = event.target.value ? parseInt(event.target.value, 10) : null;
+  }
+
   onSelectAll(event: any) {
-    if (event.target.checked) {
+
+    if (event.target.checked && this.de && this.ate) {
+      this.contatosSelecionados = this.contatosPendentes.slice(this.de, this.ate);
+    }
+    else if (event.target.checked) {
       this.contatosSelecionados = [...this.contatosPendentes];
     } else {
       this.contatosSelecionados = [];

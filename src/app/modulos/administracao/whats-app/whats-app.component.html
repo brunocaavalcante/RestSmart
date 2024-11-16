@@ -66,16 +66,29 @@
                 <div class="col-6">
                     <div class="card">
                         <div class="card-header">
-                            <label>
-                                <input type="checkbox" formControlName="selectAll" (change)="onSelectAll($event)" />
-                                Selecionar Todos
-                            </label>
+                            <div class="row">
+                                <div class="col">
+                                    <label>
+                                        <input type="checkbox" formControlName="selectAll"
+                                            (change)="onSelectAll($event)" />
+                                        Selecionar Todos
+                                    </label>
+                                </div>
+                                <div class="col-auto">
+                                    <input type="text" style="width: 80px;" mask="9999"
+                                        (focusout)="onDeChange($event)" />
+                                    <span class="m-2">até</span>
+                                    <input type="text" style="width: 80px;" mask="9999"
+                                        (focusout)="onAteChange($event)" />
+                                </div>
+                            </div>
                         </div>
                         <div class="card-body" style="max-height: 300px; overflow-y: auto;">
-                            <div *ngFor="let contato of contatosPendentes">
+                            <div *ngFor="let contato of contatosPendentes; let i = index;">
                                 <label>
-                                    <input type="checkbox" [checked]="contatosSelecionados.includes(contato)"
-                                        (change)="onSelectContato($event, contato)" /> {{ contato.nome }} - {{
+                                    <input type="checkbox" class="m-2"
+                                        [checked]="contatosSelecionados.includes(contato)"
+                                        (change)="onSelectContato($event, contato)" />{{i}} - {{ contato.nome }} - {{
                                     contato.numero }}
                                 </label>
                             </div>
@@ -86,11 +99,11 @@
                 <div class="col-6">
                     <div class="card">
                         <div class="card-header">
-                            <h5>Contatos Enviados</h5>
+                            <h5>Contatos Enviados ({{contatosEnviados.length}})</h5>
                         </div>
                         <div class="card-body" style="max-height: 300px; overflow-y: auto;">
-                            <div *ngFor="let contato of contatosEnviados">
-                                <p>{{ contato.nome }} - {{ contato.numero }}</p>
+                            <div *ngFor="let contato of contatosEnviados; let i = index;">
+                                <p>{{i}} - {{ contato.nome }} - {{ contato.numero }}</p>
                             </div>
                         </div>
                     </div>
