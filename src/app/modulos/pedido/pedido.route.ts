@@ -9,6 +9,7 @@ import { ClienteInfoPedidoComponent } from "./cliente/cliente-info-pedido/client
 import { ClienteDetalhePedidoComponent } from "./cliente/cliente-detalhe-pedido/cliente-detalhe-pedido.component";
 import { ResumoPedidoComponent } from "./cliente/resumo-pedido/resumo-pedido.component";
 import { PedidosPendentesClienteComponent } from "./pedidos-pendentes-cliente/pedidos-pendentes-cliente.component";
+import { CriarPedidoComponent } from "./criar-pedido/criar-pedido.component";
 
 const router: Routes = [
     {
@@ -24,6 +25,7 @@ const router: Routes = [
             },
             { path: 'pendentes/cliente', component: PedidosPendentesClienteComponent, canActivate: [UsuarioGuard], canLoad: [UsuarioGuard] },
             { path: 'novo', component: ClienteNovoPedidoComponent },
+            { path: 'criar-pedido', component: CriarPedidoComponent },
             { path: 'cliente', component: ClienteInfoPedidoComponent },
             { path: 'detalhe', component: ClienteDetalhePedidoComponent },
             { path: 'resumo', component: ResumoPedidoComponent },

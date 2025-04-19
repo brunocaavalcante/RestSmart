@@ -18,6 +18,7 @@ import { ValidaData } from 'src/app/core/validations/ultils.validation';
 })
 export class StepResumoComponent extends BaseComponent implements OnInit {
   @Input() pedido: any;
+  @Input() exibirBtns = true;
   form!: FormGroup;
   @ViewChildren(FormControlName, { read: ElementRef }) formInputElements!: ElementRef[];
   editar = false;

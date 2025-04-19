@@ -64,6 +64,7 @@ export class LoginComponent extends BaseComponent implements OnInit {
           this.spinner.hide();
         });
       } catch (error) {
+        this.spinner.hide();
         console.error('Erro ao fazer login:', error);
         this.openDialog('Atenção', 'Erro ao fazer login, tente noavamente!', DialogType.Erro);
       }

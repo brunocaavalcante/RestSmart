@@ -1,0 +1,90 @@
+<div class="container-fluid mt-4">
+    <div class="row">
+        <!-- Card for each ongoing order -->
+        <div class="col-md-4 mb-4" *ngFor="let pedido of pedidosEmAndamento">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Pedido #{{pedido?.id}}</h5>
+                </div>
+                <div class="card-body">
+                    <!-- Nav tabs -->
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" data-bs-toggle="tab" href="#produtos{{pedido?.id}}">
+                                <span [class.text-success]="pedido?.produtos?.length > 0">Produtos</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#cliente{{pedido?.id}}">
+                                <span [class.text-success]="pedido?.cliente">Cliente</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" data-bs-toggle="tab" href="#resumo{{pedido?.id}}">Resumo</a>
+                        </li>
+                    </ul>
+
+                    <!-- Tab content -->
+                    <div class="tab-content mt-3">
+                        <!-- Produtos Tab -->
+                        <div id="produtos{{pedido?.id}}" class="tab-pane active">
+                            <div class="produtos-list">
+                                <div class="produto-item d-flex justify-content-between align-items-center mb-2"
+                                    *ngFor="let item of pedido?.produtos; let i = index">
+                                    <div class="d-flex align-items-center">
+                                        <img *ngIf="item.urlImagem" [src]="item.urlImagem" class="img-thumbnail"
+                                            style="width: 50px; height: 50px;">
+                                        <div class="ms-2">
+                                            <strong>{{item.nome}}</strong>
+                                            <div class="quantidade-controls">
+                                                <button class="btn btn-sm btn-light"
+                                                    (click)="decrementarQuantidade(item)">-</button>
+                                                <span class="mx-2">{{item.qtd}}</span>
+                                                <button class="btn btn-sm btn-light"
+                                                    (click)="incrementarQuantidade(item)">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <button class="btn-icon" (click)="removerItemPedido(pedido,i)"
+                                            matTooltip="Remover item">
+                                            <span class="material-symbols-outlined">delete</span>
+                                        </button>
+                                        <div class="price">{{formataValor(item.valorVenda)}}</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary mt-2" (click)="abrirSeletorProdutos(pedido)">
+                                    Adicionar Produto
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cliente Tab -->
+                        <div id="cliente{{pedido?.id}}" class="tab-pane fade">
+                            <app-step-cliente [pedido]="pedido"></app-step-cliente>
+                        </div>
+
+                        <!-- Resumo Tab -->
+                        <div id="resumo{{pedido?.id}}" class="tab-pane fade">
+                            <app-step-resumo #stepResumo [exibirBtns]="false" [pedido]="pedido"></app-step-resumo>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer text-end">
+                    <button class="btn btn-danger me-2" (click)="cancelarPedido(pedido)">Cancelar</button>
+                    <button class="btn btn-success" (click)="finalizarPedido(pedido)">Finalizar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add New Order Card -->
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 d-flex align-items-center justify-content-center" style="min-height: 200px;">
+                <button class="btn btn-outline-primary btn-lg" (click)="novoPedido()">
+                    <i class="fas fa-plus"></i>
+                    <span class="ms-2">Novo Pedido</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

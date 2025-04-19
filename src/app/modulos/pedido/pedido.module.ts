@@ -15,9 +15,10 @@ import { ResumoPedidoComponent } from './cliente/resumo-pedido/resumo-pedido.com
 import { PedidosPendentesClienteComponent } from './pedidos-pendentes-cliente/pedidos-pendentes-cliente.component';
 import { StepClienteComponent } from './novo-pedido/steps/step-cliente/step-cliente.component';
 import { StepResumoComponent } from './novo-pedido/steps/step-resumo/step-resumo.component';
+import { CriarPedidoComponent } from './criar-pedido/criar-pedido.component';
 
 @NgModule({
-  declarations: [PedidoAppComponent, NovoPedidoComponent, ListaPedidosComponent, DetalhePedidoComponent, ClienteNovoPedidoComponent, ClienteInfoPedidoComponent, ClienteDetalhePedidoComponent, ResumoPedidoComponent, PedidosPendentesClienteComponent, StepClienteComponent, StepResumoComponent],
+  declarations: [PedidoAppComponent, NovoPedidoComponent, ListaPedidosComponent, DetalhePedidoComponent, ClienteNovoPedidoComponent, ClienteInfoPedidoComponent, ClienteDetalhePedidoComponent, ResumoPedidoComponent, PedidosPendentesClienteComponent, StepClienteComponent, StepResumoComponent, CriarPedidoComponent],
   imports: [
     CommonModule,
     PedidoRoutingModule,

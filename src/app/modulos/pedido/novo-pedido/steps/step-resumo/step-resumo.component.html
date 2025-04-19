@@ -157,7 +157,7 @@
     <hr>
     <div class="align-center price mt-4"> Total: {{formataValor(calulaTotalPedido())}}</div>
     <hr>
-    <div class="row justify-content-end mb-4 mt-2">
+    <div *ngIf="exibirBtns" class="row justify-content-end mb-4 mt-2">
         <button type="button" class="btn col-3 btn-danger m-3" (click)="cancelar()">Cancelar</button>
         <button type="submit" class="btn col-3 d-azul m-3" style="color:white"
             [disabled]="!form.valid">Finalizar</button>
