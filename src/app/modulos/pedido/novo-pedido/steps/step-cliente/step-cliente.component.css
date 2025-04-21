@@ -1,27 +1,73 @@
-.table-container {
-    max-height: 300px;
-    overflow-y: auto;
-    margin-bottom: 25px;
+.search-section {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
 }
 
-.custom-table {
-    border: 1px solid lightgray;
-    width: 100%;
-    table-layout: auto;
+.search-input {
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 0.75rem;
 }
 
-.custom-cell {
-    padding: 3px;
-    border: 1px solid lightgray;
-}
-
-.btn-pesquisa-icon {
+.btn-add-client {
+    margin-left: 1rem;
+    background-color: var(--primary-color);
     color: white;
-    background-color: var(--d-azul);
 }
 
-.row-custom {
-    border: 1px solid lightgray;
-    border-radius: 5px;
-    padding: 5px;
+.clients-table {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.clickable-row {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.clickable-row:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.selected-row {
+    background-color: var(--s-azul) !important;
+    color: white;
+}
+
+.client-details,
+.pending-orders {
+    border-radius: 8px;
+}
+
+.header-actions {
+    margin-left: auto;
+}
+
+.client-form {
+    padding: 1rem;
+}
+
+mat-form-field {
+    width: 100%;
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+mat-chip {
+    min-width: 80px;
+    text-align: center;
+}
+
+mat-list-item {
+    border-bottom: 1px solid #e0e0e0;
+}
+
+mat-list-item:last-child {
+    border-bottom: none;
 }

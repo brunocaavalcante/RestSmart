@@ -20,6 +20,7 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatSelectModule } from '@angular/material/select';
+import { MatCardModule } from '@angular/material/card';
 
 const MODULES = [
     MatCheckboxModule,
@@ -28,6 +29,7 @@ const MODULES = [
     MatChipsModule,
     MatSidenavModule,
     MatListModule,
+    MatCardModule,
     MatExpansionModule,
     MatInputModule,
     MatButtonModule,
