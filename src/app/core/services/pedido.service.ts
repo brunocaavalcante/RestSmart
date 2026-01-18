@@ -61,7 +61,7 @@ export class PedidoService extends BaseService {
         return this.afs.collection<PedidoModel>('pedidos', (ref) =>
             ref.where('dataCadastro', '>=', dtInicio)
                 .where('dataCadastro', '<=', dtFim)
-                .orderBy('dataCadastro', 'desc'))
+            .orderBy('dataCadastro', 'desc'))
             .snapshotChanges()
             .pipe(
                 map((actions) =>

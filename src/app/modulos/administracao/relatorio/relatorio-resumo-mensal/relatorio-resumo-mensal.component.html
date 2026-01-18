@@ -1,0 +1,43 @@
+   <ngx-spinner type="ball-scale-multiple" size="large" [fullScreen]="true">
+    <p style="color: white"> Carregando... </p>
+</ngx-spinner>
+   <div class="relatorio-container">
+      <h2>Relatório do Mês Atual</h2>
+      
+      <div *ngIf="dataUltimaAtualizacao" class="ultima-atualizacao">
+        Última atualização: {{ dataUltimaAtualizacao | date:'dd/MM/yyyy HH:mm' }}
+      </div>
+      
+      <div *ngIf="carregando">Carregando...</div>
+      
+      <div *ngIf="!carregando && dados" class="dados-grid">
+        <div class="card">
+          <span class="label">Venda Total</span>
+          <span class="valor">{{ dados!.venda | currency:'BRL' }}</span>
+        </div>
+        
+        <div class="card">
+          <span class="label">Venda Paga</span>
+          <span class="valor pago">{{ dados!.vendaPaga | currency:'BRL' }}</span>
+        </div>
+
+        <div class="card">
+          <span class="label">Venda não Paga</span>
+          <span class="valor despesa">{{ dados!.vendaNaoPaga| currency:'BRL' }}</span>
+        </div>
+        
+        <div class="card">
+          <span class="label">Despesa</span>
+          <span class="valor despesa">{{ dados!.despesa | currency:'BRL' }}</span>
+        </div>
+        
+        <div class="card">
+          <span class="label">Saldo</span>
+          <span class="valor" [class.positivo]="dados!.saldo > 0" [class.negativo]="dados!.saldo < 0">
+            {{ dados!.saldo | currency:'BRL' }}
+          </span>
+        </div>
+      </div>
+      
+      <button class="btn d-azul" style="color: white;" (click)="atualizar()">Atualizar</button>
+    </div>

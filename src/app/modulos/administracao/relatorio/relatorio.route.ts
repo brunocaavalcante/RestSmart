@@ -3,9 +3,9 @@ import { RouterModule, Routes } from "@angular/router";
 import { RelatorioAppComponent } from "./ralatorio.app.component";
 import { HomeRelatorioComponent } from "./home-relatorio/home-relatorio.component";
 import { UsuarioGuard } from "src/app/core/services/guards/usuario.guard";
-import { RelatorioDespesasComponent } from "./relatorio-despesas/relatorio-despesas.component";
 import { RelatorioFiadosComponent } from "./relatorio-fiados/relatorio-fiados.component";
 import { RelatorioProdutoComponent } from "./relatorio-produto/relatorio-produto.component"
+import { RelatorioResumoMensalComponent } from "./relatorio-resumo-mensal/relatorio-resumo-mensal.component";
 
 const router: Routes = [
     {
@@ -16,10 +16,6 @@ const router: Routes = [
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
             {
-                path: 'relatorio-despesas', component: RelatorioDespesasComponent,
-                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
-            },
-            {
                 path: 'relatorio-fiados', component: RelatorioFiadosComponent,
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
@@ -27,6 +23,10 @@ const router: Routes = [
                 path: 'relatorio-produtos', component: RelatorioProdutoComponent,
                 canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
             },
+            {
+                path:'resumo-mensal', component: RelatorioResumoMensalComponent,
+                canActivate: [UsuarioGuard], canLoad: [UsuarioGuard]
+            }
         ]
     }
 ]

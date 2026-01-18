@@ -1,0 +1,45 @@
+.relatorio-container {
+    padding: 20px;
+}
+
+.dados-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.card {
+    padding: 20px;
+    border-radius: 8px;
+    background: #f5f5f5;
+}
+
+.label {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.valor {
+    display: block;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.pago {
+    color: #4caf50;
+}
+
+.despesa {
+    color: #f44336;
+}
+
+.positivo {
+    color: #4caf50;
+}
+
+.negativo {
+    color: #f44336;
+}
